@@ -80,6 +80,30 @@
       },
       "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909fa939_be1ef98a",
+        "filename": "liblog/tests/libc_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-09T17:31:01Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "68cd4d02_e311a75f",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
