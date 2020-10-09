@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ebad97_21240392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2020-10-09T16:15:30Z",
+      "side": 1,
+      "message": "This looks to be several years old, but just popped up on my radar with the code move.",
+      "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
