@@ -16,6 +16,46 @@
       "message": "This looks to be several years old, but just popped up on my radar with the code move.",
       "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ade7ca_3b732991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-09T16:55:44Z",
+      "side": 1,
+      "message": "Thanks for reviewing the code during the move!",
+      "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59160fa3_ef8b4135",
+        "filename": "liblog/tests/libc_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-09T16:55:44Z",
+      "side": 1,
+      "message": "ASSERT_EQ() aborts the test if the assertion fails, so it looks like the first if statement is impossible and the second one is always true.\n\nWe don\u0027t even run this test anymore since NO_PSTORE is used, and the test appears to be manual, since this last message asks the user to manually check that the given string is in pmsg.  Likely best that we just remove this whole test at this point.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "1ca0e09ed20690806fff5f5d2cb04d984719429a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
