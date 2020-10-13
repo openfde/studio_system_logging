@@ -46,6 +46,30 @@
       },
       "revId": "59f317632862d15b59278a0235eb901270c2889d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0901dff_1be2665c",
+        "filename": "logwrapper/logwrap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-10-13T21:28:17Z",
+      "side": 0,
+      "message": "footguns hurt :(",
+      "parentUuid": "1765138d_d637dd41",
+      "range": {
+        "startLine": 341,
+        "startChar": 20,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "59f317632862d15b59278a0235eb901270c2889d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
