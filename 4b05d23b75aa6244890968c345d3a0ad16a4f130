@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Autosubmit+1: Elliott Hughes <enh@google.com>
+Code-Review+2: George Burgess IV <gbiv@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 13 Oct 2020 22:47:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/logging/+/1459203
+Project: platform/system/logging
+Branch: refs/heads/master
