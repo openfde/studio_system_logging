@@ -70,6 +70,30 @@
       },
       "revId": "59f317632862d15b59278a0235eb901270c2889d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32395c11_3c701e09",
+        "filename": "logwrapper/logwrap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-10-13T21:28:39Z",
+      "side": 0,
+      "message": "aaaand remembering to click resolved this time...",
+      "parentUuid": "e0901dff_1be2665c",
+      "range": {
+        "startLine": 341,
+        "startChar": 20,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "59f317632862d15b59278a0235eb901270c2889d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
