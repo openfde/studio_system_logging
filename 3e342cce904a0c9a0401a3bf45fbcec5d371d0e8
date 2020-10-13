@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb142742_e6ab220a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-10-13T21:19:50Z",
+      "side": 1,
+      "message": "idk how heavily we lean on zero-init on android now (/plan to in the future), so one maybe-optional nit and LGTM\n\nthanks!",
+      "revId": "3e342cce904a0c9a0401a3bf45fbcec5d371d0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47427623_964ed3c9",
+        "filename": "logwrapper/logwrap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-10-13T21:19:50Z",
+      "side": 0,
+      "message": "if we don\u0027t wanna rely on zero-init, this should be `log_info \u003d {}`, or we should be setting `fp \u003d NULL` explicitly somewhere?",
+      "range": {
+        "startLine": 341,
+        "startChar": 20,
+        "endLine": 341,
+        "endChar": 28
+      },
+      "revId": "59f317632862d15b59278a0235eb901270c2889d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
