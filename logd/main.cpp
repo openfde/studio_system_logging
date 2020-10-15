@@ -35,6 +35,7 @@
 #include <unistd.h>
 
 #include <memory>
+#include <atomic>
 
 #include <android-base/logging.h>
 #include <android-base/macros.h>
@@ -61,6 +62,7 @@
 #include "LogUtils.h"
 #include "SerializedLogBuffer.h"
 #include "SimpleLogBuffer.h"
+#include "PkgIds.h"
 
 using android::base::GetBoolProperty;
 using android::base::GetProperty;
@@ -122,6 +124,14 @@ static bool GetBoolPropertyEngSvelteDefault(const std::string& name) {
 }
 
 char* android::uidToName(uid_t u) {
+    static std::atomic<bool> pkglist_ready;
+    if (pkglist_ready) {
+        char* name = getNameByUid(u);
+        if (name != INACTIVE_NAME_VAL) {
+            return name;
+        }
+    }
+
     struct Userdata {
         uid_t uid;
         char* name;
@@ -144,6 +154,10 @@ char* android::uidToName(uid_t u) {
             },
             &userdata);
 
+    if (userdata.name != nullptr) {
+        startPkgMonitor();
+        pkglist_ready = true;
+    }
     return userdata.name;
 }
 
@@ -241,6 +255,8 @@ int main(int argc, char* argv[]) {
                     android::base::KernelLogger(log_id, severity, "logd", file, line, message);
                 }
             });
+
+    initPkgIds();
 
     static const char dev_kmsg[] = "/dev/kmsg";
     int fdDmesg = android_get_control_file(dev_kmsg);
