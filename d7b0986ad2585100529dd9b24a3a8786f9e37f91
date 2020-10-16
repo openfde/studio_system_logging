@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3aa681_ac4ada7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "Thank you for the CL.  I agree that this is an area that we could optimize.  I do have some concerns highlighted inline, if you could take a look at them.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3e6720_3cee751e",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "This variable is not used (caused a compile error).",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6ef058_e1502c4c",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "This symbol is removed and replaced with the `LOG() \u003c\u003c` macros from \u003candroid-base/logging.h\u003e",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036be768_bf21da7f",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "This should be `inotify_init1(IN_CLOEXEC)` since all FD\u0027s should be marked with CLOEXEC.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bde99f2_acb84be9",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "We should use android::base::unique_fd to ensure this FD is closed if any errors occur.  Though also see below my comment about fallbacks.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb34b8b_8af9f89f",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "We should have a fallback in case of failure.  inotify_init() should realistically never fail, so it\u0027d be safe to use `LOG(FATAL) \u003c\u003c ...` to force logd to restart and hopefully fix whatever issue it was having.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f40bf5_534e4b4a",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "It may be worth adding a comment here that the package list is never modified but instead uses the new contents are moved in place of the old ones.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad41328_acc47902",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "Since we\u0027re already using inotify, why not use IN_CREATE for the directory instead of sleeping?",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab03e7db_44d4d225",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "`return` is not an appropriater fallback if this fails.  This doesn\u0027t necessarily need to be fatal though.  We can either ignore this event (and call read_package_list), then continue as if we didn\u0027t hit this issue, or we could tear down the original inotify and retry the whole function.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed03bdc3_6eaee894",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "Same as above: `return` is not an appropriate fallback.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259e0635_7ace43c2",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-16T19:13:11Z",
+      "side": 1,
+      "message": "This can be just `return name;`",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
