@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46710298_ff14a828",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3e6720_3cee751e",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e6ef058_e1502c4c",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-16T19:13:11Z",
       "side": 1,
       "message": "This symbol is removed and replaced with the `LOG() \u003c\u003c` macros from \u003candroid-base/logging.h\u003e",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a085a539_f2f41046",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6ef058_e1502c4c",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -98,6 +140,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea4196e_85b1b506",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bde99f2_acb84be9",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c09648_513e6fb3",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036be768_bf21da7f",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb34b8b_8af9f89f",
@@ -111,6 +195,24 @@
       "writtenOn": "2020-10-16T19:13:11Z",
       "side": 1,
       "message": "We should have a fallback in case of failure.  inotify_init() should realistically never fail, so it\u0027d be safe to use `LOG(FATAL) \u003c\u003c ...` to force logd to restart and hopefully fix whatever issue it was having.",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aa307e_61158020",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb34b8b_8af9f89f",
       "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -132,6 +234,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02d8dd7_1b6088fe",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f40bf5_534e4b4a",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ad41328_acc47902",
@@ -145,6 +265,24 @@
       "writtenOn": "2020-10-16T19:13:11Z",
       "side": 1,
       "message": "Since we\u0027re already using inotify, why not use IN_CREATE for the directory instead of sleeping?",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd1ef39_d8212bd9",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "IN_DELETE_SELF event always generated whether install or delete an app, but it\u0027s not always true for IN_CREATE.",
+      "parentUuid": "3ad41328_acc47902",
       "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -166,6 +304,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d1379b_378c1f45",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab03e7db_44d4d225",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed03bdc3_6eaee894",
@@ -183,6 +339,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c177acb_3de3ee65",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed03bdc3_6eaee894",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "259e0635_7ace43c2",
@@ -196,6 +370,30 @@
       "writtenOn": "2020-10-16T19:13:11Z",
       "side": 1,
       "message": "This can be just `return name;`",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edf6b4c_a6e9685f",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-19T06:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259e0635_7ace43c2",
       "range": {
         "startLine": 127,
         "startChar": 4,
