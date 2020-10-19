@@ -289,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1e6ad5d_1136582c",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-19T22:30:43Z",
+      "side": 1,
+      "message": "I understand why IN_DELETE_SELF is used, but the sleep(3) is the worrisome part here.  Could IN_CREATE help here?  We should be able to monitor the directory until this file is created, or more likely wait until /data is mounted and the file appears.\n\nOtherwise, there is a race condition here:\n1. Attempt inotify_add_watch(), and it fails since /data isn\u0027t mounted yet\n2. sleep 3 seconds\n3. /data is mounted\n4. A log comes from an app and getNameByUid() is called, it returns nullptr since there are no entries in the map yet.\n\nA possible solution is to move \u0027active\u0027 into pkgid_map, and in getNameByUid() if active is false, then we fall back to the original code that calls packagelist_parse().  \n\nEven better, we could delay starting the thread until a successful call to packagelist_parse() happens in getNameByUid(), since then we would know that PACKAGES_LIST_FILE exists.  This would help handling the cases where the thread experiences issues and exits early as well, since subsequent calls to getNameByUid() would .  We\u0027d want to track the thread object (you can use std::thread instead of pthreads to make this easier).\n\nI can push a new CL that does the above if it\u0027d be easier than discussing it here and having you write it.",
+      "parentUuid": "5bd1ef39_d8212bd9",
+      "revId": "d7b0986ad2585100529dd9b24a3a8786f9e37f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab03e7db_44d4d225",
         "filename": "logd/PkgIds.cpp",
         "patchSetId": 1
