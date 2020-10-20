@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d2e446_a531a299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-20T07:56:03Z",
+      "side": 1,
+      "message": "make it more robust following your advice",
+      "revId": "431b04d03021c4592861f04b8bcea043930064de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "You need to include \u003candroid-base/logging.h\u003e in order to use the LOG() macros.",
       "revId": "d58851a4543e1043d2e1651a5150e18a11955531",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c365e1_afb6aa60",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-20T07:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f373809a_3971fe68",
+      "revId": "d58851a4543e1043d2e1651a5150e18a11955531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
