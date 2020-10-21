@@ -86,7 +86,10 @@ int SerializedLogBuffer::Log(log_id_t log_id, log_time realtime, uid_t uid, pid_
 
     auto sequence = sequence_.fetch_add(1, std::memory_order_relaxed);
 
+    pending_write_ = true;
     auto lock = std::lock_guard{logd_lock};
+    pending_write_ = false;
+    FutexWake(&pending_write_);
 
     if (logs_[log_id].empty()) {
         logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
@@ -242,6 +245,9 @@ bool SerializedLogBuffer::FlushTo(
             return false;
         }
 
+        if (pending_write_) {
+            FutexWait(&pending_write_, true);
+        }
         logd_lock.lock();
     }
 
