@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aea7f0c_e4c8204e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "Thanks for the iterations.  I have a handful more comments but this is making good progress!",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5734a5_e49660ee",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "Can you run the clang-format hook in repo before uploading?  There are some slight mistakes that it would catch with whitespace.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81e17ad_61d6c327",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "Types should be formatted like `PkgIdMap`",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00f37cb_ba86960e",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "You can have the below instead of having a constructor\n    std::atomic\u003cbool\u003e running \u003d false;\n    AppIdMap* appid_to_package \u003d nullptr;",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f366a344_c1066c14",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "Can you format all of your functions as `PackageParseCallback`.  I know that a few legacy functions in logd are not formatted like this, but in new code we\u0027re trying to be consistent with the google coding standards: https://google.github.io/styleguide/cppguide.html.\n\nThis is true for `initPkgIds`, etc too, which should be `InitPkgIds`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968b096d_6a8a8e77",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "It may be better to return here instead of sleeping.  3s is a long time to wait, and we can instead rely on subsequent calls to uidToName() to restart the thread.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f4c528_c89774d3",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "I\u0027d rather use a more descriptive return type like std::optional\u003cchar*\u003e here, but I believe this function can be removed (therefore there not be a need for `INACTIVE_NAME_VAL`) if android::uidToName() is moved into this file.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e14641f_14412309",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "There\u0027re 2 subtle race conditions here.  \n\n1) There is a small bit of time between when global-\u003erunning is set to false and the thread actually exits.  If the std::thread object is destroyed in that window, then there\u0027ll be an exception since the thread was not yet joined.\n\nTo fix it you should call global_idmap.pklp_thread-\u003ejoin(); before assigning the new thread to the unique_ptr.\n\n2) There is a race because global-\u003erunning is not set until the thread actually starts running.  It\u0027s unlikely but possible for startPkgMonitor() to be called twice before the 1st thread runs, in which case global-\u003erunning will be false, but the thread will not be exiting.  \n\nTo fix it, you should set global-\u003erunning \u003d true before starting the thread.",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d4a739_fc2d2feb",
+        "filename": "logd/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-22T22:56:01Z",
+      "side": 1,
+      "message": "I would move this entire function to PkgIds.cpp.  It can be simplified if it directly makes use of `global`.\n\nYou could have:\n\n  char* android::uidToName(uid_t uid) {\n    std::lock_guard guard(\u0026global-\u003elock);\n    if (global-\u003eactive) {\n      // return value from cache\n    }\n    // Do full lookup with packagelist_parse()\n    if (userdata.name !\u003d nullptr) {\n      // Launch thread if not running\n    }\n  }\n\nNote that I\u0027m using a std::mutex instead of an rwlock here since we\u0027ll set variables as well.  std::mutex should be easier to handle since we have RAII locking mechanisms too.\n\nIs uidToName() called often from multiple threads?  It appears that a majority of calls come from UidToNameLocked() in LogStatistics.cpp, and as it\u0027s name indicates it is already locked, so I don\u0027t believe you\u0027re gaining any performance with the rwlock.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
