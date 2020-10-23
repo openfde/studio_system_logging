@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720653ec_98a85568",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5734a5_e49660ee",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81e17ad_61d6c327",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-22T22:56:01Z",
       "side": 1,
       "message": "Types should be formatted like `PkgIdMap`",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac88e4d5_6cbbbd17",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81e17ad_61d6c327",
       "range": {
         "startLine": 40,
         "startChar": 7,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39448bb_2047e614",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e00f37cb_ba86960e",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f366a344_c1066c14",
@@ -94,6 +160,30 @@
       "writtenOn": "2020-10-22T22:56:01Z",
       "side": 1,
       "message": "Can you format all of your functions as `PackageParseCallback`.  I know that a few legacy functions in logd are not formatted like this, but in new code we\u0027re trying to be consistent with the google coding standards: https://google.github.io/styleguide/cppguide.html.\n\nThis is true for `initPkgIds`, etc too, which should be `InitPkgIds`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d25a31_663f6a92",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f366a344_c1066c14",
       "range": {
         "startLine": 54,
         "startChar": 12,
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71567e40_32766f83",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968b096d_6a8a8e77",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f4c528_c89774d3",
@@ -134,6 +242,24 @@
       "writtenOn": "2020-10-22T22:56:01Z",
       "side": 1,
       "message": "I\u0027d rather use a more descriptive return type like std::optional\u003cchar*\u003e here, but I believe this function can be removed (therefore there not be a need for `INACTIVE_NAME_VAL`) if android::uidToName() is moved into this file.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9410cfc_df2d0c96",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f4c528_c89774d3",
       "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -161,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b15d829_b2fdc83e",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e14641f_14412309",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d4a739_fc2d2feb",
@@ -174,6 +324,24 @@
       "writtenOn": "2020-10-22T22:56:01Z",
       "side": 1,
       "message": "I would move this entire function to PkgIds.cpp.  It can be simplified if it directly makes use of `global`.\n\nYou could have:\n\n  char* android::uidToName(uid_t uid) {\n    std::lock_guard guard(\u0026global-\u003elock);\n    if (global-\u003eactive) {\n      // return value from cache\n    }\n    // Do full lookup with packagelist_parse()\n    if (userdata.name !\u003d nullptr) {\n      // Launch thread if not running\n    }\n  }\n\nNote that I\u0027m using a std::mutex instead of an rwlock here since we\u0027ll set variables as well.  std::mutex should be easier to handle since we have RAII locking mechanisms too.\n\nIs uidToName() called often from multiple threads?  It appears that a majority of calls come from UidToNameLocked() in LogStatistics.cpp, and as it\u0027s name indicates it is already locked, so I don\u0027t believe you\u0027re gaining any performance with the rwlock.",
+      "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d10b67_90674dfa",
+        "filename": "logd/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1782250
+      },
+      "writtenOn": "2020-10-23T11:46:11Z",
+      "side": 1,
+      "message": "yes, there has been some path such as (in logd.auditd thread: auditParse-\u003eandroid::uidToName) calling uidToName, even so, we still need lock to protect the \u0027global\u0027 member variables.\nAlso, it should be better to narrow down the lock scope excluding packagelist_parse.",
+      "parentUuid": "76d4a739_fc2d2feb",
       "revId": "40ced57709267e6f80e6191b3d7670c5ccdcf3db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
