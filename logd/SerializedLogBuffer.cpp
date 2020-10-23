@@ -18,6 +18,7 @@
 
 #include <sys/prctl.h>
 
+#include <cstdint>
 #include <limits>
 
 #include <android-base/logging.h>
@@ -79,32 +80,66 @@ int SerializedLogBuffer::Log(log_id_t log_id, log_time realtime, uid_t uid, pid_
         len = LOGGER_ENTRY_MAX_PAYLOAD;
     }
 
-    if (!ShouldLog(log_id, msg, len)) {
-        stats_->AddTotal(log_id, len);
-        return -EACCES;
+    ReceivedLogMessage message = {
+            .log_id = log_id,
+            .realtime = realtime,
+            .uid = uid,
+            .pid = pid,
+            .tid = tid,
+    };
+    message.msg = std::string(msg, len);
+    auto guard = std::lock_guard(received_messages_lock_);
+    received_messages_.emplace_back(std::move(message));
+    if (!running_) {
+        running_ = true;
+        auto log_thread = std::thread([this] { LogThread(); });
+        std::swap(log_thread_, log_thread);
     }
 
-    auto sequence = sequence_.fetch_add(1, std::memory_order_relaxed);
-
-    auto lock = std::lock_guard{logd_lock};
-
-    if (logs_[log_id].empty()) {
-        logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
-    }
-
-    auto total_len = sizeof(SerializedLogEntry) + len;
-    if (!logs_[log_id].back().CanLog(total_len)) {
-        logs_[log_id].back().FinishWriting();
-        logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
-    }
-
-    auto entry = logs_[log_id].back().Log(sequence, realtime, uid, pid, tid, msg, len);
-    stats_->Add(entry->ToLogStatisticsElement(log_id));
-
-    MaybePrune(log_id);
-
-    reader_list_->NotifyNewLog(1 << log_id);
     return len;
+}
+
+void SerializedLogBuffer::LogThread() {
+    while (running_) {
+        std::vector<ReceivedLogMessage> messages;
+        {
+            auto guard = std::lock_guard(received_messages_lock_);
+            std::swap(messages, received_messages_);
+        }
+
+        for (const auto& message : messages) {
+            log_id_t log_id = message.log_id;
+            uint16_t len = message.msg.size();
+
+            if (!ShouldLog(message.log_id, message.msg.c_str(), len)) {
+                stats_->AddTotal(log_id, len);
+                continue;
+            }
+
+            auto sequence = sequence_.fetch_add(1, std::memory_order_relaxed);
+
+            auto lock = std::lock_guard{logd_lock};
+
+            if (logs_[log_id].empty()) {
+                logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
+            }
+
+            auto total_len = sizeof(SerializedLogEntry) + len;
+            if (!logs_[log_id].back().CanLog(total_len)) {
+                logs_[log_id].back().FinishWriting();
+                logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
+            }
+
+            auto entry =
+                    logs_[log_id].back().Log(sequence, message.realtime, message.uid, message.pid,
+                                             message.tid, message.msg.c_str(), len);
+            stats_->Add(entry->ToLogStatisticsElement(log_id));
+
+            MaybePrune(log_id);
+
+            reader_list_->NotifyNewLog(1 << log_id);
+        }
+    }
 }
 
 void SerializedLogBuffer::MaybePrune(log_id_t log_id) {

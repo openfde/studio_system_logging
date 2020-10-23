@@ -37,6 +37,10 @@
 class SerializedLogBuffer final : public LogBuffer {
   public:
     SerializedLogBuffer(LogReaderList* reader_list, LogTags* tags, LogStatistics* stats);
+    ~SerializedLogBuffer() {
+        running_ = false;
+        log_thread_.join();
+    }
     void Init() override;
 
     int Log(log_id_t log_id, log_time realtime, uid_t uid, pid_t pid, pid_t tid, const char* msg,
@@ -55,6 +59,15 @@ class SerializedLogBuffer final : public LogBuffer {
     uint64_t sequence() const override { return sequence_.load(std::memory_order_relaxed); }
 
   private:
+    struct ReceivedLogMessage {
+        log_id_t log_id;
+        log_time realtime;
+        uid_t uid;
+        pid_t pid;
+        pid_t tid;
+        std::string msg;
+    };
+
     bool ShouldLog(log_id_t log_id, const char* msg, uint16_t len);
     void MaybePrune(log_id_t log_id) REQUIRES(logd_lock);
     void Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid) REQUIRES(logd_lock);
@@ -62,6 +75,7 @@ class SerializedLogBuffer final : public LogBuffer {
             REQUIRES(logd_lock);
     void RemoveChunkFromStats(log_id_t log_id, SerializedLogChunk& chunk);
     size_t GetSizeUsed(log_id_t id) REQUIRES(logd_lock);
+    void LogThread() EXCLUDES(logd_lock, received_messages_lock_);
 
     LogReaderList* reader_list_;
     LogTags* tags_;
@@ -71,4 +85,9 @@ class SerializedLogBuffer final : public LogBuffer {
     std::list<SerializedLogChunk> logs_[LOG_ID_MAX] GUARDED_BY(logd_lock);
 
     std::atomic<uint64_t> sequence_ = 1;
+    std::atomic<bool> running_ = false;
+
+    std::vector<ReceivedLogMessage> received_messages_ GUARDED_BY(received_messages_lock_);
+    std::mutex received_messages_lock_;
+    std::thread log_thread_;
 };
