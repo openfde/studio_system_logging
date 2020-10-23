@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e41ca5_b109dd6e",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-23T17:10:45Z",
+      "side": 1,
+      "message": "Let\u0027s move this line one higher, such that we\u0027re sure that the errno of inotify_add_watch() is preserved to the below PLOG call.",
+      "revId": "43ae3092eff808bc7f504fc4b35bf76d2fb4083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900db640_eaa13d45",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-23T17:10:45Z",
+      "side": 1,
+      "message": "PLOG, so that we can capture errno.",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "43ae3092eff808bc7f504fc4b35bf76d2fb4083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3328ea_21ba7fae",
+        "filename": "logd/PkgIds.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-23T17:10:45Z",
+      "side": 1,
+      "message": "We need to set gPkgIdMap.running \u003d true; here before creating the new thread object.",
+      "revId": "43ae3092eff808bc7f504fc4b35bf76d2fb4083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
