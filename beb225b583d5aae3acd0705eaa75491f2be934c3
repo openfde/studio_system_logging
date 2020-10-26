@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3482591d_7837ae56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-26T16:28:52Z",
+      "side": 1,
+      "message": "Was there anything wrong with the patchset that I uploaded that you reverted back to the previous one?",
+      "revId": "beb225b583d5aae3acd0705eaa75491f2be934c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
