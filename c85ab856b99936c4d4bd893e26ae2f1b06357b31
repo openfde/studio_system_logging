@@ -16,6 +16,23 @@
       "message": "This should work as intended.  I\u0027m open to ideas on how this could be made better though.",
       "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8989a897_4a337a70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-10-29T00:20:45Z",
+      "side": 1,
+      "message": "Does this just push things over in the other direction, where a spammy logger will prevent readers from ever reading any logs?",
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
