@@ -91,6 +91,30 @@
       },
       "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f83a89b_11a55c20",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-29T01:04:31Z",
+      "side": 1,
+      "message": "This function requires the logd to be locked when it\u0027s called (the header has this annotation).  We unlock the lock on line 253, so that we don\u0027t block other threads while calling Flush() on line 255, since that call may block for some time.  This line locks it again before continuing.",
+      "parentUuid": "52c85679_9c735ccd",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
