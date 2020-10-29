@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c147f896_6a42c699",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2020-10-29T01:05:55Z",
+      "side": 1,
+      "message": "What if the writer thread immediately executed its routine and called FutexWake(\u0026pending_write_) before line 217? Would this cause the Futex to block until the next log write or is wait idempotent?\n\nAlso, why not using std::future?",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52c85679_9c735ccd",
         "filename": "logd/SerializedLogBuffer.cpp",
         "patchSetId": 2
