@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef7bd78a_9cb9b6d5",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-29T01:19:33Z",
+      "side": 1,
+      "message": "This wakes immediately if pending_write_ isn\u0027t \u0027true\u0027 when the wait begins.\n\nstd::future isn\u0027t particularly efficient.  It would add another mutex + condition variable, when we really just need the futex calls.",
+      "parentUuid": "c147f896_6a42c699",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52c85679_9c735ccd",
         "filename": "logd/SerializedLogBuffer.cpp",
         "patchSetId": 2
