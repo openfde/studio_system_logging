@@ -50,6 +50,24 @@
       "message": "Does this just push things over in the other direction, where a spammy logger will prevent readers from ever reading any logs?",
       "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260adb11_507a4f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-10-29T00:53:47Z",
+      "side": 1,
+      "message": "It shouldn\u0027t; there\u0027s plenty that logd.writer does in between attempts to acquire the lock: recvmsg(), etc.\n\nI was running LOG(ERROR) in a tight loop (100k+ logs per second) and the threads were cooperating.  With a less tight loop (10k logs per second), logd.writer finishes in \u003c20us, leaving a huge amount of CPU time for the other thread.",
+      "parentUuid": "a95e7f0d_fcedf8a3",
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
