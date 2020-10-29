@@ -68,6 +68,29 @@
       "parentUuid": "a95e7f0d_fcedf8a3",
       "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c85679_9c735ccd",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2020-10-29T00:58:07Z",
+      "side": 1,
+      "message": "I am a little bit confused here, where does this loop lock logd_lock as the last statement instead of the first?",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
