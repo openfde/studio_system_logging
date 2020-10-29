@@ -72,6 +72,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a1e5b86_78a5becf",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-10-29T23:15:21Z",
+      "side": 1,
+      "message": "worth a code comment with a link to the bug(s)?",
+      "revId": "c85ab856b99936c4d4bd893e26ae2f1b06357b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c147f896_6a42c699",
         "filename": "logd/SerializedLogBuffer.cpp",
         "patchSetId": 2
