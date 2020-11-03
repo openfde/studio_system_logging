@@ -87,6 +87,24 @@
       "parentUuid": "eff6b55c_38485d55",
       "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e8624c_968b40b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-03T20:47:19Z",
+      "side": 1,
+      "message": "I\u0027m not even sure anymore.  I remember adding the below ones due to various requests; are we able to get rid of any now?\n\n    \u003coption name\u003d\"config-descriptor:metadata\" key\u003d\"component\" value\u003d\"systems\" /\u003e\n    \u003coption name\u003d\"config-descriptor:metadata\" key\u003d\"parameter\" value\u003d\"not_instant_app\" /\u003e\n    \u003coption name\u003d\"config-descriptor:metadata\" key\u003d\"parameter\" value\u003d\"multi_abi\" /\u003e\n    \u003coption name\u003d\"config-descriptor:metadata\" key\u003d\"parameter\" value\u003d\"secondary_user\" /\u003e\n\nThe real question; that I can\u0027t find any answers to is how to get AndroidTest.xml to only apply to specific tests.",
+      "parentUuid": "16ca16be_636bb8f2",
+      "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
