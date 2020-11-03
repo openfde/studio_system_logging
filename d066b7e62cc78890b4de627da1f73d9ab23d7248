@@ -51,6 +51,24 @@
       "parentUuid": "0eec5b0b_bf558a6a",
       "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff6b55c_38485d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-03T20:25:36Z",
+      "side": 1,
+      "message": "They\u0027re both just built as cc_test, so I figure despite the name, if I mark host: true, it should work fine?\n\nIt looks like AndroidTest.xml applies to any given test built in the same directory as that file?  I\u0027m looking to see if I can force these host tests to ignore it.",
+      "parentUuid": "29fee534_b3a41e14",
+      "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
