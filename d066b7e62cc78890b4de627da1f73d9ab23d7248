@@ -33,6 +33,24 @@
       "message": "com.android.tradefed.targetprep.TargetSetupError[CONFIGURED_ARTIFACT_NOT_FOUND|500006|CUSTOMER_ISSUE]: Local source file \u0027CtsLiblogTestCases\u0027 does not exist [null-device-0 unknown:unknown unknown]\n\nI\u0027m guessing I need to change AndroidTest.xml to fix this?  \n\nAlternatively, I should be able to add host: true to CtsLiblogTestCases, no?  I don\u0027t see other TEST_MAPPING files with \u0027Cts...\u0027 tests running on host, but I don\u0027t see why not either.",
       "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fee534_b3a41e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-03T20:19:48Z",
+      "side": 1,
+      "message": "what does running cts tests on host even mean?",
+      "parentUuid": "0eec5b0b_bf558a6a",
+      "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
