@@ -105,6 +105,23 @@
       "parentUuid": "16ca16be_636bb8f2",
       "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716cb12e_cd00ea76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1591737
+      },
+      "writtenOn": "2020-11-04T01:16:35Z",
+      "side": 1,
+      "message": "If a test needs a custom test config that\u0027s different from AndroidTest.xml, the custom config file can be specified as \"test_config\" property of the target. Does that solve the problem?",
+      "revId": "d066b7e62cc78890b4de627da1f73d9ab23d7248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
