@@ -139,9 +139,16 @@ void SerializedLogBuffer::RemoveChunkFromStats(log_id_t log_id, SerializedLogChu
 
 void SerializedLogBuffer::NotifyReadersOfPrune(
         log_id_t log_id, const std::list<SerializedLogChunk>::iterator& chunk) {
-    for (const auto& reader_thread : reader_list_->reader_threads()) {
-        auto& state = reinterpret_cast<SerializedFlushToState&>(reader_thread->flush_to_state());
-        state.Prune(log_id, chunk);
+    auto it = reader_flush_to_states_.begin();
+    while (it != reader_flush_to_states_.end()) {
+        auto abstract_state = it->lock();
+        if (!abstract_state) {
+            it = reader_flush_to_states_.erase(it);
+            continue;
+        }
+        auto* state = reinterpret_cast<SerializedFlushToState*>(abstract_state.get());
+        state->Prune(log_id, chunk);
+        it++;
     }
 }
 
@@ -200,9 +207,11 @@ void SerializedLogBuffer::Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid
     }
 }
 
-std::unique_ptr<FlushToState> SerializedLogBuffer::CreateFlushToState(uint64_t start,
+std::shared_ptr<FlushToState> SerializedLogBuffer::CreateFlushToState(uint64_t start,
                                                                       LogMask log_mask) {
-    return std::make_unique<SerializedFlushToState>(start, log_mask, logs_);
+    std::shared_ptr<FlushToState> state(new SerializedFlushToState(start, log_mask, logs_));
+    reader_flush_to_states_.emplace_back(state);
+    return state;
 }
 
 bool SerializedLogBuffer::FlushTo(

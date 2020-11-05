@@ -193,8 +193,7 @@ TEST_P(LogBufferTest, smoke) {
     {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, nullptr));
-        std::unique_ptr<FlushToState> flush_to_state =
-                log_buffer_->CreateFlushToState(1, kLogMaskAll);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, kLogMaskAll);
         EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
         EXPECT_EQ(2ULL, flush_to_state->start());
     }
@@ -446,8 +445,7 @@ TEST_P(LogBufferTest, clear_logs) {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(
                 new TestWriter(&read_log_messages_after_clear, nullptr));
-        std::unique_ptr<FlushToState> flush_to_state =
-                log_buffer_->CreateFlushToState(1, kLogMaskAll);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, kLogMaskAll);
         EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
         EXPECT_EQ(7ULL, flush_to_state->start());
     }

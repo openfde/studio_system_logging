@@ -127,9 +127,9 @@ class ChattyFlushToState : public FlushToState {
     bool drop_chatty_messages_ = true;
 };
 
-std::unique_ptr<FlushToState> SimpleLogBuffer::CreateFlushToState(uint64_t start,
+std::shared_ptr<FlushToState> SimpleLogBuffer::CreateFlushToState(uint64_t start,
                                                                   LogMask log_mask) {
-    return std::make_unique<ChattyFlushToState>(start, log_mask);
+    return std::shared_ptr<FlushToState>(new ChattyFlushToState(start, log_mask));
 }
 
 bool SimpleLogBuffer::FlushTo(

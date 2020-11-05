@@ -64,8 +64,7 @@ TEST_P(ChattyLogBufferTest, deduplication_simple) {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, nullptr));
 
-        std::unique_ptr<FlushToState> flush_to_state =
-                log_buffer_->CreateFlushToState(1, kLogMaskAll);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, kLogMaskAll);
         EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
     }
 
@@ -125,8 +124,7 @@ TEST_P(ChattyLogBufferTest, deduplication_overflow) {
     {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, nullptr));
-        std::unique_ptr<FlushToState> flush_to_state =
-                log_buffer_->CreateFlushToState(1, kLogMaskAll);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, kLogMaskAll);
         EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
     }
 
@@ -185,8 +183,7 @@ TEST_P(ChattyLogBufferTest, deduplication_liblog) {
     {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, nullptr));
-        std::unique_ptr<FlushToState> flush_to_state =
-                log_buffer_->CreateFlushToState(1, kLogMaskAll);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, kLogMaskAll);
         EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
     }
 

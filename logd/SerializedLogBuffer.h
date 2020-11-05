@@ -41,7 +41,7 @@ class SerializedLogBuffer final : public LogBuffer {
 
     int Log(log_id_t log_id, log_time realtime, uid_t uid, pid_t pid, pid_t tid, const char* msg,
             uint16_t len) override;
-    std::unique_ptr<FlushToState> CreateFlushToState(uint64_t start, LogMask log_mask)
+    std::shared_ptr<FlushToState> CreateFlushToState(uint64_t start, LogMask log_mask)
             REQUIRES(logd_lock) override;
     bool FlushTo(LogWriter* writer, FlushToState& state,
                  const std::function<FilterResult(log_id_t log_id, pid_t pid, uint64_t sequence,
@@ -73,4 +73,6 @@ class SerializedLogBuffer final : public LogBuffer {
     std::atomic<uint64_t> sequence_ = 1;
 
     std::atomic<bool> pending_write_ = false;
+
+    std::vector<std::weak_ptr<FlushToState>> reader_flush_to_states_;
 };

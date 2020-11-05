@@ -323,7 +323,7 @@ class PrintLogs : public SingleBufferOperation {
     void End() override {
         auto lock = std::lock_guard{logd_lock};
         std::unique_ptr<LogWriter> test_writer(new StdoutWriter());
-        std::unique_ptr<FlushToState> flush_to_state = log_buffer_->CreateFlushToState(1, mask_);
+        auto flush_to_state = log_buffer_->CreateFlushToState(1, mask_);
         log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr);
 
         auto stats_string = stats_->Format(0, 0, mask_);
