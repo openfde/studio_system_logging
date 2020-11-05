@@ -34,6 +34,23 @@
       "parentUuid": "48c95d25_d8f8028b",
       "revId": "d249e35babd4aeb758d1a2542e461bc591975c3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359a1161_58c5c610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-05T19:58:37Z",
+      "side": 1,
+      "message": "Host and device tests are running in presubmit with this CL so I\u0027ll submit it now.  If I\u0027m wrong that those tests will also run in postsubmit, then I\u0027ll handle that in another CL.",
+      "revId": "d249e35babd4aeb758d1a2542e461bc591975c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
