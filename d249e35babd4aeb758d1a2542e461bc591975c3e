@@ -16,6 +16,24 @@
       "message": "do you want to get them in postsubmit too?",
       "revId": "d249e35babd4aeb758d1a2542e461bc591975c3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df682d4_74434b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-05T19:35:29Z",
+      "side": 1,
+      "message": "I thought all presubmit tests also run in postsubmit?",
+      "parentUuid": "48c95d25_d8f8028b",
+      "revId": "d249e35babd4aeb758d1a2542e461bc591975c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
