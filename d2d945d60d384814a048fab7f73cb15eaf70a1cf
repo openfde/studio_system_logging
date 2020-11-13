@@ -16,6 +16,24 @@
       "message": "\u003e\u003d?",
       "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7856661f_780a588a",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-13T19:24:12Z",
+      "side": 1,
+      "message": "Is this likely enough that we need to check for it?  Someone would have to close STDIN_FILENO right before logging.\n\nSince we\u0027re using \u00270\u0027 as the uninitialized value, we\u0027d need to ensure new_fd above is not 0 to handle that (this check would then be okay as is).",
+      "parentUuid": "916fdf2b_04d903da",
+      "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
