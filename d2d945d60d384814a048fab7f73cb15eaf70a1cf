@@ -34,6 +34,24 @@
       "parentUuid": "916fdf2b_04d903da",
       "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d4f630_50285785",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-13T19:25:56Z",
+      "side": 1,
+      "message": "seems like using 0 as unset is a bug for that reason though?\n\n(there\u0027s nothing to stop you using -2 if you need to distinguish \"tried and failed\" from \"didn\u0027t try\" though.)",
+      "parentUuid": "7856661f_780a588a",
+      "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
