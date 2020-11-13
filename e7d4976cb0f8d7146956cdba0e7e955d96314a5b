@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f4606d_8fc0dd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-13T20:42:10Z",
+      "side": 1,
+      "message": "(but i do think this is right now :-) )",
+      "revId": "e7d4976cb0f8d7146956cdba0e7e955d96314a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45aba23f_d35a2551",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-13T20:42:10Z",
+      "side": 1,
+      "message": "(or you could dup()?)",
+      "revId": "e7d4976cb0f8d7146956cdba0e7e955d96314a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6a8991_84612651",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-13T20:42:10Z",
+      "side": 1,
+      "message": "i\u0027m not sure i get this?\n\nif you\u0027re doing what i think you\u0027re doing, would this be clearer as a `if (new_fd \u003d\u003d -1) return;` up on L53 and then an unconditional `close(new_fd);` here?\n\noh, yeah: because you actually _want_ to store the -1 to avoid retrying.\n\nit might be better to break up the big comment before the function and spread it throughout the function? explain that L41 handles both the successful and unsuccessful cases, for example, and that here we might be dealing with success or failure too. (saying `new_fd !\u003d -1` might be a bit clearer too [since the previous block handled the 0 case, so 0 _isn\u0027t_ the point here and is a bit of a red herring]?)",
+      "revId": "e7d4976cb0f8d7146956cdba0e7e955d96314a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
