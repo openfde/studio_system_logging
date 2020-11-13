@@ -52,6 +52,24 @@
       "parentUuid": "7856661f_780a588a",
       "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543fa07d_d75a5eca",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-13T19:46:58Z",
+      "side": 1,
+      "message": "There\u0027re subtle issues using anything but \u00270\u0027 though.  If static constructors log before the static initialization of pmsg_fd to -2 happens, then we\u0027d see the wrong value.\n\nI believe static constructors and static initialization happen sequentially, right?  But .bss is zero\u0027ed earlier, so relying on pmsg_fd to be 0 should be safe.\n\nIt\u0027s would be an issue in general if stdin was actually connected to pmsg though, right?  If we\u0027re actually worried that open() may return 0 here, perhaps we do call open() again to ensure we get a non-zero fd?",
+      "parentUuid": "52d4f630_50285785",
+      "revId": "d2d945d60d384814a048fab7f73cb15eaf70a1cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
