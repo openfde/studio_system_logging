@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3470e3d_dc80afa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-16T17:33:10Z",
+      "side": 1,
+      "message": "gah... for some reason i thought there was a magic value you could use with dup3(2) to get the combination you want, but i seem to have just imagined that. that\u0027s annoying. (especially because dup(2) calls `get_unused_fd_flags(0)` so the implementation\u0027s basically there.)",
+      "revId": "ce8fb8f68a4d0ae74ef41f28c5152cde8b472d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
