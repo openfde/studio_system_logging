@@ -16,6 +16,75 @@
       "message": "I should deduplicate these tests a bit, but here\u0027s initial tests for tail.",
       "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1c6591_8af4477b",
+        "filename": "logd/LogBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-17T20:53:47Z",
+      "side": 1,
+      "message": "helper for this?",
+      "range": {
+        "startLine": 458,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 30
+      },
+      "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4899e7_1c5ae031",
+        "filename": "logd/LogBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-17T20:53:47Z",
+      "side": 1,
+      "message": "and this?",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 5
+      },
+      "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790c786b_3e86dd87",
+        "filename": "logd/LogBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-11-17T20:53:47Z",
+      "side": 1,
+      "message": "just write this inline with chrono literals?",
+      "range": {
+        "startLine": 523,
+        "startChar": 31,
+        "endLine": 523,
+        "endChar": 42
+      },
+      "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
