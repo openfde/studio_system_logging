@@ -85,6 +85,30 @@
       },
       "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c08be_508aab3d",
+        "filename": "logd/LogBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-17T21:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790c786b_3e86dd87",
+      "range": {
+        "startLine": 523,
+        "startChar": 31,
+        "endLine": 523,
+        "endChar": 42
+      },
+      "revId": "88d2f5a0a3564d530b114f1fe3eef648ab7acfc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
