@@ -16,6 +16,23 @@
       "message": "I\u0027ll dedupe the other code later.",
       "revId": "0f7ec30b2c19e573bb9666c8b7fd3f52892499f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e07be4_4c687123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-11-18T17:37:01Z",
+      "side": 1,
+      "message": "I\u0027ll dedupe the test code in a different CL; I\u0027d rather land this as-is now.",
+      "revId": "0f7ec30b2c19e573bb9666c8b7fd3f52892499f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
