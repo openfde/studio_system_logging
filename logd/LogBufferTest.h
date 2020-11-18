@@ -22,6 +22,7 @@
 #include <gtest/gtest.h>
 
 #include "ChattyLogBuffer.h"
+#include "LogBuffer.h"
 #include "LogReaderList.h"
 #include "LogStatistics.h"
 #include "LogTags.h"
@@ -86,6 +87,53 @@ class LogBufferTest : public testing::TestWithParam<std::string> {
                                        entry.tid, message.c_str(), message.size()),
                       0);
         }
+    }
+
+    struct FlushMessagesResult {
+        std::vector<LogMessage> messages;
+        uint64_t next_sequence;
+    };
+
+    FlushMessagesResult FlushMessages(uint64_t sequence = 1, LogMask log_mask = kLogMaskAll) {
+        std::vector<LogMessage> read_log_messages;
+        auto lock = std::lock_guard{logd_lock};
+        std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, nullptr));
+
+        auto flush_to_state = log_buffer_->CreateFlushToState(sequence, log_mask);
+        EXPECT_TRUE(log_buffer_->FlushTo(test_writer.get(), *flush_to_state, nullptr));
+        return {read_log_messages, flush_to_state->start()};
+    }
+
+    struct ReadLogMessageParams {
+        unsigned long tail = 0;
+        LogMask log_mask = kLogMaskAll;
+        pid_t pid = 0;
+        log_time start_time = {};
+        uint64_t sequence = 1;
+        std::chrono::steady_clock::time_point deadline = {};
+    };
+
+    std::vector<LogMessage> ReadLogMessages(const ReadLogMessageParams& params) {
+        std::vector<LogMessage> read_log_messages;
+        bool released = false;
+        {
+            auto lock = std::lock_guard{logd_lock};
+            std::unique_ptr<LogWriter> test_writer(new TestWriter(&read_log_messages, &released));
+            std::unique_ptr<LogReaderThread> log_reader(
+                    new LogReaderThread(log_buffer_.get(), &reader_list_, std::move(test_writer),
+                                        true, params.tail, params.log_mask, params.pid,
+                                        params.start_time, params.sequence, params.deadline));
+            reader_list_.reader_threads().emplace_back(std::move(log_reader));
+        }
+
+        while (!released) {
+            usleep(5000);
+        }
+
+        auto lock = std::lock_guard{logd_lock};
+        EXPECT_EQ(0U, reader_list_.reader_threads().size());
+
+        return read_log_messages;
     }
 
     LogReaderList reader_list_;
