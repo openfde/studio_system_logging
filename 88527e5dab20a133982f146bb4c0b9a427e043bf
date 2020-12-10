@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878c2e1d_48415964",
+        "filename": "logd/LogPermissions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-10T17:53:14Z",
+      "side": 1,
+      "message": "link to https://source.android.com/devices/architecture/kernel/android-common and say that this probably means \"you can\u0027t remove this before 2024\" (aiui)?",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 24
+      },
+      "revId": "88527e5dab20a133982f146bb4c0b9a427e043bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80bb35_4a43f952",
+        "filename": "logd/logd_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-10T17:53:14Z",
+      "side": 1,
+      "message": "(you can use ASSERT_EXIT for this kind of thing to leave the fork()/waitpid() boilerplate to gtest instead.)",
+      "range": {
+        "startLine": 887,
+        "startChar": 8,
+        "endLine": 904,
+        "endChar": 28
+      },
+      "revId": "88527e5dab20a133982f146bb4c0b9a427e043bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
