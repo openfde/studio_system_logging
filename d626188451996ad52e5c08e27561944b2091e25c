@@ -16,6 +16,24 @@
       "message": "static? (i was a bit confused by sock vs sock_ at first.)",
       "revId": "d626188451996ad52e5c08e27561944b2091e25c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193bd7d5_0a2ac723",
+        "filename": "liblog/logd_writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-12-11T18:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3282c5cd_4fb9d36e",
+      "revId": "d626188451996ad52e5c08e27561944b2091e25c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
