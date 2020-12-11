@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Tom Cherry <tomcherry@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Bypass-Presubmit+1: Yi Kong <yikong@google.com>
+Submitted-by: Yi Kong <yikong@google.com>
+Submitted-at: Fri, 11 Dec 2020 18:48:06 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/logging/+/1526358
+Project: platform/system/logging
+Branch: refs/heads/master
