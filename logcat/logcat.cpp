@@ -113,16 +113,18 @@ class Logcat {
 #define F2FS_IOC_SET_PIN_FILE _IOW(F2FS_IOCTL_MAGIC, 13, __u32)
 #endif
 
-static int openLogFile(const char* pathname, size_t sizeKB) {
+static int openLogFile(const char* pathname, [[maybe_unused]] size_t sizeKB) {
     int fd = open(pathname, O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, S_IRUSR | S_IWUSR | S_IRGRP);
     if (fd < 0) {
         return fd;
     }
 
+#ifdef __ANDROID__
     // no need to check errors
     __u32 set = 1;
     ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
     fallocate(fd, FALLOC_FL_KEEP_SIZE, 0, (sizeKB << 10));
+#endif
     return fd;
 }
 
@@ -132,9 +134,11 @@ static void closeLogFile(const char* pathname) {
         return;
     }
 
+#ifdef __ANDROID__
     // no need to check errors
     __u32 set = 0;
     ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
+#endif
     close(fd);
 }
 
@@ -288,10 +292,8 @@ void Logcat::SetupOutputAndSchedulingPolicy(bool blocking) {
 
 // clang-format off
 static void show_help() {
-    const char* cmd = getprogname();
-
-    fprintf(stderr, "Usage: %s [options] [filterspecs]\n", cmd);
-
+    fprintf(stderr, "Usage: logcat [options] [filterspecs]\n");
+#ifdef __ANDROID__
     fprintf(stderr, R"init(
 General options:
   -b, --buffer=<buffer>       Request alternate ring buffer(s):
@@ -368,6 +370,42 @@ Filtering:
                               numeric values. This option is only useful for the 'root', 'log', and
                               'system' users since only those users can view logs from other users.
 )init");
+#else
+    fprintf(stderr, R"init(
+General options:
+  -b, --buffer=<buffer>       Request alternate ring buffer(s):
+                                main system radio events crash default all
+                              Multiple -b parameters or comma separated list of buffers are
+                              allowed. Buffers are interleaved.
+                              Default -b main,system,crash,kernel.
+  --pid=<pid>                 Only print logs from the given pid(s).
+
+Formatting:
+  -v, --format=<format>       Sets log print format verb and adverbs, where <format> is one of:
+                                brief help long process raw tag thread threadtime time
+                              Modifying adverbs can be added:
+                                color descriptive epoch monotonic printable uid usec UTC year zone
+                              Multiple -v parameters or comma separated list of format and format
+                              modifiers are allowed.
+  -D, --dividers              Print dividers between each log buffer.
+
+Filtering:
+  -s                          Set default filter to silent. Equivalent to filterspec '*:S'
+  -e, --regex=<expr>          Only print lines where the log message matches <expr> where <expr> is
+                              an ECMAScript regular expression.
+  -m, --max-count=<count>     Quit after printing <count> lines. This is meant to be paired with
+                              --regex, but will work on its own.
+  --print                     This option is only applicable when --regex is set and only useful if
+                              --max-count is also provided.
+                              With --print, logcat will print all messages even if they do not
+                              match the regex. Logcat will quit after printing the max-count number
+                              of lines that match the regex.
+  --uid=<uids>                Only display log messages from UIDs present in the comma separate list
+                              <uids>. No name look-up is performed, so UIDs must be provided as
+                              numeric values.
+)init");
+
+#endif
 
     fprintf(stderr, "\nfilterspecs are a series of \n"
                    "  <tag>[:priority]\n\n"
@@ -431,6 +469,7 @@ int Logcat::SetLogFormat(const char* format_string) {
     return android_log_setPrintFormat(logformat_.get(), format);
 }
 
+#ifdef __ANDROID__
 static std::pair<unsigned long, const char*> format_of_size(unsigned long value) {
     static const char multipliers[][3] = {{""}, {"Ki"}, {"Mi"}, {"Gi"}};
     size_t i;
@@ -517,6 +556,7 @@ static log_time lastLogTime(const char* outputFileName) {
     retval += modulo;
     return retval;
 }
+#endif
 
 void ReportErrorName(const std::string& name, bool allow_security,
                      std::vector<std::string>* errors) {
@@ -527,9 +567,14 @@ void ReportErrorName(const std::string& name, bool allow_security,
 
 int Logcat::Run(int argc, char** argv) {
     bool hasSetLogFormat = false;
-    bool clearLog = false;
     bool security_buffer_selected =
             false;  // Do not report errors on the security buffer unless it is explicitly named.
+    std::string forceFilters;
+    unsigned id_mask = 0;
+    std::set<uid_t> uids;
+    bool got_t = false;
+#ifdef __ANDROID__
+    bool clearLog = false;
     bool getLogSize = false;
     bool getPruneList = false;
     bool printStatistics = false;
@@ -537,13 +582,12 @@ int Logcat::Run(int argc, char** argv) {
     const char* setPruneList = nullptr;
     const char* setId = nullptr;
     int mode = 0;
-    std::string forceFilters;
     size_t tail_lines = 0;
     log_time tail_time(log_time::EPOCH);
     size_t pid = 0;
-    bool got_t = false;
-    unsigned id_mask = 0;
-    std::set<uid_t> uids;
+#else
+    std::set<pid_t> pids;
+#endif
 
     if (argc == 2 && !strcmp(argv[1], "--help")) {
         show_help();
@@ -558,54 +602,63 @@ int Logcat::Run(int argc, char** argv) {
     while (true) {
         int option_index = 0;
         // list of long-argument only strings for later comparison
-        static const char pid_str[] = "pid";
         static const char debug_str[] = "debug";
-        static const char id_str[] = "id";
-        static const char wrap_str[] = "wrap";
+        static const char pid_str[] = "pid";
         static const char print_str[] = "print";
         static const char uid_str[] = "uid";
+#ifdef __ANDROID__
+        static const char id_str[] = "id";
+        static const char wrap_str[] = "wrap";
+#endif
         // clang-format off
         static const struct option long_options[] = {
-          { "binary",        no_argument,       nullptr, 'B' },
           { "buffer",        required_argument, nullptr, 'b' },
-          { "buffer-size",   optional_argument, nullptr, 'g' },
-          { "clear",         no_argument,       nullptr, 'c' },
           { debug_str,       no_argument,       nullptr, 0 },
           { "dividers",      no_argument,       nullptr, 'D' },
-          { "file",          required_argument, nullptr, 'f' },
           { "format",        required_argument, nullptr, 'v' },
+          { "help",          no_argument,       nullptr, 'h' },
+          { "max-count",     required_argument, nullptr, 'm' },
+          { pid_str,         required_argument, nullptr, 0 },
+          { print_str,       no_argument,       nullptr, 0 },
+          { "regex",         required_argument, nullptr, 'e' },
+          { uid_str,         required_argument, nullptr, 0 },
+#ifdef __ANDROID__
+          { "binary",        no_argument,       nullptr, 'B' },
+          { "buffer-size",   optional_argument, nullptr, 'g' },
+          { "clear",         no_argument,       nullptr, 'c' },
+          { "file",          required_argument, nullptr, 'f' },
           // hidden and undocumented reserved alias for --regex
           { "grep",          required_argument, nullptr, 'e' },
           // hidden and undocumented reserved alias for --max-count
           { "head",          required_argument, nullptr, 'm' },
-          { "help",          no_argument,       nullptr, 'h' },
           { id_str,          required_argument, nullptr, 0 },
           { "last",          no_argument,       nullptr, 'L' },
-          { "max-count",     required_argument, nullptr, 'm' },
-          { pid_str,         required_argument, nullptr, 0 },
-          { print_str,       no_argument,       nullptr, 0 },
           { "prune",         optional_argument, nullptr, 'p' },
-          { "regex",         required_argument, nullptr, 'e' },
           { "rotate-count",  required_argument, nullptr, 'n' },
           { "rotate-kbytes", required_argument, nullptr, 'r' },
           { "statistics",    no_argument,       nullptr, 'S' },
           // hidden and undocumented reserved alias for -t
           { "tail",          required_argument, nullptr, 't' },
-          { uid_str,         required_argument, nullptr, 0 },
           // support, but ignore and do not document, the optional argument
           { wrap_str,        optional_argument, nullptr, 0 },
+#endif
           { nullptr,         0,                 nullptr, 0 }
         };
         // clang-format on
 
-        int c = getopt_long(argc, argv, ":cdDhLt:T:gG:sQf:r:n:v:b:BSpP:m:e:", long_options,
-                            &option_index);
+        std::string opt_args = ":Dhsv:b:m:e";
+#ifdef __ANDROID__
+        opt_args += "cdLt:T:gG:Qf:r:n:BSpP:";
+#endif
+
+        int c = getopt_long(argc, argv, opt_args.c_str(), long_options, &option_index);
         if (c == -1) break;
 
         switch (c) {
             case 0:
                 // only long options
                 if (long_options[option_index].name == pid_str) {
+#ifdef __ANDROID__
                     if (pid != 0) {
                         error(EXIT_FAILURE, 0, "Only one --pid argument can be provided.");
                     }
@@ -614,7 +667,40 @@ int Logcat::Run(int argc, char** argv) {
                         error(EXIT_FAILURE, 0, "%s %s out of range.",
                               long_options[option_index].name, optarg);
                     }
+#else
+                    auto pid_strings = Split(optarg, delimiters);
+                    for (const auto& pid_string : pid_strings) {
+                        pid_t pid;
+                        if (!android::base::ParseInt(pid_string, &pid)) {
+                            error(EXIT_FAILURE, 0, "Unable to parse pid '%s'", pid_string.c_str());
+                        }
+                        pids.emplace(pid);
+                    }
+#endif
                     break;
+                }
+                if (long_options[option_index].name == print_str) {
+                    print_it_anyways_ = true;
+                    break;
+                }
+                if (long_options[option_index].name == debug_str) {
+                    debug_ = true;
+                    break;
+                }
+                if (long_options[option_index].name == uid_str) {
+                    auto uid_strings = Split(optarg, delimiters);
+                    for (const auto& uid_string : uid_strings) {
+                        uid_t uid;
+                        if (!ParseUint(uid_string, &uid)) {
+                            error(EXIT_FAILURE, 0, "Unable to parse UID '%s'", uid_string.c_str());
+                        }
+                        uids.emplace(uid);
+                    }
+                    break;
+                }
+#ifdef __ANDROID__
+                if (long_options[option_index].name == id_str) {
+                    setId = (optarg && optarg[0]) ? optarg : nullptr;
                 }
                 if (long_options[option_index].name == wrap_str) {
                     mode |= ANDROID_LOG_WRAP | ANDROID_LOG_NONBLOCK;
@@ -631,72 +717,13 @@ int Logcat::Run(int argc, char** argv) {
                     }
                     break;
                 }
-                if (long_options[option_index].name == print_str) {
-                    print_it_anyways_ = true;
-                    break;
-                }
-                if (long_options[option_index].name == debug_str) {
-                    debug_ = true;
-                    break;
-                }
-                if (long_options[option_index].name == id_str) {
-                    setId = (optarg && optarg[0]) ? optarg : nullptr;
-                }
-                if (long_options[option_index].name == uid_str) {
-                    auto uid_strings = Split(optarg, delimiters);
-                    for (const auto& uid_string : uid_strings) {
-                        uid_t uid;
-                        if (!ParseUint(uid_string, &uid)) {
-                            error(EXIT_FAILURE, 0, "Unable to parse UID '%s'", uid_string.c_str());
-                        }
-                        uids.emplace(uid);
-                    }
-                    break;
-                }
+#endif
                 break;
 
             case 's':
                 // default to all silent
                 android_log_addFilterRule(logformat_.get(), "*:s");
                 break;
-
-            case 'c':
-                clearLog = true;
-                break;
-
-            case 'L':
-                mode |= ANDROID_LOG_PSTORE | ANDROID_LOG_NONBLOCK;
-                break;
-
-            case 'd':
-                mode |= ANDROID_LOG_NONBLOCK;
-                break;
-
-            case 't':
-                got_t = true;
-                mode |= ANDROID_LOG_NONBLOCK;
-                FALLTHROUGH_INTENDED;
-            case 'T':
-                if (strspn(optarg, "0123456789") != strlen(optarg)) {
-                    char* cp = parseTime(tail_time, optarg);
-                    if (!cp) {
-                        error(EXIT_FAILURE, 0, "-%c '%s' not in time format.", c, optarg);
-                    }
-                    if (*cp) {
-                        char ch = *cp;
-                        *cp = '\0';
-                        fprintf(stderr, "WARNING: -%c '%s' '%c%s' time truncated\n", c, optarg, ch,
-                                cp + 1);
-                        *cp = ch;
-                    }
-                } else {
-                    if (!ParseUint(optarg, &tail_lines) || tail_lines < 1) {
-                        fprintf(stderr, "WARNING: -%c %s invalid, setting to 1\n", c, optarg);
-                        tail_lines = 1;
-                    }
-                }
-                break;
-
             case 'D':
                 print_dividers_ = true;
                 break;
@@ -705,37 +732,12 @@ int Logcat::Run(int argc, char** argv) {
                 regex_.reset(new std::regex(optarg));
                 break;
 
-            case 'm': {
+            case 'm':
                 if (!ParseUint(optarg, &max_count_) || max_count_ < 1) {
                     error(EXIT_FAILURE, 0, "-%c '%s' isn't an integer greater than zero.", c,
                           optarg);
                 }
-            } break;
-
-            case 'g':
-                if (!optarg) {
-                    getLogSize = true;
-                    break;
-                }
-                FALLTHROUGH_INTENDED;
-
-            case 'G': {
-                if (!ParseByteCount(optarg, &setLogSize) || setLogSize < 1) {
-                    error(EXIT_FAILURE, 0, "-G must be specified as <num><multiplier>.");
-                }
-            } break;
-
-            case 'p':
-                if (!optarg) {
-                    getPruneList = true;
-                    break;
-                }
-                FALLTHROUGH_INTENDED;
-
-            case 'P':
-                setPruneList = optarg;
                 break;
-
             case 'b':
                 for (const auto& buffer : Split(optarg, delimiters)) {
                     if (buffer == "default") {
@@ -755,31 +757,6 @@ int Logcat::Run(int argc, char** argv) {
                     }
                 }
                 break;
-
-            case 'B':
-                print_binary_ = 1;
-                break;
-
-            case 'f':
-                if ((tail_time == log_time::EPOCH) && !tail_lines) {
-                    tail_time = lastLogTime(optarg);
-                }
-                // redirect output to a file
-                output_file_name_ = optarg;
-                break;
-
-            case 'r':
-                if (!ParseUint(optarg, &log_rotate_size_kb_) || log_rotate_size_kb_ < 1) {
-                    error(EXIT_FAILURE, 0, "Invalid parameter '%s' to -r.", optarg);
-                }
-                break;
-
-            case 'n':
-                if (!ParseUint(optarg, &max_rotated_logs_) || max_rotated_logs_ < 1) {
-                    error(EXIT_FAILURE, 0, "Invalid parameter '%s' to -n.", optarg);
-                }
-                break;
-
             case 'v':
                 if (!strcmp(optarg, "help") || !strcmp(optarg, "--help")) {
                     show_format_help();
@@ -793,7 +770,24 @@ int Logcat::Run(int argc, char** argv) {
                     if (err) hasSetLogFormat = true;
                 }
                 break;
+            case ':':
+                error(EXIT_FAILURE, 0, "Option '%s' needs an argument.", argv[optind - 1]);
+                break;
 
+            case 'h':
+                show_help();
+                show_format_help();
+                return EXIT_SUCCESS;
+
+            case '?':
+                error(EXIT_FAILURE, 0, "Unknown option '%s'.", argv[optind - 1]);
+                break;
+
+            default:
+                error(EXIT_FAILURE, 0, "Unknown getopt_long() result '%c'.", c);
+                break;
+
+#ifdef __ANDROID__
             case 'Q':
 #define LOGCAT_FILTER "androidboot.logcat="
 #define CONSOLE_PIPE_OPTION "androidboot.consolepipe="
@@ -878,26 +872,87 @@ int Logcat::Run(int argc, char** argv) {
                     close(fd);
                 }
                 break;
+            case 'B':
+                print_binary_ = 1;
+                break;
+            case 'g':
+                if (!optarg) {
+                    getLogSize = true;
+                    break;
+                }
+                FALLTHROUGH_INTENDED;
 
+            case 'G':
+                if (!ParseByteCount(optarg, &setLogSize) || setLogSize < 1) {
+                    error(EXIT_FAILURE, 0, "-G must be specified as <num><multiplier>.");
+                }
+                break;
+            case 'p':
+                if (!optarg) {
+                    getPruneList = true;
+                    break;
+                }
+                FALLTHROUGH_INTENDED;
+
+            case 'P':
+                setPruneList = optarg;
+                break;
+            case 'f':
+                if ((tail_time == log_time::EPOCH) && !tail_lines) {
+                    tail_time = lastLogTime(optarg);
+                }
+                // redirect output to a file
+                output_file_name_ = optarg;
+                break;
+
+            case 'r':
+                if (!ParseUint(optarg, &log_rotate_size_kb_) || log_rotate_size_kb_ < 1) {
+                    error(EXIT_FAILURE, 0, "Invalid parameter '%s' to -r.", optarg);
+                }
+                break;
+
+            case 'n':
+                if (!ParseUint(optarg, &max_rotated_logs_) || max_rotated_logs_ < 1) {
+                    error(EXIT_FAILURE, 0, "Invalid parameter '%s' to -n.", optarg);
+                }
+                break;
             case 'S':
                 printStatistics = true;
                 break;
-
-            case ':':
-                error(EXIT_FAILURE, 0, "Option '%s' needs an argument.", argv[optind - 1]);
+            case 'c':
+                clearLog = true;
                 break;
-
-            case 'h':
-                show_help();
-                show_format_help();
-                return EXIT_SUCCESS;
-
-            case '?':
-                error(EXIT_FAILURE, 0, "Unknown option '%s'.", argv[optind - 1]);
+            case 'L':
+                mode |= ANDROID_LOG_PSTORE | ANDROID_LOG_NONBLOCK;
                 break;
-
-            default:
-                error(EXIT_FAILURE, 0, "Unknown getopt_long() result '%c'.", c);
+            case 'd':
+                mode |= ANDROID_LOG_NONBLOCK;
+                break;
+            case 't':
+                got_t = true;
+                mode |= ANDROID_LOG_NONBLOCK;
+                FALLTHROUGH_INTENDED;
+            case 'T':
+                if (strspn(optarg, "0123456789") != strlen(optarg)) {
+                    char* cp = parseTime(tail_time, optarg);
+                    if (!cp) {
+                        error(EXIT_FAILURE, 0, "-%c '%s' not in time format.", c, optarg);
+                    }
+                    if (*cp) {
+                        char ch = *cp;
+                        *cp = '\0';
+                        fprintf(stderr, "WARNING: -%c '%s' '%c%s' time truncated\n", c, optarg, ch,
+                                cp + 1);
+                        *cp = ch;
+                    }
+                } else {
+                    if (!ParseUint(optarg, &tail_lines) || tail_lines < 1) {
+                        fprintf(stderr, "WARNING: -%c %s invalid, setting to 1\n", c, optarg);
+                        tail_lines = 1;
+                    }
+                }
+                break;
+#endif
         }
     }
 
@@ -925,6 +980,7 @@ int Logcat::Run(int argc, char** argv) {
         error(EXIT_FAILURE, 0, "-r requires -f as well.");
     }
 
+#ifdef __ANDROID__
     if (setId != 0) {
         if (!output_file_name_) {
             error(EXIT_FAILURE, 0, "--id='%s' requires -f as well.", setId);
@@ -937,6 +993,7 @@ int Logcat::Run(int argc, char** argv) {
                                          getuid(), getgid());
         if (!file_ok || !file.compare(setId)) setId = nullptr;
     }
+#endif
 
     if (!hasSetLogFormat) {
         const char* logFormat = getenv("ANDROID_PRINTF_LOG");
@@ -982,6 +1039,7 @@ int Logcat::Run(int argc, char** argv) {
         }
     }
 
+#ifdef __ANDROID__
     if (mode & ANDROID_LOG_PSTORE) {
         if (output_file_name_) {
             error(EXIT_FAILURE, 0, "-c is ambiguous with both -f and -L specified.");
@@ -1161,9 +1219,11 @@ int Logcat::Run(int argc, char** argv) {
     if (getLogSize || setLogSize || clearLog) return EXIT_SUCCESS;
 
     SetupOutputAndSchedulingPolicy(!(mode & ANDROID_LOG_NONBLOCK));
+#endif
 
     while (!max_count_ || print_count_ < max_count_) {
         struct log_msg log_msg;
+#ifdef __ANDROID__
         int ret = android_logger_list_read(logger_list.get(), &log_msg);
         if (!ret) {
             error(EXIT_FAILURE, 0, R"init(Unexpected EOF!
@@ -1185,6 +1245,50 @@ If you have enabled significant logging, look into using the -G option to increa
             }
             error(EXIT_FAILURE, errno, "Logcat read failure");
         }
+#else
+        static std::string messages;
+        static bool eof_seen = false;
+
+        if (!eof_seen) {
+            char buffer[LOGGER_ENTRY_MAX_LEN];
+            int ret = TEMP_FAILURE_RETRY(read(STDIN_FILENO, buffer, sizeof(buffer)));
+
+            if (ret == 0) {
+                eof_seen = true;
+            } else if (ret < 0) {
+                error(EXIT_FAILURE, errno, "Logcat read failure");
+            }
+            messages.append(buffer, ret);
+        }
+
+        if (messages.size() < sizeof(struct logger_entry)) {
+            if (eof_seen) {
+                break;
+            }
+            continue;
+        }
+
+        const logger_entry* next_header = reinterpret_cast<struct logger_entry*>(messages.data());
+        size_t next_message_size = next_header->hdr_size + next_header->len;
+        if (messages.size() < next_message_size) {
+            if (eof_seen) {
+                break;
+            }
+            continue;
+        }
+
+        memset(&log_msg, 0, sizeof(log_msg));
+        memcpy(&log_msg, messages.c_str(), next_message_size);
+        messages.erase(0, next_message_size);
+
+        if (!pids.empty() && pids.count(log_msg.entry.pid) == 0) {
+            continue;
+        }
+
+        if (!((1 << log_msg.id()) & id_mask)) {
+            continue;
+        }
+#endif
 
         if (log_msg.id() > LOG_ID_MAX) {
             error(EXIT_FAILURE, 0, "Unexpected log id (%d) over LOG_ID_MAX (%d).", log_msg.id(),
