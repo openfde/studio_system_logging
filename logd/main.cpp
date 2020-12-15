@@ -60,6 +60,7 @@
 #include "LogUtils.h"
 #include "SerializedLogBuffer.h"
 #include "SimpleLogBuffer.h"
+#include "StdioListener.h"
 
 using android::base::GetBoolProperty;
 using android::base::GetProperty;
@@ -274,6 +275,11 @@ int main(int argc, char* argv[]) {
     if (!swl->StartListener()) {
         return EXIT_FAILURE;
     }
+
+    StdioListener stdout_listener(log_buffer);
+    stdout_listener.StartListener("logdw_stdout");
+    StdioListener stderr_listener(log_buffer);
+    stderr_listener.StartListener("logdw_stderr");
 
     // Command listener listens on /dev/socket/logd for incoming logd
     // administrative commands.

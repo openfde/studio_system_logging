@@ -92,6 +92,7 @@ cc_binary {
         "LogKlog.cpp",
         "libaudit.cpp",
         "PkgIds.cpp",
+        "StdioListener.cpp",
     ],
 
     static_libs: [
