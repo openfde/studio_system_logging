@@ -27,6 +27,8 @@
 #include <sys/uio.h>
 #include <syslog.h>
 
+#include <thread>
+
 #include <private/android_filesystem_config.h>
 #include <private/android_logger.h>
 
@@ -202,27 +204,35 @@ log_time LogKlog::correction = (log_time(CLOCK_REALTIME) < log_time(CLOCK_MONOTO
                                        : (log_time(CLOCK_REALTIME) - log_time(CLOCK_MONOTONIC));
 
 LogKlog::LogKlog(LogBuffer* buf, int fdWrite, int fdRead, bool auditd, LogStatistics* stats)
-    : SocketListener(fdRead, false),
-      logbuf(buf),
+    : logbuf(buf),
       signature(CLOCK_MONOTONIC),
       initialized(false),
       enableLogging(true),
       auditd(auditd),
+      fd_(fdRead),
       stats_(stats) {
     static const char klogd_message[] = "%s%s%" PRIu64 "\n";
     char buffer[strlen(priority_message) + strlen(klogdStr) +
                 strlen(klogd_message) + 20];
     snprintf(buffer, sizeof(buffer), klogd_message, priority_message, klogdStr,
              signature.nsec());
-    write(fdWrite, buffer, strlen(buffer));
+    TEMP_FAILURE_RETRY(write(fdWrite, buffer, strlen(buffer)));
 }
 
-bool LogKlog::onDataAvailable(SocketClient* cli) {
-    if (!initialized) {
-        prctl(PR_SET_NAME, "logd.klogd");
-        initialized = true;
-        enableLogging = false;
+bool LogKlog::StartListener() {
+    if (fd_ == -1) {
+        return false;
     }
+
+    std::thread thread(&LogKlog::ThreadFunction, this);
+    thread.detach();
+    return true;
+}
+
+void LogKlog::ThreadFunction() {
+    prctl(PR_SET_NAME, "logd.klogd");
+    initialized = true;
+    enableLogging = false;
 
     char buffer[LOGGER_ENTRY_MAX_PAYLOAD];
     ssize_t len = 0;
@@ -230,14 +240,14 @@ bool LogKlog::onDataAvailable(SocketClient* cli) {
     for (;;) {
         ssize_t retval = 0;
         if (len < (ssize_t)(sizeof(buffer) - 1)) {
-            retval =
-                read(cli->getSocket(), buffer + len, sizeof(buffer) - 1 - len);
+            retval = read(fd_, buffer + len, sizeof(buffer) - 1 - len);
         }
         if ((retval == 0) && (len <= 0)) {
-            break;
+            len = 0;
+            continue;
         }
         if (retval < 0) {
-            return false;
+            break;
         }
         len += retval;
         bool full = len == (sizeof(buffer) - 1);
@@ -257,8 +267,6 @@ bool LogKlog::onDataAvailable(SocketClient* cli) {
             }
         }
     }
-
-    return true;
 }
 
 void LogKlog::calculateCorrection(const log_time& monotonic,
