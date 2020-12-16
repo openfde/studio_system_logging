@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de7fa4f_1b029306",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-16T22:32:03Z",
+      "side": 1,
+      "message": "why `\u003c\u003d 0` rather than `\u003d\u003d -1`? (in particular, what\u0027s special about 0 here?)",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "9e6ab8f537568fc6d4c884600989ed5e628be0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371f9c34_ae59747d",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-16T22:32:03Z",
+      "side": 1,
+      "message": "when can len be \u003c 0?",
+      "range": {
+        "startLine": 245,
+        "startChar": 29,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "9e6ab8f537568fc6d4c884600989ed5e628be0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
