@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0f4034_c0f317ba",
+        "filename": "logd/fuzz/klog_fuzzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-16T22:34:37Z",
+      "side": 1,
+      "message": "(this is one reason why i don\u0027t think it makes sense to have fuzzers in a different directory!)",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "beca6c1b4237459a778df718735855105eb30114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b9e6c4_f9d2d4bc",
+        "filename": "logd/fuzz/klog_fuzzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-16T22:34:37Z",
+      "side": 1,
+      "message": "*data will be \u003c\u003d 0xff anyway though?",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "beca6c1b4237459a778df718735855105eb30114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
