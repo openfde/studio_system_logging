@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83b36b7_68f3bb20",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-12-16T19:50:12Z",
+      "side": 1,
+      "message": "I don\u0027t understand what was the intention of the original code here.  If retval \u003d\u003d 0, shouldn\u0027t we exit?\n\nPresumably we\u0027ll never get EOF from reading from /proc/kmsg though, so this case may never happen anyway?",
+      "revId": "0a4aa8c7f4dc04729a6324c129b511f37af9de43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
