@@ -17,12 +17,11 @@
 #pragma once
 
 #include <private/android_logger.h>
-#include <sysutils/SocketListener.h>
 
 #include "LogBuffer.h"
 #include "LogStatistics.h"
 
-class LogKlog : public SocketListener {
+class LogKlog {
     LogBuffer* logbuf;
     const log_time signature;
     // Set once thread is started, separates KLOG_ACTION_READ_ALL
@@ -38,16 +37,17 @@ class LogKlog : public SocketListener {
 
   public:
     LogKlog(LogBuffer* buf, int fdWrite, int fdRead, bool auditd, LogStatistics* stats);
+    bool StartListener();
     int log(const char* buf, ssize_t len);
 
     static void convertMonotonicToReal(log_time& real) { real += correction; }
 
-  protected:
+  private:
     log_time sniffTime(const char*& buf, ssize_t len, bool reverse);
     pid_t sniffPid(const char*& buf, ssize_t len);
     void calculateCorrection(const log_time& monotonic, const char* real_string, ssize_t len);
-    virtual bool onDataAvailable(SocketClient* cli);
+    void ThreadFunction();
 
-  private:
+    int fd_;
     LogStatistics* stats_;
 };

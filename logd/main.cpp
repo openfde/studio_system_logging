@@ -299,7 +299,7 @@ int main(int argc, char* argv[]) {
     readDmesg(al, kl);
 
     // failure is an option ... messages are in dmesg (required by standard)
-    if (kl && kl->startListener()) {
+    if (kl && !kl->StartListener()) {
         delete kl;
     }
 
