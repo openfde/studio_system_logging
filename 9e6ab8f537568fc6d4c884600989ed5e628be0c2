@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c89613_c34a13fe",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-12-16T23:02:32Z",
+      "side": 1,
+      "message": "Nothing, you\u0027re right this should be \u003d\u003d -1.",
+      "parentUuid": "0de7fa4f_1b029306",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "9e6ab8f537568fc6d4c884600989ed5e628be0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "371f9c34_ae59747d",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-16T22:32:03Z",
       "side": 1,
       "message": "when can len be \u003c 0?",
+      "range": {
+        "startLine": 245,
+        "startChar": 29,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "9e6ab8f537568fc6d4c884600989ed5e628be0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa374b9c_e6ef249e",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-12-16T23:02:32Z",
+      "side": 1,
+      "message": "That scares me too.  aosp/356860 is where the \u003c check was added, though there isn\u0027t much context in the CL or bugs on why that could happen or why we would accept that the code does that.  This code is broken if len \u003c 0 too...\n\nThis is part of why I wrote the fuzzer for this code.  Barring totally rewriting it (which, along with tests, is a good idea anyway), at least that should lead us to any potential grenades.",
+      "parentUuid": "371f9c34_ae59747d",
       "range": {
         "startLine": 245,
         "startChar": 29,
