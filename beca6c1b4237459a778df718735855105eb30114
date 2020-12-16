@@ -45,6 +45,30 @@
       },
       "revId": "beca6c1b4237459a778df718735855105eb30114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1994c3_bf08b900",
+        "filename": "logd/fuzz/klog_fuzzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2020-12-16T23:01:35Z",
+      "side": 1,
+      "message": "Of course...",
+      "parentUuid": "e5b9e6c4_f9d2d4bc",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "beca6c1b4237459a778df718735855105eb30114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
