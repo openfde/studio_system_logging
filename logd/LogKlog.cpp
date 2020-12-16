@@ -224,15 +224,17 @@ bool LogKlog::StartListener() {
         return false;
     }
 
-    std::thread thread(&LogKlog::ThreadFunction, this);
+    std::thread thread(&LogKlog::ThreadFunction, this, &read);
     thread.detach();
     return true;
 }
 
-void LogKlog::ThreadFunction() {
+void LogKlog::ThreadFunction(std::function<ssize_t(int fd, void* buf, size_t count)> read_fn) {
     prctl(PR_SET_NAME, "logd.klogd");
     initialized = true;
-    enableLogging = false;
+    if (fd_ != -1) {
+        enableLogging = false;
+    }
 
     char buffer[LOGGER_ENTRY_MAX_PAYLOAD];
     ssize_t len = 0;
@@ -240,7 +242,7 @@ void LogKlog::ThreadFunction() {
     for (;;) {
         ssize_t retval = 0;
         if (len < (ssize_t)(sizeof(buffer) - 1)) {
-            retval = read(fd_, buffer + len, sizeof(buffer) - 1 - len);
+            retval = read_fn(fd_, buffer + len, sizeof(buffer) - 1 - len);
         }
         if ((retval == 0) && (len <= 0)) {
             len = 0;

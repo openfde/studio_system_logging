@@ -40,13 +40,15 @@ class LogKlog {
     bool StartListener();
     int log(const char* buf, ssize_t len);
 
+    // Exposed for fuzzing
+    void ThreadFunction(std::function<ssize_t(int fd, void* buf, size_t count)> read_fn);
+
     static void convertMonotonicToReal(log_time& real) { real += correction; }
 
   private:
     log_time sniffTime(const char*& buf, ssize_t len, bool reverse);
     pid_t sniffPid(const char*& buf, ssize_t len);
     void calculateCorrection(const log_time& monotonic, const char* real_string, ssize_t len);
-    void ThreadFunction();
 
     int fd_;
     LogStatistics* stats_;
