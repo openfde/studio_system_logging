@@ -16,6 +16,24 @@
       "message": "can we not infer this from the use of gtest, rather than having to explicitly state it?",
       "revId": "e67878d80d93da0ab0346514fc9088fb1ac85ecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c789a9d_9a5ba713",
+        "filename": "liblog/tests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-01-13T20:38:19Z",
+      "side": 1,
+      "message": "That is an excellent point. And we had similar conversation but taking a step back I created b/177450457 since it seems like a worthy path to explore for Gtest.\n\nThis CL can stay WIP for now.",
+      "parentUuid": "4330e804_dd3e0aa0",
+      "revId": "e67878d80d93da0ab0346514fc9088fb1ac85ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
