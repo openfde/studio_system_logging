@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4330e804_dd3e0aa0",
+        "filename": "liblog/tests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-13T20:12:55Z",
+      "side": 1,
+      "message": "can we not infer this from the use of gtest, rather than having to explicitly state it?",
+      "revId": "e67878d80d93da0ab0346514fc9088fb1ac85ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
