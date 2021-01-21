@@ -20,6 +20,10 @@
 
 // Build benchmarks for the device. Run with:
 //   adb shell liblog-benchmarks
+package {
+    default_applicable_licenses: ["system_logging_liblog_license"],
+}
+
 cc_benchmark {
     name: "liblog-benchmarks",
     cflags: [
