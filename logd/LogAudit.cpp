@@ -153,11 +153,10 @@ void LogAudit::auditParse(const std::string& string, uid_t uid,
     if (tcontext.empty()) {
         tcontext = denialParse(string, ':', "tcontext=u:r:");
     }
+    bug_num->assign("");
     auto search = denial_to_bug.find(scontext + tcontext + tclass);
     if (search != denial_to_bug.end()) {
-        bug_num->assign(" " + search->second);
-    } else {
-        bug_num->assign("");
+        bug_num->append(" bug=" + search->second);
     }
 
     // Ensure the uid name is not null before passing it to the bug string.
