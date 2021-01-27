@@ -52,6 +52,40 @@
       "parentUuid": "90936826_108da620",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d8b864_48cac8d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T17:06:32Z",
+      "side": 1,
+      "message": "should this be in TEST_MAPPING for this project then?",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0180a97a_83990fdb",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T17:06:32Z",
+      "side": 1,
+      "message": "why did you change this? wasn\u0027t it clearer before with the else and the assign on both paths? deliberately appending to a string you know must be empty makes the reader worry they\u0027re missing something subtle?",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
