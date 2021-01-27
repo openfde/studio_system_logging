@@ -194,6 +194,24 @@
       "parentUuid": "1683139e_3f18bd24",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be68c8f5_00efccf6",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T17:50:54Z",
+      "side": 1,
+      "message": "yeah, personally i\u0027d use `\u003d` whenever it works, and only use `assign` in weird cases (like a pointer). as you can see, i was copy \u0026 pasting there rather than paying attention to the fact that `result` is now a std::string rather than a std::string* :-)",
+      "parentUuid": "f62bc19b_59b9abf1",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
