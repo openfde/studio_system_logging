@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ef8cb3_8a1f6b50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T18:02:45Z",
+      "side": 1,
+      "message": "Yes DeviceBootTest for physical device, GceBootTest for virtual device. Happens in pre/post-submit.",
+      "parentUuid": "80a21898_7c368abe",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0180a97a_83990fdb",
@@ -210,6 +228,24 @@
       "side": 1,
       "message": "yeah, personally i\u0027d use `\u003d` whenever it works, and only use `assign` in weird cases (like a pointer). as you can see, i was copy \u0026 pasting there rather than paying attention to the fact that `result` is now a std::string rather than a std::string* :-)",
       "parentUuid": "f62bc19b_59b9abf1",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38a45a2_e8de2fde",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T18:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be68c8f5_00efccf6",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
