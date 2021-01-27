@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b978b4_bc865f13",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T18:06:16Z",
+      "side": 1,
+      "message": "(if this kind of thing annoys you, you can always use https://en.cppreference.com/w/cpp/string/basic_string/operator%22%22s to work around it instead.)",
+      "revId": "6d39c6b6d5a064c56f30a0397f33acd76f441e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
