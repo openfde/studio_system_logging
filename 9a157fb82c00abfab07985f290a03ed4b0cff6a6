@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52472c6_cbfb017e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T17:25:52Z",
+      "side": 1,
+      "message": "you\u0027re right.. I originally thought I\u0027d submit this and ag/13416550 in the same topic, but the upload hook prompt me to upload system/logging code here instead, so I\u0027d have to break this topic across two different gerrits 😞",
+      "parentUuid": "af0527e1_cf58176a",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d8b864_48cac8d4",
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e331903_7895d8b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T17:25:52Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is possible, as this is not a CTS testcase. Would need input from test team folks. Right now I test it manually on my workstation and with forrest.",
+      "parentUuid": "40d8b864_48cac8d4",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0180a97a_83990fdb",
         "filename": "logd/LogAudit.cpp",
         "patchSetId": 2
@@ -84,6 +120,24 @@
       "writtenOn": "2021-01-27T17:06:32Z",
       "side": 1,
       "message": "why did you change this? wasn\u0027t it clearer before with the else and the assign on both paths? deliberately appending to a string you know must be empty makes the reader worry they\u0027re missing something subtle?",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f32872_ce0acef6",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T17:25:52Z",
+      "side": 1,
+      "message": "I thought it\u0027s clearer to match the append() pattern at L166-167. Previous code is actually initializing bug_num within a condition block, which I thought is a anti-pattern? That said I don\u0027t have strong opinion about this and I can change this back if desired.",
+      "parentUuid": "0180a97a_83990fdb",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
