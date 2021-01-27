@@ -34,6 +34,24 @@
       "parentUuid": "03eda1c0_bd237fbf",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0527e1_cf58176a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-01-27T15:40:01Z",
+      "side": 1,
+      "message": "Right, but I was very confused at first because this change by itself doesn\u0027t fix anything, so I figured I\u0027d put that there in case any other reviewers have the same question. \u003d)",
+      "parentUuid": "90936826_108da620",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
