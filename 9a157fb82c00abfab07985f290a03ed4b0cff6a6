@@ -176,6 +176,24 @@
       "parentUuid": "d6f32872_ce0acef6",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62bc19b_59b9abf1",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T17:44:48Z",
+      "side": 1,
+      "message": "\u003e this should *return* a std::string instead?\n\n\u003e with no possibility for confusion (including at the call sites).\n\nSG! I\u0027ll make the change. QQ Is there any advantage to do `result-\u003eassign(...)` over `result \u003d ...`? Besides style consistency?",
+      "parentUuid": "1683139e_3f18bd24",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
