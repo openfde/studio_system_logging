@@ -16,6 +16,24 @@
       "message": "This seems to be done in ag/13416550.",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90936826_108da620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-27T15:27:51Z",
+      "side": 1,
+      "message": "Right, but this change alone should still pass the test without ag/13416550. Because the new format \"bug\u003db/12345678\" still matches the old format, which is any pattern of \"b/12345678\".\n\nThis change + ag/13416550 fixes the S+Q regression, which is \"bug\u003d12345678\"",
+      "parentUuid": "03eda1c0_bd237fbf",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
