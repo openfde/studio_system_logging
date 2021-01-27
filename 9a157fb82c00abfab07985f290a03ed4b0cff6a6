@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a21898_7c368abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T17:34:16Z",
+      "side": 1,
+      "message": "is this actually part of the boot testing that happens anyway? if so, there\u0027s no need to repeat it in TEST_MAPPING.",
+      "parentUuid": "4e331903_7895d8b4",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0180a97a_83990fdb",
         "filename": "logd/LogAudit.cpp",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "I thought it\u0027s clearer to match the append() pattern at L166-167. Previous code is actually initializing bug_num within a condition block, which I thought is a anti-pattern? That said I don\u0027t have strong opinion about this and I can change this back if desired.",
       "parentUuid": "0180a97a_83990fdb",
+      "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1683139e_3f18bd24",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-27T17:34:16Z",
+      "side": 1,
+      "message": "if you want to avoid the duplication you could write:\n```\n    auto search \u003d denial_to_bug.find(scontext + tcontext + tclass);\n    bug_num-\u003eassign(search !\u003d denial_to_bug.end() ? \" bug\u003d\" + search-\u003esecond : \"\");\n```\n\nbut i think the anti-pattern is really about \"make all declarations initializations\", which doesn\u0027t work when you\u0027re passing around std::string*s. (though in similar cases i have written `s-\u003eclear();` as the first line of my function to make it clearer that `s` is what more expressive languages would call an \"out\" parameter, not \"in out\".)\n\nit seems to me looking at the callers though that really this should *return* a std::string instead? then you just have:\n```\n  std::string result;\n  auto search \u003d denial_to_bug.find(scontext + tcontext + tclass);\n  if (search !\u003d denial_to_bug.end()) {\n    result-\u003eassign(\" bug\u003d\" + search-\u003esecond);\n  }\n  ...\n  return result;\n```\nwith no possibility for confusion (including at the call sites).",
+      "parentUuid": "d6f32872_ce0acef6",
       "revId": "9a157fb82c00abfab07985f290a03ed4b0cff6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
