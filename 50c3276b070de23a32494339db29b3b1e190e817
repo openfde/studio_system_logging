@@ -16,6 +16,24 @@
       "message": "include an example of the expected format?",
       "revId": "50c3276b070de23a32494339db29b3b1e190e817",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eee5956_6d6afd9a",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-01-29T22:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50e51c1_1b22f198",
+      "revId": "50c3276b070de23a32494339db29b3b1e190e817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
