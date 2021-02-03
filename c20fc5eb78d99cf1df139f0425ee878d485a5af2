@@ -22,6 +22,30 @@
       },
       "revId": "c20fc5eb78d99cf1df139f0425ee878d485a5af2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f806cf17_7efcd3ac",
+        "filename": "liblog/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-03T14:35:22Z",
+      "side": 1,
+      "message": "Yes: https://cs.android.com/android/platform/superproject/+/master:system/logging/liblog/Android.bp;l\u003d122-127;drc\u003d53fcb9c76b5f12155143779b6baab9606ad3056e",
+      "parentUuid": "68bc31ac_742a7367",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "c20fc5eb78d99cf1df139f0425ee878d485a5af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
