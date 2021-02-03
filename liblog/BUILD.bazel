@@ -1,0 +1,55 @@
+# Targets required to build liblog for the target device.
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "includes",
+    srcs = glob(["include/**/*.h"]),
+    includes = ["include"],
+)
+
+cc_library(
+    name = "liblog",
+    srcs = [
+        "event_tag_map.cpp",
+        "log_event_list.cpp",
+        "log_event_write.cpp",
+        "log_time.cpp",
+        "logd_reader.cpp",
+        "logd_writer.cpp",
+        "logger_name.cpp",
+        "logger_read.cpp",
+        "logger_write.cpp",
+        "logprint.cpp",
+        "pmsg_reader.cpp",
+        "pmsg_writer.cpp",
+        "properties.cpp",
+    ],
+    hdrs = glob(["*.h"]),
+    copts = [
+        "-Werror",
+        # This is what we want to do:
+        #  liblog_cflags := $(shell \
+        #   sed -n \
+        #       's/^\([0-9]*\)[ \t]*liblog[ \t].*/-DLIBLOG_LOG_TAG=\1/p' \
+        #       $(LOCAL_PATH)/event.logtags)
+        # so make sure we do not regret hard-coding it as follows:
+        "-DLIBLOG_LOG_TAG=1006",
+        "-DSNET_EVENT_LOG_TAG=1397638484",
+    ],
+    includes = ["include"],
+    linkopts = select({
+        "//build/soong/bazel/devices:config_arm": [
+            # TODO: This is to work around b/24465209. Remove after root cause is fixed
+            "-Wl,--hash-style=both",
+        ],
+        "//conditions:default": [],
+    }),
+    deps = [
+        ":includes",
+        "//external/libcxx:includes",
+        "//system/core/base:includes",
+        "//system/core/libcutils:includes",
+        "//system/core/libsystem:includes",
+        "//system/core/libutils:includes",
+    ],
+)
