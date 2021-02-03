@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bc31ac_742a7367",
+        "filename": "liblog/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-02-03T14:18:14Z",
+      "side": 1,
+      "message": "I suppose this and below comments are inherited from the Android.bp file?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "c20fc5eb78d99cf1df139f0425ee878d485a5af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
