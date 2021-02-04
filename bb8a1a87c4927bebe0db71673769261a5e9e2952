@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa53d5c_1d290ec8",
+        "filename": "liblog/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-04T17:08:40Z",
+      "side": 1,
+      "message": "lol. this will outlive us all!",
+      "revId": "bb8a1a87c4927bebe0db71673769261a5e9e2952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140ba0d4_6b41cb34",
+        "filename": "liblog/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-04T17:08:40Z",
+      "side": 1,
+      "message": "shouldn\u0027t we get this for free if we don\u0027t opt-out of an STL (with the equivalent of soong\u0027s `stl: \"none\"`)?",
+      "revId": "bb8a1a87c4927bebe0db71673769261a5e9e2952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
