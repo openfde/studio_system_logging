@@ -16,6 +16,24 @@
       "message": "where are you getting your definition of NULL from that it\u0027s not a pointer?",
       "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619047e8_e01f6207",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1361908
+      },
+      "writtenOn": "2021-02-04T22:15:17Z",
+      "side": 1,
+      "message": "This definition comes from clang:\n\n    #    define NULL __null\n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:prebuilts/clang/host/linux-x86/clang-r407598b/lib64/clang/12.0.2/include/stddef.h;l\u003d84;drc\u003d4bba08ffb64de58c6356d12727bb5d6a3099b8e9\n\nIf I add the following lines:\n\n    static_assert(std::is_pointer_v\u003cdecltype(NULL)\u003e, \"NULL is not a pointer\");\n    #define NULL redefinition\n\nI get these errors:\n\n    TypeUtils.h:208:9: error: static_assert failed due to requirement \u0027std::is_pointer_v\u003clong\u003e\u0027 \"NULL is not a pointer\"\n            static_assert(std::is_pointer_v\u003cdecltype(NULL)\u003e, \"NULL is not a pointer\");\n            ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n    TypeUtils.h:208:9: error: \u0027NULL\u0027 macro redefined [-Werror,-Wmacro-redefined]\n    #define NULL redefinition\n            ^\n    prebuilts/clang/host/linux-x86/clang-r407598b/lib64/clang/12.0.2/include/stddef.h:84:13: note: previous definition is here\n    #    define NULL __null",
+      "parentUuid": "e0b505a3_d0f6f5d3",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
