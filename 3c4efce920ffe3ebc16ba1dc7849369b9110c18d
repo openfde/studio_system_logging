@@ -39,6 +39,30 @@
       },
       "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6d3f10_2b769b13",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-02-10T21:41:25Z",
+      "side": 1,
+      "message": "aosp/282291 - \"Add an API for __android_log_is_loggable_len() that accepts the non\nnull terminated content and fixup callers that would gain because the\nlength is known prior to the call either in the compiler or at\nruntime.  Tackle transition to android_lookupEventTag_len() and\nfixup callers.\"\n\nThis API is public unfortunately too, so we shouldn\u0027t add requirements to the callers.",
+      "parentUuid": "cfb286d8_8f292667",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
