@@ -63,6 +63,30 @@
       },
       "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80be3669_ce3f4e72",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-10T21:49:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f6d3f10_2b769b13",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
