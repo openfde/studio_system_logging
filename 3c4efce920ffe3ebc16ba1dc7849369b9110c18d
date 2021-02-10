@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fb7ca3_3d4ca243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-10T20:22:56Z",
+      "side": 1,
+      "message": "i\u0027ll get cferris to review, but i thought i\u0027d ask if you know whether there was a good reason for the strncmp() in the old code (and hence the compare() in the new code) or not first...",
+      "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb286d8_8f292667",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-10T20:22:56Z",
+      "side": 1,
+      "message": "tomcherry: i\u0027m using compare() because it wasn\u0027t obvious to me that there\u0027s actually a guarantee here that `tag` is 0-terminated?",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "3c4efce920ffe3ebc16ba1dc7849369b9110c18d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
