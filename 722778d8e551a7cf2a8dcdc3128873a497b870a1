@@ -70,6 +70,23 @@
       "parentUuid": "fd6b3ad8_0156261f",
       "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3854b6a7_fceb2da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-10T00:13:28Z",
+      "side": 1,
+      "message": "i\u0027m still interested in the \"why isn\u0027t __null working as i\u0027d expect here?\" question, but at a higher level, back in liblog territory, is there a reason why you\u0027re trying to add the first caller of this API in the entire tree? i\u0027m actually pretty tempted to delete it instead.\n\nit seems like the vast majority of your code is already using the libbase google3-style LOG() logging. is there a reason why you\u0027re trying to use liblog instead?",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
