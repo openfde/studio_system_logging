@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f794fd5d_634cdfe2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-11T18:42:17Z",
+      "side": 1,
+      "message": "is there a better way to write this without a cast? (because that causes other warnings unless we use the __BIONIC_CAST workaround, but this header is used on the host too, so...)\n\ni\u0027m very tempted to say \"to hell with all this nonsense, let\u0027s just use __android_log_is_loggable_len() instead\".\n\nalthough actually, just removing the dereference should be fine. i don\u0027t understand why it\u0027s here. why isn\u0027t this just\n```\n(__android_log_is_loggable_len(prio, tag, tag ? strlen(tag) : 0, \n```\n?",
+      "parentUuid": "6b3009ef_0a5db725",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3854b6a7_fceb2da5",
