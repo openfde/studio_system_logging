@@ -144,6 +144,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e529633_05dc50b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-11T21:04:49Z",
+      "side": 1,
+      "message": "(...and if we have regressed on that, we may as well remove this entirely and just use __android_log_is_loggable() instead, since the only point of this is to do the strlen() once at compile-time instead of every time we log.)",
+      "parentUuid": "83302f07_7b75c04d",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3854b6a7_fceb2da5",
