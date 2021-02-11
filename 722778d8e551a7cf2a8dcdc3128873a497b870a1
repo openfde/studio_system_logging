@@ -126,6 +126,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83302f07_7b75c04d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-11T21:02:57Z",
+      "side": 1,
+      "message": "`strlen(\"literal\")` is done at compile-time anyway, unless that\u0027s regressed? i\u0027m not dwillemsen, so i don\u0027t care about doing slightly more work at compile time. and if i did, i wouldn\u0027t be using C++ :-)",
+      "parentUuid": "957aea74_0a5286b5",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3854b6a7_fceb2da5",
