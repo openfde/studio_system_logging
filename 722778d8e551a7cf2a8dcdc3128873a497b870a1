@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "957aea74_0a5286b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2021-02-11T21:01:04Z",
+      "side": 1,
+      "message": "I think your simplified version here looks way better. If we see a performance difference because of the missing shortcut for that first char lookup, then ideally we should be wondering why people are passing \"\" instead of just `nullptr` in those cases.",
+      "parentUuid": "f794fd5d_634cdfe2",
+      "revId": "722778d8e551a7cf2a8dcdc3128873a497b870a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3854b6a7_fceb2da5",
