@@ -16,6 +16,23 @@
       "message": "thanks!",
       "revId": "e77db6cc6d14a51f3fce4eea01c7e375872e0b76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce32734_93d7b504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2021-02-16T20:31:17Z",
+      "side": 1,
+      "message": "Weirdly, gerrit didn\u0027t send me an email about PS2 being uploaded, so I just assumed the presubmit was running for PS1 again, which we didn\u0027t want. This does look better though, so thank you.",
+      "revId": "e77db6cc6d14a51f3fce4eea01c7e375872e0b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
