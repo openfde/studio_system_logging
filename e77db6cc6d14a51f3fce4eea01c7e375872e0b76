@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Code-Review+1: Stephen Hines <srhines@google.com>
+Submitted-by: Slava Shklyaev <slavash@google.com>
+Submitted-at: Wed, 17 Feb 2021 11:19:53 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/logging/+/1575603
+Project: platform/system/logging
+Branch: refs/heads/master
