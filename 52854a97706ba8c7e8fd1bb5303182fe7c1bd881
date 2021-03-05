@@ -16,6 +16,23 @@
       "message": "this was the last one i had, unless you had other suggestions...",
       "revId": "52854a97706ba8c7e8fd1bb5303182fe7c1bd881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6382ddf6_1ca38fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2021-03-05T01:28:39Z",
+      "side": 1,
+      "message": "Nothing else to suggest. I forgot to point this out before, but you can also add the -fno-c++-static-destructors to avoid calling the destructors in the first place. I don\u0027t know which is better though.",
+      "revId": "52854a97706ba8c7e8fd1bb5303182fe7c1bd881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
