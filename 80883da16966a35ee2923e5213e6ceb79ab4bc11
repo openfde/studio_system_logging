@@ -33,6 +33,24 @@
       "message": "the change looks reasonable",
       "revId": "80883da16966a35ee2923e5213e6ceb79ab4bc11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f97c73_8f6a840c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T00:07:33Z",
+      "side": 1,
+      "message": "thanks. i\u0027ve added -Wno-exit-time-destructors to libbase/libutils/libcutils/liblog to try to avoid this kind of thing going forward.",
+      "parentUuid": "fc70ff6c_f739d870",
+      "revId": "80883da16966a35ee2923e5213e6ceb79ab4bc11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
