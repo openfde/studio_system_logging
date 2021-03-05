@@ -33,6 +33,24 @@
       "message": "Nothing else to suggest. I forgot to point this out before, but you can also add the -fno-c++-static-destructors to avoid calling the destructors in the first place. I don\u0027t know which is better though.",
       "revId": "52854a97706ba8c7e8fd1bb5303182fe7c1bd881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14720361_524c4edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T01:34:59Z",
+      "side": 1,
+      "message": "yeah, +srhines because this came up recently. apparently chromeos uses that globally.\n\nmy assumption is that this is the stricter and thus safer variant, which makes sense for this stuff we control. (to the extent that you\u0027re prepared to say \"control\" for something where we can\u0027t stop people trying to log after our destructors have run, and have to deliberately leak to work around that, but YKWIM :-) )",
+      "parentUuid": "6382ddf6_1ca38fce",
+      "revId": "52854a97706ba8c7e8fd1bb5303182fe7c1bd881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
