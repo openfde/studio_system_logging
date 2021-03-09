@@ -142,29 +142,24 @@ extern int __fake_use_va_args(int, ...);
   (((void)android_printAssert(NULL, LOG_TAG, ##__VA_ARGS__)))
 #endif
 
-/*
- * Versions of LOG_ALWAYS_FATAL_IF and LOG_ALWAYS_FATAL that
- * are stripped out of release builds.
- */
-
-#if LOG_NDEBUG
-
-#ifndef LOG_FATAL_IF
-#define LOG_FATAL_IF(cond, ...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
-#endif
-#ifndef LOG_FATAL
-#define LOG_FATAL(...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
-#endif
-
-#else
-
-#ifndef LOG_FATAL_IF
-#define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-#endif
 #ifndef LOG_FATAL
 #define LOG_FATAL(...) LOG_ALWAYS_FATAL(__VA_ARGS__)
 #endif
 
+/*
+ * A variant of LOG_ALWAYS_FATAL_IF that's stripped out of release builds.
+ */
+#if LOG_NDEBUG
+#define DEBUG_LOG_FATAL_IF(cond, ...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
+#else
+#define DEBUG_LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+#endif
+
+/* TODO: a historical mistake that should be switched to LOG_ALWAYS_FATAL_IF
+ * once we've moved the callers that really do want to be debug-only over to
+ * DEBUG_LOG_FATAL_IF instead (http://b/111411111). */
+#ifndef LOG_FATAL_IF
+#define LOG_FATAL_IF(cond, ...) DEBUG_LOG_FATAL_IF(cond, ##__VA_ARGS__)
 #endif
 
 /*
