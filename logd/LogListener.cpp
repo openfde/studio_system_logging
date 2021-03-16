@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+#include <cutils/android_get_control_file.h>
+#include <fcntl.h>
+#include <syslog.h>
+#include "LogUtils.h"
+
 #include <limits.h>
 #include <sys/cdefs.h>
 #include <sys/prctl.h>
@@ -118,6 +123,58 @@ void LogListener::HandleData() {
 
     logbuf_->Log(logId, header->realtime, cred->uid, cred->pid, header->tid, msg,
                  ((size_t)n <= UINT16_MAX) ? (uint16_t)n : UINT16_MAX);
+
+    static auto GetKmsgFd = []() -> int {
+        static constexpr char dev_kmsg[] = "/dev/kmsg";
+        int kmsg_fd = android_get_control_file(dev_kmsg);
+        if (kmsg_fd < 0) {
+            kmsg_fd = TEMP_FAILURE_RETRY(open(dev_kmsg, O_WRONLY | O_CLOEXEC));
+        }
+        return kmsg_fd;
+    };
+    static const int kmsg_fd = GetKmsgFd();
+    if (kmsg_fd > -1 && !IsBinary(logId)) {
+        // clang-format off
+        static constexpr int kAndroidLogPriorityToKernelLogLevel[] = {
+            [ANDROID_LOG_UNKNOWN] = LOG_INFO,
+            [ANDROID_LOG_DEFAULT] = LOG_INFO,
+            [ANDROID_LOG_VERBOSE] = LOG_INFO,
+            [ANDROID_LOG_DEBUG] = LOG_INFO,
+            [ANDROID_LOG_INFO] = LOG_INFO,
+            [ANDROID_LOG_WARN] = LOG_WARNING,
+            [ANDROID_LOG_ERROR] = LOG_ERR,
+            [ANDROID_LOG_FATAL] = LOG_CRIT,
+            [ANDROID_LOG_SILENT] = LOG_INFO,
+        };
+        // clang-format on
+        static_assert(sizeof(kAndroidLogPriorityToKernelLogLevel) / sizeof(int) ==
+                      ANDROID_LOG_SILENT + 1);
+        int priority = *msg;
+        int level = kAndroidLogPriorityToKernelLogLevel[priority];
+        int pid = cred->pid;
+        int tid = header->tid;
+        const char* tag = msg + 1;
+        auto tag_len = strnlen(tag, n - 1);
+        const char* msg_body = tag + tag_len + 1;
+        if (msg_body - msg >= n) {
+            msg_body = "";
+        }
+        // The kernel's printk buffer size.
+        // Source of truth: kernel/printk/printk.c
+        static constexpr int LOG_MAX_LINE = 1024 - 48;
+        char buf[LOG_MAX_LINE] __attribute__((__uninitialized__));
+        size_t len =
+                snprintf(buf, sizeof(buf), "<%d>[%d %d] %s: %s\n", level, pid, tid, tag, msg_body);
+        struct iovec iov = {.iov_base = buf, .iov_len = std::min(len, sizeof(buf))};
+        TEMP_FAILURE_RETRY(writev(kmsg_fd, &iov, 1));
+        if (len > sizeof(buf)) {
+            len = snprintf(buf, sizeof(buf),
+                           "<%d>[%d %d] %s: **truncated** %zu-byte message too long for printk\n",
+                           level, pid, tid, tag, len);
+            iov = {.iov_base = buf, .iov_len = std::min(len, sizeof(buf))};
+            TEMP_FAILURE_RETRY(writev(kmsg_fd, &iov, 1));
+        }
+    }
 }
 
 int LogListener::GetLogSocket() {
