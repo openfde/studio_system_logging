@@ -1,0 +1,42 @@
+rust_library {
+    name: "libuniversal_logger",
+    host_supported: true,
+    crate_name: "universal_logger",
+    srcs: ["logger.rs"],
+    rustlibs: [
+        "libenv_logger",
+        "liblog_rust",
+    ],
+    target: {
+        android: {
+            rustlibs: [
+                "libandroid_logger",
+            ]
+        },
+    },
+}
+
+rust_test {
+    name: "universal_logger_device_test",
+    crate_name: "universal_logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["logger.rs"],
+    rustlibs: [
+        "libandroid_logger",
+        "libenv_logger",
+        "liblog_rust",
+    ],
+}
+
+rust_test_host {
+    name: "universal_logger_host_test",
+    crate_name: "universal_logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["logger.rs"],
+    rustlibs: [
+        "libenv_logger",
+        "liblog_rust",
+    ],
+}
