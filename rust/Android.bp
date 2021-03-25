@@ -1,0 +1,114 @@
+rust_library {
+    name: "liblogger",
+    host_supported: true,
+    crate_name: "logger",
+    srcs: ["logger.rs"],
+    rustlibs: [
+        "libenv_logger",
+        "liblog_rust",
+    ],
+    target: {
+        android: {
+            rustlibs: [
+                "libandroid_logger",
+            ]
+        },
+    },
+}
+
+// The following tests are each run as separate targets because they all require a clean init state.
+rust_test {
+    name: "logger_device_test_default_init",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/default_init.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test_host {
+    name: "logger_host_test_default_init",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/default_init.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test {
+    name: "logger_device_test_env_log_level",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/env_log_level.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test_host {
+    name: "logger_host_test_env_log_level",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/env_log_level.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test {
+    name: "logger_device_test_config_log_level",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/config_log_level.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test_host {
+    name: "logger_host_test_config_log_level",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/config_log_level.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test {
+    name: "logger_device_test_multiple_init",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/multiple_init.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
+
+rust_test_host {
+    name: "logger_host_test_multiple_init",
+    crate_name: "logger",
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+    srcs: ["tests/multiple_init.rs"],
+    rustlibs: [
+        "liblogger",
+        "liblog_rust",
+    ],
+}
