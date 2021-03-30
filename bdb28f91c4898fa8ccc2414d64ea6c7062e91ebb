@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5d7eb9_b7ef4be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "Janis, you suggested this originally, so you probably have a better idea of the best sort of API.  What do you think?",
+      "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ed925b_65bc2717",
+        "filename": "rust/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "I think the previous - (not _) was correct.",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6207f526_b0782cfd",
+        "filename": "rust/logger.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "New idea: How about renaming the following methods to make it clear that they\u0027re device-only?  Something like \"with_filter_on_device\" or whatever.  That would help make it more obvious on the caller code that these calls don\u0027t apply to host, which currently would not be obvious.",
+      "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

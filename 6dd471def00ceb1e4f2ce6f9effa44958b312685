@@ -165,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d62e263_eaf06fb4",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "Yeah, good point.",
+      "parentUuid": "37911502_066d5c2b",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40ef6adc_943f00a3",
@@ -196,6 +220,24 @@
       "side": 1,
       "message": "I\u0027d love to, but so far haven\u0027t been able to figure out a way to test it.\n\nIdeally, I\u0027d like to be able to parse logcat/stdout from within a test, but I don\u0027t know whether that\u0027s possible. The only getters available for the log crate are logger and max_level, so I limited my tests to what I was able to test using that (and using that as a proxy to check that the correct configuration was loaded).\n\nIf you have any suggestions, they\u0027d be more than welcome. I had a look at the tests for env_logger and android_logger, but couldn\u0027t find anything in there that really made sense for this use case.",
       "parentUuid": "40ef6adc_943f00a3",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bbde91_7b497cbf",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "I was thinking just call them and don\u0027t check anything.  It\u0027s not perfect, but it does seem better than not testing them at all, since you\u0027d at least catch crashes.",
+      "parentUuid": "6d434780_eabc7dd3",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -237,6 +279,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3724392_b5ab3a9a",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "I wouldn\u0027t think we especially have to duplicate android_logger\u0027s API.  After all, we\u0027re already creating our own API that merges two different APIs, so I think it can be a bit different.  So if we get extra functionality and an equally-readable API at the cost of being a bit different from android_logger, I\u0027d think that\u0027s fine.  But I haven\u0027t really used logging much, so that\u0027s just my opinion. \u003d)",
+      "parentUuid": "c0368c06_4b80228c",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ca10b89_424f43ce",
         "filename": "rust/logger.rs",
         "patchSetId": 5
@@ -266,6 +326,24 @@
       "side": 1,
       "message": "Similar to the filter() method above, env_logger\u0027s format method takes slightly different arguments (env_logger::fmt::Formatter rather than std::fmt::Write).",
       "parentUuid": "9ca10b89_424f43ce",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49940e07_fd6ab6e1",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "Same as above, I guess.",
+      "parentUuid": "cc57197b_cffa8c5f",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -317,6 +395,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7029b5eb_6ef2d910",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "True, although they couldn\u0027t do much about it, and we could also log the failure.  But you\u0027re right, I guess this doesn\u0027t hurt.",
+      "parentUuid": "2ec91f55_d9ed011b",
+      "range": {
+        "startLine": 85,
+        "startChar": 31,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233878c4_fafd18b1",
@@ -348,6 +450,24 @@
       "side": 1,
       "message": "My understanding is that it\u0027s the other way around (with Config values overriding env values, see config_log_level.rs). I added that as part of the documentation, but let me know if you think my understanding is incorrect.",
       "parentUuid": "233878c4_fafd18b1",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f718ff11_31eab4a0",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-30T15:49:15Z",
+      "side": 1,
+      "message": "But since you call parse_default_env after you call filter_level, I believe the environment can override the passed-in filter.  E.g., https://docs.rs/env_logger/0.8.3/env_logger/struct.Builder.html#method.parse_env says it overrides the config in a similar case.  Although your test case suggests that isn\u0027t the case, which is strange to me...",
+      "parentUuid": "cd70a62d_ca083a44",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
