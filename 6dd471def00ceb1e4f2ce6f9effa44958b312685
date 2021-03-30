@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6ca214_969bcdf1",
+        "filename": "rust/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "Ooh, that\u0027s useful, thanks! Done.",
+      "parentUuid": "ef9ea5a7_c7194f73",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f17ac29_7bac638d",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369f9656_65e0c9fd",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f17ac29_7bac638d",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94017dd5_c9502384",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-03-29T17:10:54Z",
       "side": 1,
       "message": "Why this (crate)?",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2c4140_057b6020",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "You\u0027re right, that shouldn\u0027t have been there. This was taken from android_logger.",
+      "parentUuid": "94017dd5_c9502384",
       "range": {
         "startLine": 26,
         "startChar": 3,
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37911502_066d5c2b",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that make the host version depend on android_logger as well, given that it needs to be able to call the same methods?\n\nAdditionally, my understanding is that android_logger takes an env_logger::filter as the argument to its with_filter function: https://cs.android.com/android/platform/superproject/+/master:external/rust/crates/android_logger/src/lib.rs;l\u003d245, and that env_logger::filter::Builder just gets renamed to AndroidLogger::FilterBuilder in https://cs.android.com/android/platform/superproject/+/master:external/rust/crates/android_logger/src/lib.rs;l\u003d85. Is that correct? If so, it seems like keeping env_logger::filter::Filter here makes the most sense anyway?",
+      "parentUuid": "4539c74b_fce5ec3c",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40ef6adc_943f00a3",
         "filename": "rust/logger.rs",
         "patchSetId": 5
@@ -94,6 +178,24 @@
       "writtenOn": "2021-03-29T17:10:54Z",
       "side": 1,
       "message": "You don\u0027t seem to have tests for the following three functions.  Can you add some?",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d434780_eabc7dd3",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "I\u0027d love to, but so far haven\u0027t been able to figure out a way to test it.\n\nIdeally, I\u0027d like to be able to parse logcat/stdout from within a test, but I don\u0027t know whether that\u0027s possible. The only getters available for the log crate are logger and max_level, so I limited my tests to what I was able to test using that (and using that as a proxy to check that the correct configuration was loaded).\n\nIf you have any suggestions, they\u0027d be more than welcome. I had a look at the tests for env_logger and android_logger, but couldn\u0027t find anything in there that really made sense for this use case.",
+      "parentUuid": "40ef6adc_943f00a3",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -117,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0368c06_4b80228c",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "I don\u0027t think env_logger allows construction with a env_logger::filter::Filter directly, rather only taking a LevelFilter (which have the same as using with_min_level above), or a env_logger::filter::Builder, which we can\u0027t construct from a env_logger::filter::Filter directly.\n\nDepending on how close we want to stay to android_logger\u0027s API, I can always change the with_filter method to take a fuilter::Builder instead. I currently tried to keep 1:1 compatibility between the android_logger API and this API, but maybe that\u0027s not what we want. WDYT?",
+      "parentUuid": "e439ce2b_616d0ea4",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ca10b89_424f43ce",
         "filename": "rust/logger.rs",
         "patchSetId": 5
@@ -128,6 +248,24 @@
       "writtenOn": "2021-03-29T17:10:54Z",
       "side": 1,
       "message": "env_logger also has a format() method, so should this also be available on host?",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc57197b_cffa8c5f",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "Similar to the filter() method above, env_logger\u0027s format method takes slightly different arguments (env_logger::fmt::Formatter rather than std::fmt::Write).",
+      "parentUuid": "9ca10b89_424f43ce",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -157,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ec91f55_d9ed011b",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "A potential use case that I had in mind is that this enables callers to check whether their configuration was ignored, allowing them to e.g. debug why log statements from a certain log level are not printed, but I agree that\u0027s probably a pretty fringe use case. Let me know if you\u0027d like me to remove it and just always silently ignore instead :-)",
+      "parentUuid": "eca00ea3_8bf1dec9",
+      "range": {
+        "startLine": 85,
+        "startChar": 31,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "233878c4_fafd18b1",
         "filename": "rust/logger.rs",
         "patchSetId": 5
@@ -168,6 +330,24 @@
       "writtenOn": "2021-03-29T17:10:54Z",
       "side": 1,
       "message": "I assume it\u0027s intentional that this can override the Config argument.  It might be worth putting in a comment emphasizing that.",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd70a62d_ca083a44",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "My understanding is that it\u0027s the other way around (with Config values overriding env values, see config_log_level.rs). I added that as part of the documentation, but let me know if you think my understanding is incorrect.",
+      "parentUuid": "233878c4_fafd18b1",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -185,6 +365,24 @@
       "writtenOn": "2021-03-29T17:10:54Z",
       "side": 1,
       "message": "Is there any reason to give users the option to use env_logger instead of android_logger on device builds?  When I\u0027m debugging I sometimes print stuff to stdout, although you could still do that without this, so perhaps it\u0027s unnecessary.",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036cebc0_befed943",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-30T11:54:20Z",
+      "side": 1,
+      "message": "If you think it\u0027s useful, I can add a force_use_env_logger method to the Config, though at that point it might be better to just use env_loggger directly as it will be more versatile.\n\nLet me know what you prefer, you\u0027re the user :-)",
+      "parentUuid": "9e76e054_5335916c",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
