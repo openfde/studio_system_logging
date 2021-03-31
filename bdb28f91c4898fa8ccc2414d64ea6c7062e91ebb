@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47bfcd4_4e3277a9",
+        "filename": "rust/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-31T15:33:32Z",
+      "side": 1,
+      "message": "Huh, I have no idea how that became an underscore. Thanks for catching!",
+      "parentUuid": "a9ed925b_65bc2717",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6207f526_b0782cfd",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-30T15:49:15Z",
       "side": 1,
       "message": "New idea: How about renaming the following methods to make it clear that they\u0027re device-only?  Something like \"with_filter_on_device\" or whatever.  That would help make it more obvious on the caller code that these calls don\u0027t apply to host, which currently would not be obvious.",
+      "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8055455_88505667",
+        "filename": "rust/logger.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-03-31T15:33:32Z",
+      "side": 1,
+      "message": "I think that makes sense, thanks for the suggestion! Modified them now.",
+      "parentUuid": "6207f526_b0782cfd",
       "revId": "bdb28f91c4898fa8ccc2414d64ea6c7062e91ebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
