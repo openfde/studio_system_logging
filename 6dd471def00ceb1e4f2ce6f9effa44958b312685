@@ -333,6 +333,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1446dec6_d1fae5e7",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-31T16:06:02Z",
+      "side": 1,
+      "message": "Yes, I agree that this part of the API probably doesn\u0027t matter much.  But passing in a string is probably a nicer API for users.",
+      "parentUuid": "0d821a95_700d744c",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ca10b89_424f43ce",
         "filename": "rust/logger.rs",
         "patchSetId": 5
@@ -398,6 +416,24 @@
       "side": 1,
       "message": "I split these up into a device_format and host_format method for now (with both of them being a no-op when run on the other platform). While this would be nice for clients who want to change the logging format based on the platform, this is probably not very useful.\n\nI\u0027m certain there must be a good way to abstract DeviceFormatFn and HostFormatFn in Rust (especially given that env_loger::fmt::Formatter implements io::Write), but I haven\u0027t been able to figure it out with my two-week-old Rust knowledge so far. I\u0027ll dig into it some more tomorrow.",
       "parentUuid": "49940e07_fd6ab6e1",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a421efd3_427ea7f5",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-03-31T16:06:02Z",
+      "side": 1,
+      "message": "The first thing that comes to my mind is to change the API a little and have one method that takes in a function that takes a Record and returns a string.  Then in your code you can split that into the two different functions (basically calling write{,ln}! on its result).  How does that sound?",
+      "parentUuid": "f425e1b2_341dfa05",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
