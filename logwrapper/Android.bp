@@ -29,6 +29,7 @@ cc_library {
     name: "liblogwrap",
     defaults: ["logwrapper_defaults"],
     recovery_available: true,
+    host_supported: true,
     srcs: ["logwrap.cpp"],
     shared_libs: [
         "libcutils",
