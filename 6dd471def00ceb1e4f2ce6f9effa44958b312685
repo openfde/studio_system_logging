@@ -349,6 +349,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44565fb3_b56faa3e",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-04-01T09:34:43Z",
+      "side": 1,
+      "message": "Alright, thanks! :-)",
+      "parentUuid": "1446dec6_d1fae5e7",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca10b89_424f43ce",
@@ -434,6 +452,24 @@
       "side": 1,
       "message": "The first thing that comes to my mind is to change the API a little and have one method that takes in a function that takes a Record and returns a string.  Then in your code you can split that into the two different functions (basically calling write{,ln}! on its result).  How does that sound?",
       "parentUuid": "f425e1b2_341dfa05",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e031c1_cbf25092",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-04-01T09:34:43Z",
+      "side": 1,
+      "message": "That... makes perfect sense :-) Implemented it as such now. Thanks Joel!",
+      "parentUuid": "a421efd3_427ea7f5",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
