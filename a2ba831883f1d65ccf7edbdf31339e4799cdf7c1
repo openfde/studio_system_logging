@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09dc5c4_d25529c2",
+        "filename": "rust/logger.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-04-01T16:00:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74117559_b3ec6e54",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 92
+      },
+      "revId": "a2ba831883f1d65ccf7edbdf31339e4799cdf7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa8dfd6e_753b17ea",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-01T15:47:17Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 35,
+        "endLine": 107,
+        "endChar": 94
+      },
+      "revId": "a2ba831883f1d65ccf7edbdf31339e4799cdf7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e5e78f_1fdef604",
+        "filename": "rust/logger.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-04-01T16:00:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8dfd6e_753b17ea",
       "range": {
         "startLine": 107,
         "startChar": 35,
