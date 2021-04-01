@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74117559_b3ec6e54",
+        "filename": "rust/logger.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-04-01T15:47:17Z",
+      "side": 1,
+      "message": "If it were to ignore it it would not return an error in this case.",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 92
+      },
+      "revId": "a2ba831883f1d65ccf7edbdf31339e4799cdf7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8dfd6e_753b17ea",
+        "filename": "rust/logger.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-04-01T15:47:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 35,
+        "endLine": 107,
+        "endChar": 94
+      },
+      "revId": "a2ba831883f1d65ccf7edbdf31339e4799cdf7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
