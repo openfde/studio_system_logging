@@ -649,6 +649,24 @@
       "parentUuid": "9e76e054_5335916c",
       "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e29713_03f11096",
+        "filename": "rust/logger.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-04-01T16:19:53Z",
+      "side": 1,
+      "message": "We can always Add this later.",
+      "parentUuid": "036cebc0_befed943",
+      "revId": "6dd471def00ceb1e4f2ce6f9effa44958b312685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
