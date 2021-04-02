@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f62c8e_8445a96b",
+        "filename": "rust/logger.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-04-02T15:56:08Z",
+      "side": 1,
+      "message": "Nit: Frankly, I would prefer if you created a neww error derived from thiserror::Error which has a variant ALREADY_INITIALIZED and displays as \"Logger already initialized\", e.g.:\n\n #[derive(thiserror::Error)]\n pub enum Error {\n     /// Indicates that the error was already initialized\n     [#error(\"Logger already initialized\")]\n     ALREADY_INITIALIZED,\n }\n\nThis would make it easier for the caller to catch this error and ignore it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "2c209efa48ace7e6a4946c4b490641c2038e27dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
