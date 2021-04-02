@@ -22,6 +22,30 @@
       },
       "revId": "2c209efa48ace7e6a4946c4b490641c2038e27dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cef5ac7_a22b27c3",
+        "filename": "rust/logger.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-04-02T16:01:55Z",
+      "side": 1,
+      "message": "Although this goes back to the error not being too actionable.  Maybe just return a boolean instead?",
+      "parentUuid": "e4f62c8e_8445a96b",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "2c209efa48ace7e6a4946c4b490641c2038e27dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
