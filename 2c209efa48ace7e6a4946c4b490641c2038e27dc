@@ -46,6 +46,30 @@
       },
       "revId": "2c209efa48ace7e6a4946c4b490641c2038e27dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88072348_d923b0fb",
+        "filename": "rust/logger.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-04-06T07:52:45Z",
+      "side": 1,
+      "message": "Thank you both for the suggestions! I modified this to return a bool indicating whether the logger was correctly initialized.\n\nJanis, thanks for the helpful error handling example anyway -- I\u0027ll keep it in mind for the future.",
+      "parentUuid": "6cef5ac7_a22b27c3",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "2c209efa48ace7e6a4946c4b490641c2038e27dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
