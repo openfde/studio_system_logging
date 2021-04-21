@@ -16,6 +16,63 @@
       "message": "Hi folks, can you PTAL. Thanks!",
       "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef9cf41_4f4d3cfc",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-04-21T17:25:42Z",
+      "side": 1,
+      "message": "Typo: Event",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5785c6a4_9daad3b8",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-04-21T17:25:42Z",
+      "side": 1,
+      "message": "Nit: Put a newline between each function.",
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475017dd_59f4fb8f",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-04-21T17:25:42Z",
+      "side": 1,
+      "message": "I thought we were going to have all of these return Self so you can chain them together more easily.",
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
