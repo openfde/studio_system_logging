@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8fa21e_9964b311",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-04-21T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef9cf41_4f4d3cfc",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5785c6a4_9daad3b8",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a92e708_b80b8bcf",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-04-21T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5785c6a4_9daad3b8",
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475017dd_59f4fb8f",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-04-21T17:25:42Z",
       "side": 1,
       "message": "I thought we were going to have all of these return Self so you can chain them together more easily.",
+      "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5803547b_574fe32b",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-04-21T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475017dd_59f4fb8f",
       "revId": "d7489030fe8fa6e05252c01c81fa35c6826e5a0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
