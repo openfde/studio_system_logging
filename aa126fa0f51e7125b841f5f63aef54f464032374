@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8973586f_ff427ca8",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-05-11T00:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9b2c62_aa2b8f38",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 7
+      },
+      "revId": "aa126fa0f51e7125b841f5f63aef54f464032374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e68b2d8_f219dcb4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-11T00:17:32Z",
       "side": 1,
       "message": "Don\u0027t you need to include \u003calgorithm\u003e for this definition?",
+      "range": {
+        "startLine": 1533,
+        "startChar": 19,
+        "endLine": 1533,
+        "endChar": 27
+      },
+      "revId": "aa126fa0f51e7125b841f5f63aef54f464032374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5736fca4_9d1c4bb8",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-05-11T00:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e68b2d8_f219dcb4",
       "range": {
         "startLine": 1533,
         "startChar": 19,
