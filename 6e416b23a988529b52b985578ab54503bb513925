@@ -34,6 +34,24 @@
       "parentUuid": "56c0d5f4_0b5ce7d5",
       "revId": "6e416b23a988529b52b985578ab54503bb513925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859f69d9_9e8173f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-02T19:17:21Z",
+      "side": 1,
+      "message": "yeah, that seems odd, and i don\u0027t remember it being on purpose. seems fine to add the missing \u0027]\u0027 there. (i checked google3 and they don\u0027t seem to support the possibility of not having a filename.)",
+      "parentUuid": "87fdd674_8cf4dd4f",
+      "revId": "6e416b23a988529b52b985578ab54503bb513925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
