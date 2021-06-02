@@ -52,6 +52,24 @@
       "parentUuid": "87fdd674_8cf4dd4f",
       "revId": "6e416b23a988529b52b985578ab54503bb513925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbb9722_995dd303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2021-06-02T19:21:08Z",
+      "side": 1,
+      "message": "pushed a PS with only that bracket added. I don\u0027t like the asymmetric style, but if that\u0027s a standard then I won\u0027t argue.",
+      "parentUuid": "859f69d9_9e8173f2",
+      "revId": "6e416b23a988529b52b985578ab54503bb513925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
