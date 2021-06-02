@@ -70,6 +70,24 @@
       "parentUuid": "859f69d9_9e8173f2",
       "revId": "6e416b23a988529b52b985578ab54503bb513925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84beadc_4da085ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-02T19:26:07Z",
+      "side": 1,
+      "message": "me neither, tbh, but the last thing we need is _another_ standard :-)",
+      "parentUuid": "cdbb9722_995dd303",
+      "revId": "6e416b23a988529b52b985578ab54503bb513925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
