@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b6c770_a96bb010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-02T19:50:59Z",
+      "side": 1,
+      "message": "lgtm.  This happened in aosp/1209261 and I\u0027m not sure why I did it.  I suspect I was trying to keep the same behavior for libbase (that originally had the ]) and liblog (that didn\u0027t have the ]).  \n\nIf we make this change, can we change https://cs.android.com/android/platform/superproject/+/master:system/libbase/logging_splitters.h;l\u003d163;drc\u003dmaster as well?",
+      "revId": "df436d3d52e4c5d538ac4355efd96319396b1e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
