@@ -34,6 +34,24 @@
       "parentUuid": "e2b6c770_a96bb010",
       "revId": "df436d3d52e4c5d538ac4355efd96319396b1e2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081c1594_e7651f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-02T20:32:31Z",
+      "side": 1,
+      "message": "\u003e If we make this change, can we change https://cs.android.com/android/platform/superproject/+/master:system/libbase/logging_splitters.h;l\u003d163;drc\u003dmaster as well?\n\nd\u0027oh! i did search for that (based on the CL that added this to liblog not removing the libbase code) but failed to find it because it had moved too far :-(\n\n\u003e I looked more into this, and it looks like the original logdlogger includes the \u0027]\u0027 when there is a filename and doesn\u0027t include the \u0027]\u0027 when there is no filename.  I\u0027m not sure why that was the case, but I likely tried to emulate it.\n\nyeah, that was the conclusion i\u0027d come to too. i\u0027m assuming it\u0027ll be fine, but i\u0027ll keep my finger over the revert button in case we break anyone\u0027s scripts parsing the output...",
+      "parentUuid": "3a96c7f4_7b30bd2f",
+      "revId": "df436d3d52e4c5d538ac4355efd96319396b1e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
