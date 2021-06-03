@@ -52,6 +52,24 @@
       "parentUuid": "3a96c7f4_7b30bd2f",
       "revId": "df436d3d52e4c5d538ac4355efd96319396b1e2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becffbaa_ea876662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2021-06-03T04:15:24Z",
+      "side": 1,
+      "message": "I did the change to libbase in https://r.android.com/1726173\n\nThanks for all the discussion. It gives some impressing ratio of comments to bytes changed :)",
+      "parentUuid": "081c1594_e7651f1e",
+      "revId": "df436d3d52e4c5d538ac4355efd96319396b1e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
