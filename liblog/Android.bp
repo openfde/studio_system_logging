@@ -93,6 +93,7 @@ cc_library {
     native_bridge_supported: true,
     llndk_stubs: "liblog.llndk",
     srcs: liblog_sources,
+    native_coverage: false,
 
     target: {
         android: {
