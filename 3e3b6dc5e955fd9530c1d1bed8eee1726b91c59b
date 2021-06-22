@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a0ff05_4be12bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-22T16:20:14Z",
+      "side": 1,
+      "message": "(i did wonder whether we should change the API to include the extra byte, but looking at the callers it seems like the current API makes sense given the use cases [and the function\u0027s only \"public for testing\"], so this seems like the right fix to me. thanks!)",
+      "revId": "3e3b6dc5e955fd9530c1d1bed8eee1726b91c59b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
