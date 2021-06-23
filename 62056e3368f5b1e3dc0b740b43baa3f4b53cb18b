@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76873106_edb3193e",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T17:48:26Z",
+      "side": 1,
+      "message": "Chunks are only a fraction of the max size of a log buffer.  I added a const with a comment to clarify.",
+      "parentUuid": "8f9328ff_b8e49403",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ab4f0e_a5bdecaf",
@@ -77,6 +101,54 @@
       "writtenOn": "2021-06-23T16:17:13Z",
       "side": 1,
       "message": "is",
+      "range": {
+        "startLine": 190,
+        "startChar": 90,
+        "endLine": 190,
+        "endChar": 93
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb3245b_2db488a3",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T17:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ab4f0e_a5bdecaf",
+      "range": {
+        "startLine": 190,
+        "startChar": 54,
+        "endLine": 190,
+        "endChar": 56
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699d7e0c_87b0a58b",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T17:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b848a5d_5ea6480a",
       "range": {
         "startLine": 190,
         "startChar": 90,
