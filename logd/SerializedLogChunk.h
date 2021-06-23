@@ -43,9 +43,6 @@ class SerializedLogChunk {
 
     void NotifyReadersOfPrune(log_id_t log_id) REQUIRES(logd_lock);
 
-    // Must have no readers referencing this.  Return true if there are no logs left in this chunk.
-    bool ClearUidLogs(uid_t uid, log_id_t log_id, LogStatistics* stats);
-
     bool CanLog(size_t len);
     SerializedLogEntry* Log(uint64_t sequence, log_time realtime, uid_t uid, pid_t pid, pid_t tid,
                             const char* msg, uint16_t len);

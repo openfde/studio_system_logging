@@ -55,9 +55,14 @@ class SerializedLogBuffer final : public LogBuffer {
     uint64_t sequence() const override { return sequence_.load(std::memory_order_relaxed); }
 
   private:
+    SerializedLogEntry* LogToLogBuffer(std::list<SerializedLogChunk>& log_buffer, size_t max_size,
+                                       uint64_t sequence, log_time realtime, uid_t uid, pid_t pid,
+                                       pid_t tid, const char* msg, uint16_t len)
+            REQUIRES(logd_lock);
     bool ShouldLog(log_id_t log_id, const char* msg, uint16_t len);
     void MaybePrune(log_id_t log_id) REQUIRES(logd_lock);
-    void Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid) REQUIRES(logd_lock);
+    void Prune(log_id_t log_id, size_t bytes_to_free) REQUIRES(logd_lock);
+    void UidClear(log_id_t log_id, uid_t uid) REQUIRES(logd_lock);
     void RemoveChunkFromStats(log_id_t log_id, SerializedLogChunk& chunk);
     size_t GetSizeUsed(log_id_t id) REQUIRES(logd_lock);
 
