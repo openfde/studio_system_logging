@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e6b1af_bf182712",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-23T18:05:02Z",
+      "side": 1,
+      "message": "so 4 is just a made-up trade-off to get a \"reasonable\" number of chunks per log? there\u0027s no \"deeper magic\"?",
+      "parentUuid": "76873106_edb3193e",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ab4f0e_a5bdecaf",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7b848a5d_5ea6480a",
+      "range": {
+        "startLine": 190,
+        "startChar": 90,
+        "endLine": 190,
+        "endChar": 93
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cd9d5f_0dcd24e9",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-06-23T18:05:02Z",
+      "side": 1,
+      "message": "not showing up in ps5?",
+      "parentUuid": "699d7e0c_87b0a58b",
       "range": {
         "startLine": 190,
         "startChar": 90,
