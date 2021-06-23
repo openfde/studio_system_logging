@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176582c8_1ca0b187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T07:20:38Z",
+      "side": 1,
+      "message": "Drive by bug fixing...\n\nI think this code is simpler than before, and probably what we should have done from the first place to better pack chunks after clears.  Still needs more tests, but thoughts?",
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
