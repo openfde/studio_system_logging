@@ -277,6 +277,30 @@
       },
       "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc77c26c_710ea332",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T18:37:51Z",
+      "side": 1,
+      "message": "I only fixed the second \u0027is\u0027 in the last CL and didn\u0027t check this one again.  I must have reverted both somewhere along the upload process.",
+      "parentUuid": "1cc5276d_bb55f90f",
+      "range": {
+        "startLine": 190,
+        "startChar": 90,
+        "endLine": 190,
+        "endChar": 93
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
