@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3db6210_a6ba051e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T17:56:21Z",
+      "side": 1,
+      "message": "Latest CL removes the \u0027Compress\u0027 function to avoid the temptation to make the previous mistakes again.",
+      "revId": "569117397048bccf043b946517f5302fed579013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
