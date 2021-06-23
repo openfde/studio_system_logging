@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0edd4c7_814167d9",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T18:08:34Z",
+      "side": 1,
+      "message": "Not really.  I had tried with 2 and 4 with replay_messages and 4 worked better.  I didn\u0027t optimize it more.",
+      "parentUuid": "23e6b1af_bf182712",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ab4f0e_a5bdecaf",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "not showing up in ps5?",
       "parentUuid": "699d7e0c_87b0a58b",
+      "range": {
+        "startLine": 190,
+        "startChar": 90,
+        "endLine": 190,
+        "endChar": 93
+      },
+      "revId": "62056e3368f5b1e3dc0b740b43baa3f4b53cb18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7794be94_ce156926",
+        "filename": "logd/SerializedLogBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-06-23T18:08:34Z",
+      "side": 1,
+      "message": "Done again now.  I moved it next to the new function where it\u0027s more appropriate too.",
+      "parentUuid": "13cd9d5f_0dcd24e9",
       "range": {
         "startLine": 190,
         "startChar": 90,
