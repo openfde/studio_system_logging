@@ -31,6 +31,7 @@ cc_library {
     ramdisk_available: true,
     vendor_ramdisk_available: true,
     recovery_available: true,
+    host_supported: true,
     srcs: ["logwrap.cpp"],
     shared_libs: [
         "libcutils",
