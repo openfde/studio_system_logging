@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e76b85_2f6442c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-08T16:36:48Z",
+      "side": 1,
+      "message": "otherwise lgtm...",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852c7be6_db8a3739",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-08T16:36:48Z",
+      "side": 1,
+      "message": "avoid single-use constants. just inline it where it\u0027s needed.\n\n(we don\u0027t use old-style logging in this code, so LOG_TAG isn\u0027t separately useful.)",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043ee6d3_aa096cca",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-08T16:36:48Z",
+      "side": 1,
+      "message": "since you\u0027ve rewritten this section to use ReadFileToString and Split anyway (thanks!), should we get rid of istringstream too? Split again on \" \"? i think everyone understands that better than istringstream and operator\u003e\u003e...",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a587cf_51e733ed",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-08T16:36:48Z",
+      "side": 1,
+      "message": "the colons here and on L140 seem like you\u0027re fixing another bug at the same time? can you mention that in the commit message (or fix that as a separate commit)?",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
