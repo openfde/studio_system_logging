@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#define LOG_TAG "logd.auditd"
+
 #include "LogAudit.h"
 
 #include <ctype.h>
@@ -31,8 +33,11 @@
 #include <fstream>
 #include <sstream>
 
+#include <android-base/file.h>
+#include <android-base/logging.h>
 #include <android-base/macros.h>
 #include <android-base/properties.h>
+#include <android-base/strings.h>
 #include <private/android_filesystem_config.h>
 #include <private/android_logger.h>
 
@@ -81,7 +86,7 @@ LogAudit::LogAudit(LogBuffer* buf, int fdDmesg, LogStatistics* stats)
 
 bool LogAudit::onDataAvailable(SocketClient* cli) {
     if (!initialized) {
-        prctl(PR_SET_NAME, "logd.auditd");
+        prctl(PR_SET_NAME, LOG_TAG);
         initialized = true;
     }
 
@@ -112,20 +117,28 @@ static inline bool hasMetadata(char* str, int str_len) {
 }
 
 std::map<std::string, std::string> LogAudit::populateDenialMap() {
-    std::ifstream bug_file("/vendor/etc/selinux/selinux_denial_metadata");
-    std::string line;
     // allocate a map for the static map pointer in auditParse to keep track of,
     // this function only runs once
     std::map<std::string, std::string> denial_to_bug;
-    if (bug_file.good()) {
+    // Order matters. Only the first occurrence of a scontext:tcontext:tclass
+    // combination is recorded.
+    for (const auto& bug_map_file :
+         {"/system_ext/etc/selinux/bug_map"s, "/vendor/etc/selinux/selinux_denial_metadata"s,
+          "/system/etc/selinux/bug_map"s}) {
+        std::string file_contents;
+        if (!android::base::ReadFileToString(bug_map_file, &file_contents)) {
+            continue;
+        }
+        LOG(INFO) << "Loading bug_map from: " << bug_map_file;
         std::string scontext;
         std::string tcontext;
         std::string tclass;
         std::string bug_num;
-        while (std::getline(bug_file, line)) {
-            std::stringstream split_line(line);
-            split_line >> scontext >> tcontext >> tclass >> bug_num;
-            denial_to_bug.emplace(scontext + tcontext + tclass, bug_num);
+        for (const auto& line : android::base::Split(file_contents, "\n")) {
+            std::istringstream iss(line);
+            if (iss >> scontext >> tcontext >> tclass >> bug_num) {
+                denial_to_bug.try_emplace(scontext + ":" + tcontext + ":" + tclass, bug_num);
+            }
         }
     }
     return denial_to_bug;
@@ -155,7 +168,7 @@ std::string LogAudit::auditParse(const std::string& string, uid_t uid) {
     if (tcontext.empty()) {
         tcontext = denialParse(string, ':', "tcontext=u:r:");
     }
-    auto search = denial_to_bug.find(scontext + tcontext + tclass);
+    auto search = denial_to_bug.find(scontext + ":" + tcontext + ":" + tclass);
     if (search != denial_to_bug.end()) {
         result = " bug=" + search->second;
     }
