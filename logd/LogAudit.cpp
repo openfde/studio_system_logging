@@ -28,11 +28,11 @@
 #include <sys/uio.h>
 #include <syslog.h>
 
-#include <fstream>
-#include <sstream>
-
+#include <android-base/file.h>
+#include <android-base/logging.h>
 #include <android-base/macros.h>
 #include <android-base/properties.h>
+#include <android-base/strings.h>
 #include <private/android_filesystem_config.h>
 #include <private/android_logger.h>
 
@@ -113,17 +113,30 @@ static inline bool hasMetadata(char* str, int str_len) {
 
 static auto populateDenialMap() {
     std::map<std::tuple<std::string, std::string, std::string>, std::string> denial_to_bug;
-    std::ifstream bug_file("/vendor/etc/selinux/selinux_denial_metadata");
-    std::string line;
-    if (bug_file.good()) {
-        std::string scontext;
-        std::string tcontext;
-        std::string tclass;
-        std::string bug_num;
-        while (std::getline(bug_file, line)) {
-            std::stringstream split_line(line);
-            split_line >> scontext >> tcontext >> tclass >> bug_num;
-            denial_to_bug.try_emplace({scontext, tcontext, tclass}, bug_num);
+    // Order matters. Only the first occurrence of a (scontext,tcontext,tclass)
+    // combination is recorded.
+    for (const auto& bug_map_file :
+         {"/system_ext/etc/selinux/bug_map"s, "/vendor/etc/selinux/selinux_denial_metadata"s,
+          "/system/etc/selinux/bug_map"s}) {
+        std::string file_contents;
+        if (!android::base::ReadFileToString(bug_map_file, &file_contents)) {
+            continue;
+        }
+        LOG(INFO) << "Loading bug_map from: " << bug_map_file;
+        for (const auto& line : android::base::Split(file_contents, "\n")) {
+            const auto fields = android::base::Tokenize(line, " ");
+            if (fields.empty() || android::base::StartsWith(fields.front(), '#')) {
+                continue;
+            }
+            if (fields.size() == 4) {
+                const std::string& scontext = fields[0];
+                const std::string& tcontext = fields[1];
+                const std::string& tclass = fields[2];
+                const std::string& bug_num = fields[3];
+                denial_to_bug.try_emplace({scontext, tcontext, tclass}, bug_num);
+            } else {
+                LOG(ERROR) << "Ill-formed bug_map line: '" << line << "'";
+            }
         }
     }
     return denial_to_bug;
