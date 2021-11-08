@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "493e8cb6_a14b251c",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-08T17:08:54Z",
+      "side": 1,
+      "message": "The LOG(INFO) @L132 uses this, else the tag would be \"logd\" since auditd haven\u0027t spawned its own thread yet.",
+      "parentUuid": "852c7be6_db8a3739",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043ee6d3_aa096cca",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "942f02f9_a85a1c75",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-08T17:08:54Z",
+      "side": 1,
+      "message": "I\u0027d love to get rid of istringstream, but base::Split() produces different result than iss. If there are runs of delimiter, than Split() would produce empty elements, Split(\"1  2\", \" \") \u003d\u003e {\"1\", \"\", \"2\"}; however what I want is {\"1\", \"2\"}, that is runs of delim are squeezed. (which is really just strtok()!)\n\nHow about we provide an overload of Split(str, delim, squeeze), that behaves like strtok when squeeze\u003dtrue? Or just define a Tokenize(std::string str, delim)?",
+      "parentUuid": "043ee6d3_aa096cca",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a587cf_51e733ed",
         "filename": "logd/LogAudit.cpp",
         "patchSetId": 5
@@ -65,6 +101,24 @@
       "writtenOn": "2021-11-08T16:36:48Z",
       "side": 1,
       "message": "the colons here and on L140 seem like you\u0027re fixing another bug at the same time? can you mention that in the commit message (or fix that as a separate commit)?",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353a63c1_ed405003",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-08T17:08:54Z",
+      "side": 1,
+      "message": "we haven\u0027t tripped on this yet, but it\u0027s potential bug. I just thought adding colon here makes the intention more clear. I\u0027ll update in next patchset",
+      "parentUuid": "d4a587cf_51e733ed",
       "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
