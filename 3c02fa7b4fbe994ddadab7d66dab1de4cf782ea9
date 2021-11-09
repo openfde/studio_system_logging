@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10be5ce1_416e9322",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-09T21:25:45Z",
+      "side": 1,
+      "message": "should a duplicate be reported as an error?",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da22e30_bd129ffa",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-09T21:25:45Z",
+      "side": 1,
+      "message": "do you want a Trim() first?",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a897f6f8_18e57bc8",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-09T21:25:45Z",
+      "side": 1,
+      "message": "(enums or predicates would remove the need for this too, and make callers more readable)",
+      "range": {
+        "startLine": 130,
+        "startChar": 65,
+        "endLine": 130,
+        "endChar": 80
+      },
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30364385_f1e0e61c",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-09T21:25:45Z",
+      "side": 1,
+      "message": "include the specific filename since there are multiple files?",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
