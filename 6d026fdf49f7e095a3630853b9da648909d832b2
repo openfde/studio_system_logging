@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11701df_5f6a9975",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-09T21:10:52Z",
+      "side": 1,
+      "message": "strictly a style violation (https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Structs_vs._Tuples) but since you\u0027ve _reduced_ the scope of the already-unwieldy map type, this does seem strictly better than what was there before...",
+      "revId": "6d026fdf49f7e095a3630853b9da648909d832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
