@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8af28eb_d57fa918",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-09T12:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e34cae_e3c79eb7",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043ee6d3_aa096cca",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "yeah, iirc we argued about this at the time and said \"let\u0027s do the simplest thing and worry about the alternative(s) when we have actual use cases\"... but, yeah, if we\u0027re now _avoiding_ Split because of this, it\u0027s probably time to address that.\n\ngoogle3/chromium has both the variants you describe (base/strings/string_split.h for the former, base/strings/string_tokenizer.h for the latter), but i think the former is a lot easier to implement :-)",
       "parentUuid": "942f02f9_a85a1c75",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c936552c_84d07f2e",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-09T12:10:16Z",
+      "side": 1,
+      "message": "yeah it\u0027s a lot easier, but in the end I just modified the existing code, as the string_split from chromium still looks overly powerful, and I don\u0027t want to deal with the (license) implications of potentially copy \u0026 pasting code...",
+      "parentUuid": "34b409b2_6bfe5116",
       "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
