@@ -160,6 +160,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9393af17_b012646d",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T11:52:46Z",
+      "side": 1,
+      "message": "(mark as resolved as discussion has moved to the libbase change)",
+      "parentUuid": "c936552c_84d07f2e",
+      "revId": "2bec8cefd976edd6530ecb4372dbc9844778a904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a587cf_51e733ed",

@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ef44e2_fd8e24ef",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T11:52:46Z",
+      "side": 1,
+      "message": "We could also concat the bug metadata, but that would break `hasMetadata`@L104, which I\u0027m still not sure the purpose of... so maybe only do this if someone asked",
+      "parentUuid": "4b3ec03e_a4430581",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da22e30_bd129ffa",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e9f980_5c9a1e7a",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T11:52:46Z",
+      "side": 1,
+      "message": "Done, merged with the other line.",
+      "parentUuid": "9da22e30_bd129ffa",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a897f6f8_18e57bc8",
@@ -66,6 +102,30 @@
       "writtenOn": "2021-11-09T21:25:45Z",
       "side": 1,
       "message": "(enums or predicates would remove the need for this too, and make callers more readable)",
+      "range": {
+        "startLine": 130,
+        "startChar": 65,
+        "endLine": 130,
+        "endChar": 80
+      },
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1c8450_cae1efc6",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T11:52:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a897f6f8_18e57bc8",
       "range": {
         "startLine": 130,
         "startChar": 65,
