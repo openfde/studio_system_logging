@@ -16,6 +16,24 @@
       "message": "strictly a style violation (https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Structs_vs._Tuples) but since you\u0027ve _reduced_ the scope of the already-unwieldy map type, this does seem strictly better than what was there before...",
       "revId": "6d026fdf49f7e095a3630853b9da648909d832b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4619c0a_f3ae3a6a",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T08:29:13Z",
+      "side": 1,
+      "message": "I almost pulled this code back when I saw the guide, but then I think changing tuple to class only adds verbosity with no real value, because the named fields of the new class aren\u0027t used in any meaningful way, as both use cases of the class would be braced-list-initialized (whatever the c++ term...).",
+      "parentUuid": "d11701df_5f6a9975",
+      "revId": "6d026fdf49f7e095a3630853b9da648909d832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
