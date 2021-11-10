@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3ec03e_a4430581",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T09:27:48Z",
+      "side": 1,
+      "message": "I think not, because it\u0027s possible that there are duplicates due to system/vendor version differences, for example rules can move from *system/system_ext* bug_map to *vendor* bug_map or vice versa between platform versions, so it\u0027s useful that duplicates are explicitly handled.",
+      "parentUuid": "10be5ce1_416e9322",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da22e30_bd129ffa",
@@ -71,6 +89,24 @@
       "writtenOn": "2021-11-09T21:25:45Z",
       "side": 1,
       "message": "include the specific filename since there are multiple files?",
+      "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f0b83c_c8cfc12a",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-10T09:27:48Z",
+      "side": 1,
+      "message": "L125 already print the name",
+      "parentUuid": "30364385_f1e0e61c",
       "revId": "3c02fa7b4fbe994ddadab7d66dab1de4cf782ea9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
