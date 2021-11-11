@@ -34,6 +34,24 @@
       "parentUuid": "d11701df_5f6a9975",
       "revId": "6d026fdf49f7e095a3630853b9da648909d832b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070dcb35_54f72b56",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-11T01:07:14Z",
+      "side": 1,
+      "message": "yeah, that was my thinking too --- if the struct was exposed in any way, things would be different, but since it\u0027s only used like this...",
+      "parentUuid": "c4619c0a_f3ae3a6a",
+      "revId": "6d026fdf49f7e095a3630853b9da648909d832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
