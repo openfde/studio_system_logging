@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88ab5d5_2311ea6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-11T01:10:40Z",
+      "side": 1,
+      "message": "(neither suggestion here is a regression, though, so +2 from me...)",
+      "revId": "f7c88bd1922ce46af7e0d09baf1b5e0dc50e7376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d40ecb_635d72c1",
+        "filename": "logd/LogAudit.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-11T01:10:40Z",
+      "side": 1,
+      "message": "include the filename? (i always try to make an error message useful even without context; in this case, people filter INFO out of logs at times, so you might not be able to match it to the previous INFO...)",
+      "revId": "f7c88bd1922ce46af7e0d09baf1b5e0dc50e7376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
