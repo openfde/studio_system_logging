@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c660178c_2b12bd44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-17T17:31:27Z",
+      "side": 1,
+      "message": "As mentioned offline, it may be time to abandon the liblog print API in favor of something more reasonable.",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734ddfcc_60f78ad3",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-17T17:31:27Z",
+      "side": 1,
+      "message": "`entry-\u003emessage` literally points to `binaryMsgBuf` [1].  It\u0027s not just because this used to be C code that `binaryMsgBuf` was declared at the top of this function, but it\u0027s actually necessary since otherwise it would go out of scope before `entry` and `entry-\u003emessage` is consumed.\n\n1: https://cs.android.com/android/platform/superproject/+/master:system/logging/liblog/logprint.cpp;l\u003d1084;drc\u003dmaster;bpv\u003d0",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f953b4_086b261f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-17T17:31:27Z",
+      "side": 1,
+      "message": "What if it\u0027s blocking but writing to a file, for example logpersist?  We shouldn\u0027t do any flush there.  I guess fflush(stdout) would be a no-op in that case, but it could be more clearer that this fflush is only needed for (blocking \u0026\u0026 writing to stdout)",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

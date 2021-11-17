@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0957c44_3659746e",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-17T17:31:27Z",
+      "side": 0,
+      "message": "Don\u0027t we need to fclose() here?",
+      "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
