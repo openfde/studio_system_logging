@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d539fe8_d811b759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-17T23:30:34Z",
+      "side": 1,
+      "message": "yeah, i\u0027m tempted to keep going while i\u0027m here... but i\u0027m also scared of touching this, so i\u0027m still tempted to get this \"chunk\" in and do the deeper clean separately? (especially because i fear we will find some vendor blob that means we have to end up at least keeping the old API [even if _their_ performance gets _worse_ as a result of this work].)\n\nlet me know if there\u0027s something i\u0027m missing though, and this shouldn\u0027t just go in on its own (since i already missed a couple of things :-) ).",
+      "parentUuid": "c660178c_2b12bd44",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "734ddfcc_60f78ad3",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b75a4c4_78e49611",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-17T23:30:34Z",
+      "side": 1,
+      "message": "ah, that makes sense. (for small values of \"sense\".) i\u0027ve fixed the scope and added a comment.",
+      "parentUuid": "734ddfcc_60f78ad3",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31f953b4_086b261f",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2021-11-17T17:31:27Z",
       "side": 1,
       "message": "What if it\u0027s blocking but writing to a file, for example logpersist?  We shouldn\u0027t do any flush there.  I guess fflush(stdout) would be a no-op in that case, but it could be more clearer that this fflush is only needed for (blocking \u0026\u0026 writing to stdout)",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75caf682_208b96c4",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-17T23:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f953b4_086b261f",
       "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -16,6 +16,24 @@
       "message": "Don\u0027t we need to fclose() here?",
       "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd424e8_6c398777",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-17T23:30:34Z",
+      "side": 0,
+      "message": "yes, well spotted ... i was distracted by trying to work out what closeLogFile is (hint: it doesn\u0027t close the log file) and forgot to come back to this...",
+      "parentUuid": "b0957c44_3659746e",
+      "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
