@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfdedfe_defd74de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-17T16:41:41Z",
+      "side": 1,
+      "message": "i\u0027ll do the others in system/logging/ in a separate patch, but since this one\u0027s actually visible in benchmarks (there\u0027s a call to this code for every line in the log) it gets special treatment...",
+      "revId": "a2c0c699e3a826b6e995aa339be127cb8814f551",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
