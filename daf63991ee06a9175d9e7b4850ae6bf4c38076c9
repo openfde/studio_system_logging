@@ -16,6 +16,41 @@
       "message": "for now i\u0027m assuming \"4KiB is enough for anybody\", which is certainly true in my trivial manual testing, and definitely better than the previous 512 bytes, which wasn\u0027t. but i want to redo android_log_formatLogLine() to get rid of this nonsense anyway...",
       "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439214bf_666c9fed",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-18T19:08:25Z",
+      "side": 1,
+      "message": "Getting rid of that nonsense sounds reasonable to me, but in case you were wondering:\n\nThe max size is probably higher.  Logd takes up to 4068 [1] as a payload, plus the timestamp, uid/pid/tid, colors, verbosity, and spaces.\n\n1: https://cs.android.com/android/platform/superproject/+/master:system/logging/liblog/include/log/log.h;drc\u003dmaster;l\u003d71",
+      "parentUuid": "87222971_25a12c63",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c0654c_6156820a",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-18T19:08:25Z",
+      "side": 1,
+      "message": "Do we want to call exit(1) from a library?",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
