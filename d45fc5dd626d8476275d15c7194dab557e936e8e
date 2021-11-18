@@ -52,6 +52,24 @@
       "parentUuid": "5cd424e8_6c398777",
       "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62b091d_f205bbde",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-18T18:37:05Z",
+      "side": 0,
+      "message": "yeah, none of the choices were great. for now i\u0027m letting the stdio atexit() handler \"own\" this problem, but i\u0027ll explicitly comment that...",
+      "parentUuid": "0b35372b_19f6d3e6",
+      "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
