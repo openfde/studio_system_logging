@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87222971_25a12c63",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-18T18:39:29Z",
+      "side": 1,
+      "message": "for now i\u0027m assuming \"4KiB is enough for anybody\", which is certainly true in my trivial manual testing, and definitely better than the previous 512 bytes, which wasn\u0027t. but i want to redo android_log_formatLogLine() to get rid of this nonsense anyway...",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
