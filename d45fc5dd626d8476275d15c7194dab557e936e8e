@@ -34,6 +34,24 @@
       "parentUuid": "b0957c44_3659746e",
       "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b35372b_19f6d3e6",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-18T00:20:44Z",
+      "side": 0,
+      "message": "I\u0027d suggest making this unique_ptr to keep the unique_fd semantics, but that wouldn\u0027t work well with stdout unless we had something like fdopen(dup(STDOUT_FILENO), \"w\")).  That\u0027s pretty ugly though unless there\u0027s an fdup() type API that I don\u0027t know about",
+      "parentUuid": "5cd424e8_6c398777",
+      "revId": "d45fc5dd626d8476275d15c7194dab557e936e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

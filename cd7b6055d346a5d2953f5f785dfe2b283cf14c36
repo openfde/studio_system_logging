@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8238f3c1_b18b8f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-11-18T00:20:44Z",
+      "side": 1,
+      "message": "That sounds reasonable to me.  This looks good on its own now.",
+      "parentUuid": "7d539fe8_d811b759",
+      "revId": "cd7b6055d346a5d2953f5f785dfe2b283cf14c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734ddfcc_60f78ad3",
