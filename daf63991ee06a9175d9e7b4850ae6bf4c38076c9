@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf796387_9ecb4fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-18T20:45:32Z",
+      "side": 1,
+      "message": "disappointingly, micro-optimization of android_log_formatLogLine() isn\u0027t gaining me much. i think that really needs to have a proper rewrite to see significant gains.\n\n(there\u0027s a decent easy win for \"don\u0027t format the time for formats that don\u0027t include the time\", but i\u0027m assuming no-one uses them anyway?)",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87222971_25a12c63",
         "filename": "liblog/logprint.cpp",
         "patchSetId": 4
@@ -38,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d8ece12_54bded2a",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-18T20:45:32Z",
+      "side": 1,
+      "message": "yeah, plus convertPrintable means it can be worst case 6x as large (\"U+xxxx\") :-(\n\n(one possibility there would be to use a much larger buffer for the `-v printable` case.)\n\nin normal use though, this keeps you off the slow path.",
+      "parentUuid": "439214bf_666c9fed",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c0654c_6156820a",
         "filename": "liblog/logprint.cpp",
         "patchSetId": 4
@@ -49,6 +84,24 @@
       "writtenOn": "2021-11-18T19:08:25Z",
       "side": 1,
       "message": "Do we want to call exit(1) from a library?",
+      "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9da7ebf_bd74d123",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-18T20:45:32Z",
+      "side": 1,
+      "message": "we were already happy to fprintf(stderr, ...\n\ni don\u0027t think this really is a library. it\u0027s just a weird implementation detail of logcat that\u0027s also reused in logd. it shouldn\u0027t be exported outside of this directory (and isn\u0027t, as far as i know).",
+      "parentUuid": "76c0654c_6156820a",
       "revId": "daf63991ee06a9175d9e7b4850ae6bf4c38076c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
