@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c333f9be_b1e9ce0c",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-11-22T09:01:26Z",
+      "side": 1,
+      "message": "Are you sure you want the ro. prefix? It seems slightly discouraged.",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "9afa096294ecaac34e8c63b224ae14a27b98c512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
