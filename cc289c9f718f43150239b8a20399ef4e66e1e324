@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9393479e_36c0bb33",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-22T09:38:46Z",
+      "side": 1,
+      "message": "I admit that this timeout value is very subjective, but any value \u003e 0 wouldn\u0027t make the situation worse because the existing behavior is the same as timeout\u003d0.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 50,
+        "endLine": 1081,
+        "endChar": 73
+      },
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

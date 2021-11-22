@@ -22,6 +22,30 @@
       },
       "revId": "9afa096294ecaac34e8c63b224ae14a27b98c512",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d36f478_36368a61",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-22T09:38:46Z",
+      "side": 1,
+      "message": "Yeah, I did it intentionally because we already have had other ro.logd.* properties.",
+      "parentUuid": "c333f9be_b1e9ce0c",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "9afa096294ecaac34e8c63b224ae14a27b98c512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
