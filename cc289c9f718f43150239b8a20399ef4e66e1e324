@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9d21057_f1f8c106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-24T05:56:28Z",
+      "side": 1,
+      "message": "Elliott seems to be OOO for a while. Adding Narayan as he\u0027s the next owner who owns both files. \n\nNarayan, could you take a look?",
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9393479e_36c0bb33",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 2
