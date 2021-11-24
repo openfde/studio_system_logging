@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471a31b1_3a049bc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-24T12:14:59Z",
+      "side": 1,
+      "message": "Thanks for responding. It\u0027s not urgent. I can wait until Elliott is back.",
+      "parentUuid": "cde52e3e_2a6a1ba1",
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9393479e_36c0bb33",
