@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b427c2d_9d299eaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-29T18:10:07Z",
+      "side": 1,
+      "message": "crash or error exit? crash seems like \"we should fix that to be an error exit\". error exit seems WAI?\n\nshould whatever\u0027s starting logcat in microdroid just wait until netstat or whatever says the socket\u0027s being listened on?",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d7a3c2e_16812729",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -89,6 +112,23 @@
         "endLine": 1081,
         "endChar": 73
       },
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b15b675_b52d2b57",
+        "filename": "logd/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-11-29T18:10:07Z",
+      "side": 1,
+      "message": "what if logd crashes/restarts? this doesn\u0027t seem like a trustworthy mechanism.",
       "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
