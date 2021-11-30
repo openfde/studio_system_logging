@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "140e96dd_222b91de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-30T07:06:58Z",
+      "side": 1,
+      "message": "At first, I polled the existence of the socket file /dev/socket/logdr. But it didn\u0027t work because the mere existence of the socket doesn\u0027t mean that logd is ready to serve. I had to wait a bit longer, which is basically arbitrary amount of time.",
+      "parentUuid": "7b427c2d_9d299eaf",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d7a3c2e_16812729",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -129,6 +153,24 @@
       "writtenOn": "2021-11-29T18:10:07Z",
       "side": 1,
       "message": "what if logd crashes/restarts? this doesn\u0027t seem like a trustworthy mechanism.",
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7aa51e_91398021",
+        "filename": "logd/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-11-30T07:06:58Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve updated the change so that the property is reset when the logd is restarted (due to crash, etc.).",
+      "parentUuid": "4b15b675_b52d2b57",
       "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
