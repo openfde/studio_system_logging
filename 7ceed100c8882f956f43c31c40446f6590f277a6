@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5b8c2a_3bd4f772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-12-02T00:52:12Z",
+      "side": 1,
+      "message": "(sorry for the delay. at least this time it was gerrit\u0027s fault!)",
+      "revId": "7ceed100c8882f956f43c31c40446f6590f277a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
