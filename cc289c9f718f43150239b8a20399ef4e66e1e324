@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd417b9_a489ae96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-12-03T08:22:18Z",
+      "side": 1,
+      "message": "Ack. But as you said, with properly configured property_contexts file, one can see only the properties that it is allowed to have access to. So, I don\u0027t worry :)",
+      "parentUuid": "89f793ed_95f20d1f",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "cc289c9f718f43150239b8a20399ef4e66e1e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d7a3c2e_16812729",
