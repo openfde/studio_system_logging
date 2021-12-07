@@ -48,6 +48,20 @@ liblog_target_sources = [
     "logd_writer.cpp",
 ]
 
+// headers in the cc_api_contribution
+// eventually this will be a new soong module type
+filegroup {
+   name: "liblog_headers_api_contribution",
+   srcs: ["include",],
+}
+
+// symbols in the cc_api_contribution
+// eventually this will be a new soong module type
+filegroup {
+   name: "liblog_symbols_api_contribution",
+   srcs: ["liblog.map.txt",],
+}
+
 cc_library_headers {
     name: "liblog_headers",
     host_supported: true,
