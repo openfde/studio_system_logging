@@ -48,6 +48,22 @@ liblog_target_sources = [
     "logd_writer.cpp",
 ]
 
+// mysdk api_surface, needs to be declared ONCE in source tree
+api_surface {
+	name: "mysdk",
+	contributions: [
+		"liblog_api_contribution",
+	],
+}
+
+// liblog's api contribution
+cc_api_contribution {
+	name: "liblog_api_contribution",
+	symbol_file: "liblog.map.txt",
+	first_version: "29", // soong will create variants starting from 29, i.e. 29, 30, 31 ...
+	export_include_dir: "include", // headers provided by mysdk to compile other API domain
+}
+
 cc_library_headers {
     name: "liblog_headers",
     host_supported: true,
