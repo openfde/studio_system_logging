@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d299c6c2_a1698d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2021-12-16T21:01:04Z",
+      "side": 1,
+      "message": "this is largely the same change you saw in internal master, but I renamed the new class to TrustyLog and moved some of the initialization code from main to TrustyLog",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
