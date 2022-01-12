@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d268ac38_10902fcf",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-12T17:55:23Z",
+      "side": 1,
+      "message": "Just to be clear: the max *line* length is 256, but it may read more than one line at a time.",
+      "parentUuid": "79e9e0e9_21613d18",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c40e100d_b2f81af1",
         "filename": "logd/TrustyLog.cpp",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-12T04:10:27Z",
       "side": 1,
       "message": "c++ cast",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f381ff_1e90ae2e",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-12T17:55:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c40e100d_b2f81af1",
       "range": {
         "startLine": 65,
         "startChar": 28,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bba7e62a_ff3ba464",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-12T17:55:23Z",
+      "side": 1,
+      "message": "I suppose I could just memcpy it.",
+      "parentUuid": "84696379_825e4255",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5789697_a7b1b51a",
         "filename": "logd/TrustyLog.cpp",
         "patchSetId": 1
@@ -88,6 +148,30 @@
       "writtenOn": "2022-01-12T04:10:27Z",
       "side": 1,
       "message": "no need for struct in c++",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cffd01_29f6467a",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-12T17:55:23Z",
+      "side": 1,
+      "message": "This is what most cpp code in system/logging/ does, so I followed that existing style.",
+      "parentUuid": "c5789697_a7b1b51a",
       "range": {
         "startLine": 71,
         "startChar": 16,
