@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acd8140e_292dad6a",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-13T00:29:38Z",
+      "side": 1,
+      "message": "yeah, my point was \"so even a short read [where \u0027short\u0027 means \u003c4096] is likely to have something we can work with\".\n\nwe have the inherent complexity of the second nested loop here, so let\u0027s minimize the (as far as we known) unnecessary complexity of this first loop: let\u0027s just take what\u0027s there and log it.\n\n(i do wonder if we shouldn\u0027t be using this kind of interface at all and should be using sendmsg()/recvmsg() like logd and logcat use to talk to one another, so we have meaningful message boundaries and can lose the second loop too, but i don\u0027t know if that makes sense from the trusty side?)",
+      "parentUuid": "d268ac38_10902fcf",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c40e100d_b2f81af1",
         "filename": "logd/TrustyLog.cpp",
         "patchSetId": 1
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "I suppose I could just memcpy it.",
       "parentUuid": "84696379_825e4255",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22795237_ba5d601d",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-13T00:29:38Z",
+      "side": 1,
+      "message": "well, i think strcpy() is the usual choice for a string, but, yeah, memcpy works too :-)",
+      "parentUuid": "bba7e62a_ff3ba464",
       "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
