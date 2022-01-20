@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51925bdd_e66244f3",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-20T22:13:01Z",
+      "side": 1,
+      "message": "I figured using SocketListener is just the way it\u0027s done in logd, since that\u0027s what LogKLog does too. Saves me the trouble of managing my own reader thread too.\nAnother reason is that the Trusty log file doesn\u0027t support blocking reads at the moment, but does support poll(), which SocketListener uses.",
+      "parentUuid": "d9b2442d_074a2805",
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca59dbd8_9d46d19e",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-20T21:54:19Z",
       "side": 1,
       "message": "TEMP_FAILURE_RETRY?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4979c754_de21bfc2",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-20T22:13:01Z",
+      "side": 1,
+      "message": "Doesn\u0027t really matter here, does it? The way the code below and the calling code is structured, it\u0027ll just keep trying again anyway, just with a slight detour.",
+      "parentUuid": "ca59dbd8_9d46d19e",
       "range": {
         "startLine": 47,
         "startChar": 21,
