@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a0f185_48609e0c",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-20T19:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd8140e_292dad6a",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c40e100d_b2f81af1",
@@ -171,6 +189,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c27b56_8cd084a6",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-20T19:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22795237_ba5d601d",
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5789697_a7b1b51a",
@@ -208,6 +244,30 @@
       "side": 1,
       "message": "This is what most cpp code in system/logging/ does, so I followed that existing style.",
       "parentUuid": "c5789697_a7b1b51a",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "b01102bb82eb2b6cea8eadc8cfbe76a9035cee74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ba5efe_3f8d90fc",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-20T19:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cffd01_29f6467a",
       "range": {
         "startLine": 71,
         "startChar": 16,
