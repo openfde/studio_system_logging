@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b2442d_074a2805",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-20T21:54:19Z",
+      "side": 1,
+      "message": "(i\u0027m really not sure SocketListener is buying you anything here [and similar for the other two callers?], but it\u0027s probably less trouble to have three questionable things than two questionable things and one shiny new thing... i might add a TODO later suggesting that all of these should just be std::thread with blocking reads? or if there is a reason for the SocketListener overhead, let me know and i\u0027ll add *that* comment :-) )",
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca59dbd8_9d46d19e",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-20T21:54:19Z",
+      "side": 1,
+      "message": "TEMP_FAILURE_RETRY?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
