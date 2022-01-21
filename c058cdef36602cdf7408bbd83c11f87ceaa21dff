@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e510dde5_c91e37dd",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-21T00:21:20Z",
+      "side": 1,
+      "message": "OK, I\u0027ll add a comment",
+      "parentUuid": "057fd9e8_37805266",
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca59dbd8_9d46d19e",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "it\u0027ll break rather than continue, no, potentially losing data?",
       "parentUuid": "4979c754_de21bfc2",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b922c237_87c4b4ee",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-21T00:21:20Z",
+      "side": 1,
+      "message": "The caller (a SocketListener worker thread) just keeps looping though, will see there\u0027s (still) data available, and call onDataAvailable() again. No data would be lost.",
+      "parentUuid": "6d2ae495_e70b9be0",
       "range": {
         "startLine": 47,
         "startChar": 21,
