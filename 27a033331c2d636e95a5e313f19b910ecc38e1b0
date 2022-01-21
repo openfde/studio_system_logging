@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302df9b3_f6143666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-01-21T21:07:08Z",
+      "side": 1,
+      "message": "(added a comment about the use of SocketListener, and TEMP_FAILURE_RETRY for the read)",
+      "revId": "27a033331c2d636e95a5e313f19b910ecc38e1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
