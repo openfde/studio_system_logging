@@ -165,6 +165,30 @@
       },
       "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c689ba3e_56b965c6",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-21T00:40:11Z",
+      "side": 1,
+      "message": "ah, i\u0027d missed the `\u0026\u0026 (len \u003c\u003d 0)`. yeah, i was thinking if len \u003e 0 but retval \u003d\u003d -1.\n\n(this is one reason why i don\u0027t like that this is more complicated than usual, but it\u0027s not obvious how to fix that until/unless we can do blocking reads on the trusty device...)",
+      "parentUuid": "b922c237_87c4b4ee",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "c058cdef36602cdf7408bbd83c11f87ceaa21dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
