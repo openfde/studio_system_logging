@@ -16,6 +16,23 @@
       "message": "(added a comment about the use of SocketListener, and TEMP_FAILURE_RETRY for the read)",
       "revId": "27a033331c2d636e95a5e313f19b910ecc38e1b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2bf955_19cdd3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-01-24T22:54:33Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "27a033331c2d636e95a5e313f19b910ecc38e1b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
