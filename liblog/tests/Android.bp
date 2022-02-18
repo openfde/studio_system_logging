@@ -59,6 +59,9 @@ cc_defaults {
         "-Werror",
         "-fno-builtin",
     ],
+    tidy_timeout_srcs: [
+        "liblog_test.cpp",
+    ],
     srcs: [
         "libc_test.cpp",
         "liblog_default_tag.cpp",

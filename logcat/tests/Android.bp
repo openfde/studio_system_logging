@@ -57,6 +57,9 @@ cc_test {
     defaults: ["logcat-tests-defaults"],
     shared_libs: ["libbase"],
     static_libs: ["liblog"],
+    tidy_timeout_srcs: [
+        "logcat_test.cpp",
+    ],
     srcs: [
         "logcat_test.cpp",
         "logcatd_test.cpp",
