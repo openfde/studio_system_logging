@@ -52,6 +52,24 @@
       "parentUuid": "780a5e63_5b129790",
       "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d92c89_7ef65a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2022-02-24T01:19:21Z",
+      "side": 1,
+      "message": "It\u0027s likely that clang also runs for longer on those files, but we aren\u0027t setting a timeout limit on clang compilations the way that we are for clang-tidy. I\u0027m sensing that there\u0027s a lot of feedback about how this is rolling out though, so perhaps we should pause here tonight and discuss this tomorrow morning.",
+      "parentUuid": "bd00f667_2cdbdad8",
+      "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
