@@ -34,6 +34,24 @@
       "parentUuid": "f60128c9_17edeee1",
       "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd00f667_2cdbdad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-02-24T01:13:39Z",
+      "side": 1,
+      "message": "does that help you though? you\u0027d still need to exclude *those* files?\n\nisn\u0027t the real question _why_ clang-tidy struggles on these files? *clang* doesn\u0027t struggle on the same files? (if it was, that might be reason alone to split the files up --- more build parallelism!) otherwise, how would you even divide the files, if there\u0027s nothing specific about the \"slow\" tests versus the \"fast\" tests?",
+      "parentUuid": "780a5e63_5b129790",
+      "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
