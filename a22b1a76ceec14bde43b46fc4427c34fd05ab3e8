@@ -70,6 +70,24 @@
       "parentUuid": "bd00f667_2cdbdad8",
       "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44732f0_5527694d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-02-24T01:28:40Z",
+      "side": 1,
+      "message": "\u003e It\u0027s likely that clang also runs for longer on those files, but we aren\u0027t setting a timeout limit on clang compilations the way that we are for clang-tidy.\n\nthat would be interesting in its own right... (though i\u0027m guessing dwillemsen already has spreadsheets of that data, so we wouldn\u0027t be telling anyone anything new if we collected that kind of thing?)\n\n\u003e I\u0027m sensing that there\u0027s a lot of feedback about how this is rolling out though, so perhaps we should pause here tonight and discuss this tomorrow morning.\n\nyeah, i think that\u0027s my higher-level concern here --- it feels like clang-tidy shouldn\u0027t be as _noticeable_ as this is making it[1]. (is there a doc showing how this is just step 1 and there\u0027s a plan that gets us to where we remove these again? i\u0027m worried about the opposite case, where these lists just grow and grow, with files being added to the lists any time clang-tidy struggles, but never being _removed_ again. \"what does this look like 5 years from now?\")\n\n___\n1. except, of course, for folks explicitly opting in.",
+      "parentUuid": "72d92c89_7ef65a2f",
+      "revId": "a22b1a76ceec14bde43b46fc4427c34fd05ab3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
