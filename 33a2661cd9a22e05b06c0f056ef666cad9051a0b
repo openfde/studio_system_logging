@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c73d4d_dd117315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-03-04T02:15:03Z",
+      "side": 1,
+      "message": "While answering your questions (below), I thought of another edge case that could make no Trusty logs show up ever. So since there\u0027s more than one thing to fix, I created aosp/2008215 to just disable Trusty logging for now, and then I\u0027ll create a new CL tomorrow that fixes both the crash and the other edge case.",
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ceee429_ba706fb4",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-03-04T00:35:40Z",
       "side": 1,
       "message": "should this be str*l*cpy? given that linelen can be TRUSTY_LINE_BUFFER_SIZE, strncpy means we can end up without a terminating NUL byte?\n\noh, there\u0027s a `+ 1` on L48...\n\ni\u0027m very tempted to just snprintf() so we don\u0027t have to think about any of this...",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfc8851_06e92eba",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-03-04T02:15:03Z",
+      "side": 1,
+      "message": "The +1 on line 48 is for the ANDROID_LOG_INFO byte at the beginning of the buffer.\nThe data being sent is \u003cANDROID_LOG_INFO\u003e\u003ctag\u003e\u003cnul\u003e\u003cactual-stuff-being-logged\u003e\nThe \"actual-stuff-being-logged\" part could end up without a terminating NUL, but the Log() call below takes a pointer and a length, not a nul-terminated string.",
+      "parentUuid": "6ceee429_ba706fb4",
       "range": {
         "startLine": 77,
         "startChar": 16,
@@ -43,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d042b2_ee8e9401",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-03-04T02:15:03Z",
+      "side": 1,
+      "message": "This became +2 because previously it was +1, but then I removed the +1 from linelen above (because I thought that would make the other uses of linelen more clear), and so had to add an extra +1 here.\n\nAs for *why* it needs to be this, I admit I\u0027m a little puzzled by that myself.\n\nYou\u0027d think that doing:\n\n  uint8_t dummy[] \u003d { 4, \u0027X\u0027, 0, \u0027X\u0027, \u0027Y\u0027, \u0027Z\u0027 };\n  logbuf-\u003eLog(LOG_ID_KERNEL, now, AID_ROOT, 0, 0, (const char*) \u0026dummy[0], 6);\n\nWould log \"XYZ\" with tag \"X\" at the \"info\" level, but in fact it will only log \"XY\", and you need to specify a length of 7 to get it to log the full XYZ. I chalked it up to a quirk of the logging API, and adjusted my code accordingly.",
+      "parentUuid": "51747f8a_4a32c808",
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "536de4df_e990f0c3",
         "filename": "logd/TrustyLog.cpp",
         "patchSetId": 1
@@ -54,6 +113,30 @@
       "writtenOn": "2022-03-04T00:35:40Z",
       "side": 1,
       "message": "i don\u0027t get this bit?",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646e17dd_fff5b1fb",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-03-04T02:15:03Z",
+      "side": 1,
+      "message": "If we got a log line from Trusty that was longer than TRUSTY_LINE_BUFFER_SIZE, we truncate to that (line 74 above), and then continue immediately following the truncation (in other words a very long line will be split over multiple lines). If the log line was shorter than TRUSTY_LINE_BUFFER_SIZE, then we have to skip over the newline before proceeding with the next iteration. Previously this was baked into the +1 on line 69.\n(though note that it could just check \"if (!truncated)\" here, since len is guaranteed to be \u003e 0 at this point if the line was truncated)",
+      "parentUuid": "536de4df_e990f0c3",
       "range": {
         "startLine": 85,
         "startChar": 16,
