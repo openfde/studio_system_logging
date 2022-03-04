@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78309a8c_dee3db11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-03-04T03:42:55Z",
+      "side": 1,
+      "message": "Restructured the code a bit so it\u0027s a bit easier to follow, hopefully.",
+      "revId": "caa341e88dfeb4d5d73ee6b8b438f80625d65f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
