@@ -66,17 +66,26 @@ bool TrustyLog::onDataAvailable(SocketClient* cli) {
         for (;;) {
             char* lineend = static_cast<char*>(memchr(linestart, '\n', len));
             if (lineend) {
-                size_t linelen = lineend - linestart + 1;
+                size_t linelen = lineend - linestart;
+                bool truncated = false;
+                if (linelen > TRUSTY_LINE_BUFFER_SIZE) {
+                    linelen = TRUSTY_LINE_BUFFER_SIZE;
+                    truncated = true;
+                }
                 *linebuffer = ANDROID_LOG_INFO;
                 strcpy(linebuffer + 1, trustyprefix);
-                strncpy(linebuffer + 1 + sizeof(trustyprefix), linestart, linelen - 1);
+                strncpy(linebuffer + 1 + sizeof(trustyprefix), linestart, linelen);
                 timespec tp;
                 clock_gettime(CLOCK_REALTIME, &tp);
                 log_time now = log_time(tp.tv_sec, tp.tv_nsec);
                 logbuf->Log(LOG_ID_KERNEL, now, AID_ROOT, 0 /*pid*/, 0 /*tid*/, linebuffer,
-                            sizeof(trustyprefix) + linelen + 1);
-                linestart += linelen;
+                            sizeof(trustyprefix) + linelen + 2);
                 len -= linelen;
+                linestart += linelen;
+                if (len && !truncated) {
+                    linestart++;
+                    len--;
+                }
             } else {
                 if (len) {
                     // there's some unterminated data left at the end of the
