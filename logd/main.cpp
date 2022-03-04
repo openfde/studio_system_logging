@@ -307,7 +307,7 @@ int main(int argc, char* argv[]) {
         delete al;
     }
 
-    TrustyLog::create(log_buffer);
+    // TrustyLog::create(log_buffer);
 
     TEMP_FAILURE_RETRY(pause());
 
