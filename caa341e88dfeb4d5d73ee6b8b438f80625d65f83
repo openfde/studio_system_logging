@@ -16,6 +16,23 @@
       "message": "Restructured the code a bit so it\u0027s a bit easier to follow, hopefully.",
       "revId": "caa341e88dfeb4d5d73ee6b8b438f80625d65f83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ef0d7f_fe3a6a0e",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-03-04T16:50:19Z",
+      "side": 1,
+      "message": "i\u0027m still a bit nervous about this, but this CL seems less unclear (and less wrong!) than what we currently have, so...",
+      "revId": "caa341e88dfeb4d5d73ee6b8b438f80625d65f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
