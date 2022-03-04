@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ceee429_ba706fb4",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-03-04T00:35:40Z",
+      "side": 1,
+      "message": "should this be str*l*cpy? given that linelen can be TRUSTY_LINE_BUFFER_SIZE, strncpy means we can end up without a terminating NUL byte?\n\noh, there\u0027s a `+ 1` on L48...\n\ni\u0027m very tempted to just snprintf() so we don\u0027t have to think about any of this...",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51747f8a_4a32c808",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-03-04T00:35:40Z",
+      "side": 1,
+      "message": "why 2?",
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536de4df_e990f0c3",
+        "filename": "logd/TrustyLog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-03-04T00:35:40Z",
+      "side": 1,
+      "message": "i don\u0027t get this bit?",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "33a2661cd9a22e05b06c0f056ef666cad9051a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
