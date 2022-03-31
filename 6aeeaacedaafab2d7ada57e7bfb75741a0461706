@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edba7f5_b6c07ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151059
+      },
+      "writtenOn": "2022-03-31T02:19:33Z",
+      "side": 1,
+      "message": "Hello, I have a question about this.\n\nAs I know, cannot change log buffer size through developer options in Settings after this CL submitted.\n\nDo you have any plan about changing log buffer sizes policy?\nDo you plan to ignore log size change by user?\n\nThanks in advanced.",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
