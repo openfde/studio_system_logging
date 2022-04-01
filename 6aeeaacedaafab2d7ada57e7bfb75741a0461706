@@ -16,6 +16,24 @@
       "message": "Hello, I have a question about this.\n\nAs I know, cannot change log buffer size through developer options in Settings after this CL submitted.\n\nDo you have any plan about changing log buffer sizes policy?\nDo you plan to ignore log size change by user?\n\nThanks in advanced.",
       "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6469f3_44f0ac3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-04-01T05:33:11Z",
+      "side": 1,
+      "message": "\u003e As I know, cannot change log buffer size through developer options in Settings after this CL submitted.\n\ncorrect.\n\n\u003e Do you have any plan about changing log buffer sizes policy?\n\u003e Do you plan to ignore log size change by user?\n\nfor now, yes. as the code comment explained, we\u0027ve had a lot of issues with bugreports timing out on devices where the log size had been configured to be larger (now that we have compressed logs). hopefully one day we\u0027ll have someone who can work on this and either improve the performance or change log collection to just collect binary logs or something, or maybe even just \"scale the bugreport timeout by the log size\" [though people are already unhappy at how long bugreports take, so making them slower probably wouldn\u0027t be great]. another option might be to have a *watchdog* rather than a strict *timeout*, so that as long as a bugreport\u0027s logcat is making _progress_ it\u0027s allowed to continue. but there\u0027s no-one to work on any of that for Android T, so this is likely to be the state there.\n\nwhy? what workflow has this broken for you? one obvious quick hack is to just add a *new* property that we _do_ pay attention to --- that would effectively \"flush\" all old configuration [that we assume predates compressed logs]. another quick hack would be to say \"if you\u0027ve set a custom log size, we\u0027ll assume you know what you\u0027re doing and disable the bugreport logcat timeout\". so there\u0027s probably some hacky options for T if this has broken anything important... (you\u0027re the first person to notice this change :-) )",
+      "parentUuid": "5edba7f5_b6c07ab6",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
