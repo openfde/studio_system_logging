@@ -52,6 +52,24 @@
       "parentUuid": "3a6469f3_44f0ac3a",
       "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffdeb85_e28124de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-04-04T21:21:24Z",
+      "side": 1,
+      "message": "\u003e Also, if the bug is (marked as) fixed, why do we need this change?\n\nbecause this was the \"fix\".\n\n\u003e My use case is to see the early boot logs - log spam on my Pixels is so severe that what I\u0027m looking for gets wiped out seconds after power on.\n\nreally? given compression, that\u0027s a *lot* of logging... what\u0027s spamming so bad?\n\nalso, (this question for both of you) --- what log size _were_ you using? we never had any breakdown of who was seeing the timeouts that would let us know whether some of the small non-default sizes were okay and it was just the largest sizes that were problematic or not...",
+      "parentUuid": "1bbfd09b_c9655dad",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
