@@ -34,6 +34,24 @@
       "parentUuid": "5edba7f5_b6c07ab6",
       "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbfd09b_c9655dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2022-04-04T18:44:01Z",
+      "side": 1,
+      "message": "I just hit this too... My use case is to see the early boot logs - log spam on my Pixels is so severe that what I\u0027m looking for gets wiped out seconds after power on. If I\u0027m connected with adb-over-TCP, these are gone before I\u0027m connected to the device...\n\nI do like the hack of adding a global property we do pay attention to.\n\nAlso, if the bug is (marked as) fixed, why do we need this change?",
+      "parentUuid": "3a6469f3_44f0ac3a",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
