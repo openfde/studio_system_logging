@@ -70,6 +70,24 @@
       "parentUuid": "1bbfd09b_c9655dad",
       "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725b2ab3_2b785d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2022-04-05T03:53:14Z",
+      "side": 1,
+      "message": "Not to be nitpicky, but this change came a month after marking the bug fixed :).\n\nI didn\u0027t investigate what\u0027s spamming *this time*, but in general automotive targets are atrociously spammy. I\u0027ve been fighting with various kinds of log spam for years, but this time just trying to get the job done.\n\nRight now I\u0027m using 256k which is getting filled seconds after boot (before adb-over-tcp is accessible). Thus there\u0027s no way for me to set the buffer size at runtime if I want to see early boot messages.",
+      "parentUuid": "bffdeb85_e28124de",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
