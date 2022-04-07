@@ -88,6 +88,24 @@
       "parentUuid": "bffdeb85_e28124de",
       "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3628a926_b2b70cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-04-07T21:06:22Z",
+      "side": 1,
+      "message": "\u003e Not to be nitpicky, but this change came a month after marking the bug fixed :).\n\nyeah, that bug covered multiple different issues, and someone closed the bug after the thing _they_ cared about was fixed :-(\n\nheo sekyeong 씨: did you have anything to add? would a *new* property (not controlled by the Settings app) cover your use case?",
+      "parentUuid": "725b2ab3_2b785d39",
+      "revId": "6aeeaacedaafab2d7ada57e7bfb75741a0461706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
