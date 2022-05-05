@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c43941_5e23e2c6",
+        "filename": "liblog/tests/logprint_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2022-05-05T19:25:03Z",
+      "side": 1,
+      "message": "maybe have NULL in the middle of the string and give a input_size not strlen?",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "5a1763b56da461f4e817ec7750442a0040fcd944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
