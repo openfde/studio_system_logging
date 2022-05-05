@@ -37,20 +37,24 @@ TEST(liblog, convertPrintable_ascii) {
 }
 
 TEST(liblog, convertPrintable_escapes) {
-  // Note that \t is not escaped.
   auto input = "escape\a\b\t\v\f\r\\";
-  auto expected_output = "escape\\a\\b\t\\v\\f\\r\\\\";
-  auto output_size = convertPrintable(nullptr, input, strlen(input));
+  // We want to test escaping of ASCII NUL, hence the + 1.
+  auto input_size = strlen(input) + 1;
+  // Note that \t is not escaped.
+  auto expected_output = "escape\\a\\b\t\\v\\f\\r\\\\\\x00";
+  auto output_size = convertPrintable(nullptr, input, input_size);
   EXPECT_EQ(output_size, strlen(expected_output));
 
   char output[output_size + 1];
 
-  output_size = convertPrintable(output, input, strlen(input));
+  output_size = convertPrintable(output, input, input_size);
   EXPECT_EQ(output_size, strlen(expected_output));
   EXPECT_STREQ(expected_output, output);
 }
 
 TEST(liblog, convertPrintable_validutf8) {
+  setlocale(LC_ALL, "C.UTF-8");
+
   auto input = u8"¢ह€𐍈";
   auto output_size = convertPrintable(nullptr, input, strlen(input));
   EXPECT_EQ(output_size, strlen(input));
@@ -77,6 +81,8 @@ TEST(liblog, convertPrintable_invalidutf8) {
 }
 
 TEST(liblog, convertPrintable_mixed) {
+  setlocale(LC_ALL, "C.UTF-8");
+
   auto input =
       u8"\x80\xC2¢ह€𐍈\x01\xE0\xA4\x06¢ह€𐍈\xE0\x06\a\b\xF0\x90¢ह€𐍈\x8D\x06\xF0\t\t\x90\x06\xF0\x0E";
   auto expected_output =
