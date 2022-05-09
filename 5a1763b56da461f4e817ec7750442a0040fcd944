@@ -22,6 +22,30 @@
       },
       "revId": "5a1763b56da461f4e817ec7750442a0040fcd944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4faec05f_46b2f8f3",
+        "filename": "liblog/tests/logprint_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-09T20:05:32Z",
+      "side": 1,
+      "message": "yeah, good idea. done.",
+      "parentUuid": "48c43941_5e23e2c6",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "5a1763b56da461f4e817ec7750442a0040fcd944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
