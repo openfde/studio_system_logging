@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77718b27_601ae73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-11T23:55:43Z",
+      "side": 1,
+      "message": "i don\u0027t think this is the right way to do this? i think you need to add bluetooth to the relevant group?",
+      "revId": "c4ca358a508ed54a7af76955bb6f144a9a5b8cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
