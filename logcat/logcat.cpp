@@ -21,6 +21,7 @@
 #include <fcntl.h>
 #include <getopt.h>
 #include <linux/f2fs.h>
+#include <linux/fs.h>
 #include <math.h>
 #include <sched.h>
 #include <stdarg.h>
@@ -117,29 +118,22 @@ class Logcat {
     bool debug_ = false;
 };
 
-static void pinLogFile(int fd, size_t sizeKB) {
+static void pinLogFile(int fd) {
+    uint32_t flags = 0;
+    int ret = ioctl(fd, FS_IOC_GETFLAGS, &flags);
+    if (ret == -1)
+        return;
     // Ignore errors.
-    uint32_t set = 1;
-    ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
-    fallocate(fd, FALLOC_FL_KEEP_SIZE, 0, (sizeKB << 10));
+    flags |= 0x00800000;
+    ioctl(fd, FS_IOC_SETFLAGS, &flags);
 }
 
-static void unpinLogFile(const char* pathname) {
-    int fd = open(pathname, O_WRONLY | O_CLOEXEC);
-    if (fd != -1) {
-        // Ignore errors.
-        uint32_t set = 0;
-        ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
-        close(fd);
-    }
-}
-
-static FILE* openLogFile(const char* path, size_t sizeKB) {
+static FILE* openLogFile(const char* path) {
     int fd = open(path, O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, S_IRUSR | S_IWUSR | S_IRGRP);
     if (fd == -1) {
         error(EXIT_FAILURE, errno, "couldn't open output file '%s'", path);
     }
-    pinLogFile(fd, sizeKB);
+    pinLogFile(fd);
     return fdopen(fd, "w");
 }
 
@@ -174,15 +168,13 @@ void Logcat::RotateLogs() {
             break;
         }
 
-        unpinLogFile(file0.c_str());
-
         if (rename(file0.c_str(), file1.c_str()) == -1 && errno != ENOENT) {
             error(0, errno, "rename('%s', '%s') failed while rotating log files", file0.c_str(),
                   file1.c_str());
         }
     }
 
-    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_);
+    output_file_ = openLogFile(output_file_name_);
     out_byte_count_ = 0;
 }
 
@@ -261,7 +253,7 @@ void Logcat::SetupOutputAndSchedulingPolicy(bool blocking) {
         }
     }
 
-    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_);
+    output_file_ = openLogFile(output_file_name_);
 
     struct stat sb;
     if (fstat(fileno(output_file_), &sb) == -1) {
