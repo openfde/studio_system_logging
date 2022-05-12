@@ -21,6 +21,7 @@
 #include <fcntl.h>
 #include <getopt.h>
 #include <linux/f2fs.h>
+#include <linux/fs.h>
 #include <math.h>
 #include <sched.h>
 #include <stdarg.h>
@@ -118,10 +119,25 @@ class Logcat {
 };
 
 static void pinLogFile(int fd, size_t sizeKB) {
-    // Ignore errors.
-    uint32_t set = 1;
-    ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
-    fallocate(fd, FALLOC_FL_KEEP_SIZE, 0, (sizeKB << 10));
+    uint32_t flags = 0;
+
+    // Get original flags
+    if (ioctl(fd, FS_IOC_GETFLAGS, &flags))
+        return;
+
+    flags |= FS_NOCOW_FL;
+    if (ioctl(fd, FS_IOC_SETFLAGS, &flags))
+        return;
+
+    flags = 0;
+    if (ioctl(fd, FS_IOC_GETFLAGS, &flags))
+        return;
+
+    if (!(flags & FS_NOCOW_FL)) {
+	uint32_t set = 1;
+        ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
+        fallocate(fd, FALLOC_FL_KEEP_SIZE, 0, (sizeKB << 10));
+    }
 }
 
 static void unpinLogFile(const char* pathname) {
@@ -129,7 +145,14 @@ static void unpinLogFile(const char* pathname) {
     if (fd != -1) {
         // Ignore errors.
         uint32_t set = 0;
+        uint32_t flags = 0;
         ioctl(fd, F2FS_IOC_SET_PIN_FILE, &set);
+
+        if (ioctl(fd, FS_IOC_GETFLAGS, &flags) == 0) {
+            flags &= ~FS_NOCOW_FL;
+            ioctl(fd, FS_IOC_SETFLAGS, &flags);
+        }
+
         close(fd);
     }
 }
