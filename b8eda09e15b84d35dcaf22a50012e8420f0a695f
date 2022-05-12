@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235d68ed_10af6feb",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-12T15:22:14Z",
+      "side": 1,
+      "message": "same line or braces.\n\n(and since you\u0027re not otherwise using `ret`, just check the return value of ioctl() directly.)",
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa7a204_215ebac3",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-12T15:22:14Z",
+      "side": 1,
+      "message": "this comment is no longer true given L124-125...",
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe83666_8f8765d2",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-12T15:22:14Z",
+      "side": 1,
+      "message": "there\u0027s no name for this constant?",
+      "range": {
+        "startLine": 127,
+        "startChar": 13,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
