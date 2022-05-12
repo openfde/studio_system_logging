@@ -75,6 +75,30 @@
       },
       "revId": "c4ca358a508ed54a7af76955bb6f144a9a5b8cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaf1854_b8805c88",
+        "filename": "logd/LogListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2022-05-12T14:55:06Z",
+      "side": 1,
+      "message": "That group memebership grants both write and read access, hence I thought it\u0027s better to do it this way (although slightly hackier from first glance) which only grants write access but not read.",
+      "parentUuid": "85b24e14_d5f8607c",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "c4ca358a508ed54a7af76955bb6f144a9a5b8cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
