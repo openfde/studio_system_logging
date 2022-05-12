@@ -34,6 +34,24 @@
       "parentUuid": "110c8273_255afd21",
       "revId": "c00c3d5f43dcc9d389e92d17ca4bce05fd2f9cbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ac18fe_5de84650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-12T16:00:25Z",
+      "side": 1,
+      "message": "yeah, that\u0027s certainly been true with the libziparchive fuzzer --- it finds nothing normally (and nothing when i first checked it in), but it\u0027s found problems pretty much every time someone\u0027s touched the code since!",
+      "parentUuid": "2f263315_ffa45c61",
+      "revId": "c00c3d5f43dcc9d389e92d17ca4bce05fd2f9cbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
