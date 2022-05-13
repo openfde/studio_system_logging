@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4330936d_bfab16d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182834
+      },
+      "writtenOn": "2022-05-13T01:45:14Z",
+      "side": 1,
+      "message": "One question, in order to keep backward compatibility, should I check pinfile flag on last logcat file and unpin it if it was pinned? otherwise set nocow flag?",
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235d68ed_10af6feb",
