@@ -55,6 +55,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb520022_a345ff3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-13T18:13:46Z",
+      "side": 1,
+      "message": "Yes, please.",
+      "parentUuid": "f19531b1_681c79c9",
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4359ea92_13bdaeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-13T18:13:46Z",
+      "side": 1,
+      "message": "It seems we need to use the current file pinning, when we fail to set \"NOCOW\", since The kernel patch allows to set \"NOCOW\".",
+      "parentUuid": "4330936d_bfab16d9",
+      "revId": "b8eda09e15b84d35dcaf22a50012e8420f0a695f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "235d68ed_10af6feb",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 1
