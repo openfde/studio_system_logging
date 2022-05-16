@@ -16,6 +16,29 @@
       "message": "Hi all, could you please help to review v2?",
       "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c61ce4_f706063b",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-16T16:44:14Z",
+      "side": 1,
+      "message": "This will return the error, if we don\u0027t support NOCOW.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
