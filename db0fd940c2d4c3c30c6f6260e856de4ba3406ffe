@@ -34,6 +34,24 @@
       "parentUuid": "061ee955_bf94517f",
       "revId": "db0fd940c2d4c3c30c6f6260e856de4ba3406ffe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf99c1f6_b9e452f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-17T19:26:56Z",
+      "side": 1,
+      "message": "nope, not for a couple of weeks now. (you got a PSA before and after that path was turned off.)\n\n[your specific mistake reading the graph is that *mirror*-aosp-master is the _internal_ mirror of aosp-master, and there\u0027s nothing feeding into that right now.]",
+      "parentUuid": "556408a3_1f30e6ae",
+      "revId": "db0fd940c2d4c3c30c6f6260e856de4ba3406ffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
