@@ -16,6 +16,24 @@
       "message": "tm-dev also?",
       "revId": "db0fd940c2d4c3c30c6f6260e856de4ba3406ffe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556408a3_1f30e6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-05-17T18:51:01Z",
+      "side": 1,
+      "message": "\u003e tm-dev also?\n\nThis is aosp, and if I\u0027m reading go/automerger-graph correctly, aosp still automerges to tm-dev",
+      "parentUuid": "061ee955_bf94517f",
+      "revId": "db0fd940c2d4c3c30c6f6260e856de4ba3406ffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
