@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87b35941_f73c468e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-17T16:59:15Z",
+      "side": 1,
+      "message": "yeah, this special case hack seems like the wrong way to go...\n\nis there no way to split the log permissions in two? it seems like _write_ permission is very different from _read_ permission, and should be orthogonal? (obviously we don\u0027t want _everyone_ to be able to write because then a bad guy could DoS, but it seems like we ought to be able to allowlist bluetooth?)",
+      "parentUuid": "2beca208_c6baa651",
+      "revId": "c4ca358a508ed54a7af76955bb6f144a9a5b8cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b24e14_d5f8607c",
         "filename": "logd/LogListener.cpp",
         "patchSetId": 1
