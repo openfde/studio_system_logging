@@ -16,6 +16,46 @@
       "message": "Hi, any further comments?",
       "revId": "ddaa57bd132f84d3b900bbc4bb5f36b19e1447e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9081afb2_81443d4e",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-17T16:17:54Z",
+      "side": 1,
+      "message": "Wait.. the original issue was \"writing small chunks made lots of fragmentation\", so I wanted to allocate a 2MB-aligned space and do IPU.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "ddaa57bd132f84d3b900bbc4bb5f36b19e1447e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4635041d_d56bc9bd",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-17T16:17:54Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it better to check the flag and call ioctl() to avoid one syscall?",
+      "revId": "ddaa57bd132f84d3b900bbc4bb5f36b19e1447e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
