@@ -63,6 +63,53 @@
       },
       "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7852d40_cfafd44c",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-17T00:22:02Z",
+      "side": 1,
+      "message": "I see. It just masked NOCOW in current kernel, but will be set by the kernel modification.",
+      "parentUuid": "62cef4cc_aba0c952",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965727f7_e60f0bb5",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-17T00:22:02Z",
+      "side": 1,
+      "message": "You need to run this to fix coding style.\n\n# git clean-format HEAD^",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
