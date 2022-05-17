@@ -54,6 +54,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beca208_c6baa651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2022-05-17T12:24:46Z",
+      "side": 1,
+      "message": "Please don\u0027t add AID_LOG to Bluetooth. That requires adding the READ_LOGS permission, which is undesirable, and something we\u0027re trying to remove elsewhere. I\u0027m generally fine with Eran\u0027s approach, although I agree with the others that hardcoding AID values in here isn\u0027t great. Will this be needed elsewhere? Can we use this approach to remove AID_LOG from more processes? Should this be solved more generally?",
+      "revId": "c4ca358a508ed54a7af76955bb6f144a9a5b8cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b24e14_d5f8607c",
