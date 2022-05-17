@@ -39,6 +39,30 @@
       },
       "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cef4cc_aba0c952",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1182834
+      },
+      "writtenOn": "2022-05-17T00:13:42Z",
+      "side": 1,
+      "message": "As I tested, it won\u0027t return error, and see related codes:\n\nf2fs_fileattr_set()\n\n\tif (fsflags \u0026 ~F2FS_GETTABLE_FS_FL)\n\t\treturn -EOPNOTSUPP;\n\tfsflags \u0026\u003d F2FS_SETTABLE_FS_FL;",
+      "parentUuid": "26c61ce4_f706063b",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "b6e71e0a0b0518853ab1032a55d3de23fbdf370c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
