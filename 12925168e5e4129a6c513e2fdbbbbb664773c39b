@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3d6e44_15165bc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2022-05-19T15:28:53Z",
+      "side": 1,
+      "message": "AID_SECURITY_LOG_WRITER ?\n(Or AID_SECURITY_LOGGER)",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "12925168e5e4129a6c513e2fdbbbbb664773c39b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
