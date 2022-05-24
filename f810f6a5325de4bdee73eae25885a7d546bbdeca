@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d27d644_8090fb64",
+        "filename": "logd/LogPermissions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-24T22:36:17Z",
+      "side": 1,
+      "message": "this comment belongs with the other function",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "f810f6a5325de4bdee73eae25885a7d546bbdeca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
