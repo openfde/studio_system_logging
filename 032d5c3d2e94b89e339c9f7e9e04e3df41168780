@@ -16,6 +16,24 @@
       "message": "is it worth refactoring so we can write some tests (and add a fuzzer?) given that we\u0027ve already had problems with this?",
       "revId": "032d5c3d2e94b89e339c9f7e9e04e3df41168780",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c592e6c_af4d87b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2022-06-07T20:30:16Z",
+      "side": 1,
+      "message": "Testing is always good, but the actual problem we had (the referenced bug) was in the driver, not here.\nThere was a *potential* problem here in logd (which this CL addresses), but we wouldn\u0027t actually hit that in practice because Trusty always sends newline-terminated logs.",
+      "parentUuid": "a1f30010_62fd686a",
+      "revId": "032d5c3d2e94b89e339c9f7e9e04e3df41168780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
