@@ -23,6 +23,8 @@
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 
+static constexpr size_t kLogBufferDebuggable = 4 * 1024 * 1024;
+
 bool IsValidBufferSize(size_t value) {
     return kLogBufferMinSize <= value && value <= kLogBufferMaxSize;
 }
@@ -78,6 +80,10 @@ size_t GetBufferSizeFromProperties(log_id_t /*log_id*/) {
 
     if (android::base::GetBoolProperty("ro.config.low_ram", false)) {
         return kLogBufferMinSize;
+    }
+
+    if (android::base::GetBoolProperty("ro.debuggable", false)) {
+        return kLogBufferDebuggable;
     }
 
     return kDefaultLogBufferSize;
