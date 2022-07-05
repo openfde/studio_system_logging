@@ -56,6 +56,18 @@ cc_binary {
     ],
 }
 
+cc_binary {
+    name: "logcat_microdroid",
+    stem: "logcat",
+    bootstrap: true,
+    installable: false,
+
+    defaults: ["logcat_defaults"],
+    srcs: [
+        "logcat.cpp",
+    ],
+}
+
 sh_binary {
     name: "logcatd",
     src: "logcatd",
