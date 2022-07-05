@@ -45,15 +45,24 @@ cc_defaults {
     ],
     static_libs: ["liblog"],
     logtags: ["event.logtags"],
+    srcs: [
+        "logcat.cpp",
+    ],
 }
 
 cc_binary {
     name: "logcat",
 
     defaults: ["logcat_defaults"],
-    srcs: [
-        "logcat.cpp",
-    ],
+}
+
+cc_binary {
+    name: "logcat_microdroid",
+    stem: "logcat",
+    bootstrap: true,
+    installable: false,
+
+    defaults: ["logcat_defaults"],
 }
 
 sh_binary {
