@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18f7b445_e7019c85",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T01:25:08Z",
+      "side": 1,
+      "message": "Umm, microdroid isn\u0027t actually a ramdisk, and marking this as `ramdisk_available` won\u0027t work because it will still use /system/bin/linker64 (correct me if I\u0027m wrong) so I\u0027m not sure.",
+      "parentUuid": "844167bc_c1aadc80",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
