@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a94eb3_e30e9f88",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T00:49:30Z",
+      "side": 1,
+      "message": "`bootstrap: true` means that it uses the bootstrap linker and the bootstrap libraries, located under /system/bin/bootstrap. This was introduced to run select binaries before runtime APEX is mounted. `bootstrap: true` also implies that such binaries are not expected to be run after apexd.\n\nIn microdroid, we need logcat to be bootstrap because logcat needs to capture early kernel logs before apexd is run. In normal devices, we don\u0027t want this because\n1) users should be able to run `adb logcat` themselves (after apexd)\n2) we don\u0027t really need this. Marking this as bootstrap means that they can\u0027t use latest libraries coming from runtime APEX, so usages should be very limited.",
+      "parentUuid": "c6011edf_008c51c8",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116a3138_6d916b05",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-07-12T00:41:03Z",
       "side": 1,
       "message": "should we just move the srcs into logcat_defaults to remove this duplication?",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987a2ed4_24fb0554",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T00:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116a3138_6d916b05",
       "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
