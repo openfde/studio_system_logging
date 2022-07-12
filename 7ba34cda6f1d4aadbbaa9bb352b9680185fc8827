@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e342a377_e5d2d523",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-12T15:22:48Z",
+      "side": 1,
+      "message": "no, i know, i mean \"haven\u0027t you implemented `bootstrap:` wrong? shouldn\u0027t it work more like the `*_available:` stuff, to reduce duplication?\"",
+      "parentUuid": "18f7b445_e7019c85",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
