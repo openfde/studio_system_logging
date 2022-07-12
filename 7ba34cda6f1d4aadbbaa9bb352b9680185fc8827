@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56dea4b5_ce1dea66",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T15:27:24Z",
+      "side": 1,
+      "message": "so do you mean we introduce `bootstrap_available: true`? I think it *may be* possible, but it would require a bunch of build system works. Also we have cc_defaults which reduces duplicates.",
+      "parentUuid": "e342a377_e5d2d523",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
