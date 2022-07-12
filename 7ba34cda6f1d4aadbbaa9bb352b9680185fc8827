@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fe72cc8_749947f8",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-12T15:31:21Z",
+      "side": 1,
+      "message": "\u003e so do you mean we introduce  bootstrap_available: true ? I think it *may be* possible, but it would require a bunch of build system works.\n\nyes, but it seems like it would be the right thing to do. keep the mess concentrated in the build _system_ rather than in a ton of random .bp files around the tree.\n\n\u003e Also we have cc_defaults which reduces duplicates.\n\nwell, i think the best you can say is that cc_defaults makes it \"less bad\" --- somewhat reducing duplication compared to your original patch, but still strictly increasing duplication --- none of which [other than `bootstrap_available: true` actually adds any value]), but it\u0027s still a mess.\n\nthe fact that \"This is blocking a bunch of changes\" makes it seem even more important to get this right _now_ before we continue to spray this mess all over the codebase...",
+      "parentUuid": "56dea4b5_ce1dea66",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
