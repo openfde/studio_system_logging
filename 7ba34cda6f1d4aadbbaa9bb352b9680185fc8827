@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "844167bc_c1aadc80",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-12T01:20:31Z",
+      "side": 1,
+      "message": "but shouldn\u0027t this be more like `ramdisk_available:`? that would remove the need for duplication?",
+      "parentUuid": "056b3f20_062056fe",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
