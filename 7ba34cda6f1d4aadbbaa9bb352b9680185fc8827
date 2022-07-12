@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5d178bc_33803844",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T23:26:01Z",
+      "side": 1,
+      "message": "Taking at a look at the current build system, I doubt if we can implement such property. Current `*_available` properties are all related to partitions. Several image variants are created, depending on properties. The image variants are to determine where to install the outputs. `bootstrap` property does nothing but just changes linker, so it\u0027s a little different. There are no clean ways to decide which variant to install to /system and which to microdroid. If we split the modules, it\u0027s much easier and simpler. I understand that you see these modules like a mess, but adding much much more changes only to support `bootstrap_available` to the build system could be more messy.\n\n\u003e before we continue to spray this mess all over the codebase...\n\nWe can limit the use case by adding visibility properties to such modules, so they can\u0027t be used outside microdroid. Before they are being further sprayed, we can early detect and prevent that.",
+      "parentUuid": "6fe72cc8_749947f8",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
