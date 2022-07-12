@@ -33,6 +33,40 @@
       "message": "Still looking for owner review",
       "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6011edf_008c51c8",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-12T00:41:03Z",
+      "side": 1,
+      "message": "what does this actually mean? (and why can\u0027t we just annotate the \"logcat\" target?)",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116a3138_6d916b05",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-12T00:41:03Z",
+      "side": 1,
+      "message": "should we just move the srcs into logcat_defaults to remove this duplication?",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
