@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056b3f20_062056fe",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-12T00:53:10Z",
+      "side": 1,
+      "message": "correction: linker under /system/bin/bootstrap, and libraries under /system/lib[64]?/bootstrap",
+      "parentUuid": "f0a94eb3_e30e9f88",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116a3138_6d916b05",
