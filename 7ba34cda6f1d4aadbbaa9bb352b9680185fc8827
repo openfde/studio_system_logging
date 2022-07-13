@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c034a927_926b97e2",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-13T00:09:31Z",
+      "side": 1,
+      "message": "I just uploaded a new patch set adding visibility.",
+      "parentUuid": "f5d178bc_33803844",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116a3138_6d916b05",
         "filename": "logcat/Android.bp",
         "patchSetId": 1
