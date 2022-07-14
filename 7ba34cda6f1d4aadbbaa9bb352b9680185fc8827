@@ -214,6 +214,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6967e82_492b720c",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-14T01:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c034a927_926b97e2",
+      "revId": "7ba34cda6f1d4aadbbaa9bb352b9680185fc8827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116a3138_6d916b05",

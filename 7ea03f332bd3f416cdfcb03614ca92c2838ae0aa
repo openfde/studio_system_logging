@@ -16,6 +16,24 @@
       "message": "i talked to ccross and he said that while an alternative `bootstrap_available: true` would be better for _this_ use case, bootstrap covers other use cases too. as long as there aren\u0027t too many more things that are going to be added to microdroid, this is probably fine for now...",
       "revId": "7ea03f332bd3f416cdfcb03614ca92c2838ae0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caf9e75_a4f1d318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-07-14T01:19:15Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "8bb915ba_25ac15d7",
+      "revId": "7ea03f332bd3f416cdfcb03614ca92c2838ae0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
