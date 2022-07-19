@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc040fb5_ac8c3b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-07-19T01:28:26Z",
+      "side": 1,
+      "message": "Dan, I need you NDK-API-Review vote.",
+      "revId": "a98c1e0b7e5c395a5cb3ad0d87302b8ee970fc94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
