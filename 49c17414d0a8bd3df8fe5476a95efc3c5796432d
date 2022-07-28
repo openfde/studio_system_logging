@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d321b7b1_f729b185",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-28T23:39:21Z",
+      "side": 1,
+      "message": "gkaiser: before we merge this and you have to revert it tomorrow ... what\u0027s the best way to check for low memory devices that would encompass both Go and Wear? (because i\u0027m assuming they\u0027d be as annoyed as you!)\n\nah, i\u0027m guessing it\u0027s ro.config.low_ram? looks like we should refactor https://source.corp.google.com/android/system/logging/logd/main.cpp;l\u003d112?q\u003dro.config.low_ram%20file:logging\u0026sq\u003dpackage:%5Eandroid$ a bit so we can use it here too?",
+      "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
