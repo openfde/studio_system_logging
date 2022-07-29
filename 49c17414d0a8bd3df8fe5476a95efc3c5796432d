@@ -34,6 +34,24 @@
       "parentUuid": "d321b7b1_f729b185",
       "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15eab1a2_b923f406",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-29T20:50:13Z",
+      "side": 1,
+      "message": "\u003e Do we really want to complicate the logic by trying to use  GetBoolPropertyEngSvelteDefault  here?\n\nno, but the \"ro.debuggable \u0026\u0026 !low_ram\" check seems reusable by both?\n\n\u003e Also, what does  EngSvelteDefault  mean?\n\ni think \"eng\" is a mistake; ro.debuggable is actually userdebug+eng builds, not just eng.\n\n\"svelte\" was the code name for the \"better support for low memory devices\" project, so there\u0027s a \"svelte\" configuration, for example.",
+      "parentUuid": "45bb394e_7be4ab2d",
+      "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
