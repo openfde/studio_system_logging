@@ -70,6 +70,24 @@
       "parentUuid": "15eab1a2_b923f406",
       "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6df109_3f952df1",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-07-30T00:05:24Z",
+      "side": 1,
+      "message": "you\u0027re the only person complaining about a too-small default, so even if this is a good idea (and i do think 256KiB is too small on a 12GiB device), my personal problems are probably minimized by _not_ trying this until/unless we have someone maintaining logging again...",
+      "parentUuid": "2050347a_4486e9a0",
+      "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
