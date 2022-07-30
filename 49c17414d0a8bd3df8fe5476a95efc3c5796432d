@@ -52,6 +52,24 @@
       "parentUuid": "45bb394e_7be4ab2d",
       "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2050347a_4486e9a0",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2022-07-30T00:00:57Z",
+      "side": 1,
+      "message": "https://r.android.com/2168727 serves my purpose and I don\u0027t need *this* change anymore. Do you want to get it merged or abandon?",
+      "parentUuid": "15eab1a2_b923f406",
+      "revId": "49c17414d0a8bd3df8fe5476a95efc3c5796432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
