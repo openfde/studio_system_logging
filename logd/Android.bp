@@ -75,6 +75,9 @@ cc_library_static {
         "SimpleLogBuffer.cpp",
     ],
     static_libs: ["liblog"],
+    shared_libs: ["libbinder"],
+    export_shared_lib_headers: ["libbinder"],
+
     logtags: ["event.logtags"],
 
     export_include_dirs: ["."],
