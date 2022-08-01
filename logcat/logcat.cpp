@@ -216,12 +216,17 @@ void Logcat::ProcessBuffer(struct log_msg* buf) {
 
         print_count_ += match;
         if (match || print_it_anyway_) {
-            PrintDividers(buf->id(), print_dividers_);
-            out_byte_count_ += android_log_printLogLine(logformat_.get(), output_file_, &entry);
+            if (print_binary_) {
+                WriteFully(buf, buf->len());
+            } else {
+                PrintDividers(buf->id(), print_dividers_);
+                out_byte_count_ += android_log_printLogLine(logformat_.get(), output_file_, &entry);
+            }
         }
     }
 
-    if (log_rotate_size_kb_ > 0 && (out_byte_count_ / 1024) >= log_rotate_size_kb_) {
+    if (!print_binary_ && log_rotate_size_kb_ > 0 &&
+        (out_byte_count_ / 1024) >= log_rotate_size_kb_) {
         RotateLogs();
     }
 }
@@ -1094,12 +1099,8 @@ If you have enabled significant logging, look into using the -G option to increa
             continue;
         }
 
-        if (print_binary_) {
-            WriteFully(&log_msg, log_msg.len());
-        } else {
-            ProcessBuffer(&log_msg);
-            if (blocking && output_file_ == stdout) fflush(stdout);
-        }
+        ProcessBuffer(&log_msg);
+        if (blocking && output_file_ == stdout) fflush(stdout);
     }
     return EXIT_SUCCESS;
 }
