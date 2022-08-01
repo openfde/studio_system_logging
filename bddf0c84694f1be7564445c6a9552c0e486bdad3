@@ -22,6 +22,30 @@
       },
       "revId": "bddf0c84694f1be7564445c6a9552c0e486bdad3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b41763c_edd83cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-08-01T19:50:14Z",
+      "side": 1,
+      "message": "There\u0027s the unit tests and fuzzer, but it looks like both of them include libbinder. Maybe it\u0027s just the liblogd module itself that needs the includes.\nThis is the error I get:\nhttps://android-build.googleplex.com/builds/pending/P38172273/aosp_bramble-userdebug/latest/view/logs/build_error.log\n\nIt\u0027s been relying on the global include dir frameworks/native/include. \n\nI could remove the export_shared_lib_headers and change the commit message if you want.",
+      "parentUuid": "b9b9c0c1_65557be9",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "bddf0c84694f1be7564445c6a9552c0e486bdad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
