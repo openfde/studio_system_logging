@@ -34,6 +34,24 @@
       "parentUuid": "c179bfa6_65ea8881",
       "revId": "4ff50a5e9dddd350f08a4ad66610c6f771734334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0648e43_228243f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-02T15:31:58Z",
+      "side": 1,
+      "message": "probably better to behave like toybox and just have an explicit error if you specify incompatible options?",
+      "parentUuid": "faca5878_78e32b46",
+      "revId": "4ff50a5e9dddd350f08a4ad66610c6f771734334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
