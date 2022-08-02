@@ -16,6 +16,24 @@
       "message": "no Bug: line? what did you need this for?\n\n(i\u0027d assumed that the motivation for binary logs is performance, so not going through all this cruft was a feature for those users?)",
       "revId": "4ff50a5e9dddd350f08a4ad66610c6f771734334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faca5878_78e32b46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-08-02T00:06:10Z",
+      "side": 1,
+      "message": "there is no specific bug, I just found that -b doesn\u0027t work with other options.\n\n\u003e i\u0027d assumed that the motivation for binary logs is performance, so not going through all this cruft was a feature for those users?\n\nThen I\u0027d like to explicitly mention it with --help, WDYT?",
+      "parentUuid": "c179bfa6_65ea8881",
+      "revId": "4ff50a5e9dddd350f08a4ad66610c6f771734334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
