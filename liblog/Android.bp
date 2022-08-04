@@ -159,6 +159,11 @@ cc_library {
         // DO NOT add more apex names here
     ],
     afdo: true,
+    // FIXME: Workaround LTO build breakage
+    // http://b/241259844
+    lto: {
+        never: true,
+    },
 }
 
 ndk_headers {
