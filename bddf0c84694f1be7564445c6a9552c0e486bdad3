@@ -70,6 +70,29 @@
       },
       "revId": "bddf0c84694f1be7564445c6a9552c0e486bdad3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710aa6bf_4cb31b83",
+        "filename": "logd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-08-04T01:58:45Z",
+      "side": 1,
+      "message": "which header exports this, and can the include of binder things be moved into a cpp file here?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "bddf0c84694f1be7564445c6a9552c0e486bdad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
