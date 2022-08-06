@@ -51,7 +51,7 @@ LIBLOG_M {
 LIBLOG_O {
   global:
     __android_log_is_loggable_len;
-    __android_log_is_debuggable; # systemapi llndk
+    __android_log_is_debuggable; # systemapi llndk apex
 };
 
 LIBLOG_Q { # introduced=29
@@ -71,7 +71,7 @@ LIBLOG_R { # introduced=30
     __android_log_default_aborter;
     __android_log_get_minimum_priority;
     __android_log_logd_logger;
-    __android_log_security_bswrite; # systemapi
+    __android_log_security_bswrite; # systemapi apex
     __android_log_set_aborter;
     __android_log_set_default_tag;
     __android_log_set_logger;
