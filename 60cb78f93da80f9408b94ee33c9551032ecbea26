@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b298cf_4527dd26",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-08T15:04:20Z",
+      "side": 1,
+      "message": "that adb is calling this seems like a bug --- shaju: can you switch adb over to just checking the property directly?\n\n(note also that you\u0027re trying to change the *past* here --- this is making a claim about what was available in *O*, not exposing this function in new builds.)",
+      "revId": "60cb78f93da80f9408b94ee33c9551032ecbea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c382f520_6465638c",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-08T15:04:20Z",
+      "side": 1,
+      "message": "are any other modules using this? if not, let\u0027s find out whether security\u0027s actually using this or not, and delete it if not.\n\n(and again, you can\u0027t change the past...)",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "60cb78f93da80f9408b94ee33c9551032ecbea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
