@@ -88,6 +88,24 @@
       "parentUuid": "b185da11_c4a4ec6c",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6796b545_842a2636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-08T18:23:00Z",
+      "side": 1,
+      "message": "\u003e That said, the above suggestion sounds like a good idea so we continue to get coverage for 64-bit liblog with ThinLTO.\n\n(and maximize soak time before U ships.)\n\nto explain my reasoning a bit more, i think i have two separate questions in my head:\n\n1. l5/tactical --- \"is it worth risking the arm64 work for arm32?\". especially because U is likely to be the release that the first 64-only SoCs ship with and, in general, arm32 bugs tend to be harder to get fixed, because everyone\u0027s moved on in their heads. (and not just on the llvm side; we saw the lack of interest in doing \"new\" 32-bit work on cpuinfo too, for example.)\n\n2. l6/strategic --- \"suppose we had arm32 --- would we even want to turn it on?\". that might sound silly (\"dude, arm32 \u003d\u003d low end \u003d\u003e they need savings more, right?\"), but given the level of testing (and funding in general) for 32-bit in 2022, would we be doing anyone (aka \"gkaiser\") any favors turning this on? the great thing about this for arm64 is that it\u0027s effectively \"free performance\", but that\u0027s only \"free\" because everyone\u0027s likely to care about and fix arm64 issues. who\u0027s signing up to maintain the arm32 support, and investigate and fix any issues? and what\u0027s the cost/benefit for gkaiser (who\u0027ll at least be doing all the level 0 triage for 32-bit) look like.\n\ndepending on the answer to 2, the answer to \"would we even come back after arm64 is done to work on arm32?\" might look very different.\n\n(note that i\u0027m not asking rhetorical questions here --- you two have data rather than my \"anecdata\" for how many 32-bit-only issues there are. but i think my conscious bias of \"multiply the cost of any 32-bit-only issue by something like 2x-5x because it\u0027s that much harder to get anyone to care about 32-bit-only issues\" is a useful bias when evaluating the ratio of both/64-only/32-only issues :-) )",
+      "parentUuid": "c378d5f2_24660f00",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
