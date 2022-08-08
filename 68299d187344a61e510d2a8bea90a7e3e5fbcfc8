@@ -52,6 +52,24 @@
       "parentUuid": "42543dde_06003058",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b185da11_c4a4ec6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2022-08-08T16:33:10Z",
+      "side": 1,
+      "message": "\u003e does this help in the meantime though?\n\nYes, since LTO is more strict on correct list of shared dependencies, as long as this is out of tree, we will need to keep chasing new build breakages.",
+      "parentUuid": "90e15b92_d7d6f896",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
