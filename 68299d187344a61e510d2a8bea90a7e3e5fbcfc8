@@ -70,6 +70,24 @@
       "parentUuid": "90e15b92_d7d6f896",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c378d5f2_24660f00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2022-08-08T17:28:21Z",
+      "side": 1,
+      "message": "(Aah, didn\u0027t see the comment thread when reviewing the cl).\n\n\u003e do we expect to ever fix this for arm32?\n\nWe should investigate this break at least to better understand what\u0027s going on but may decide it\u0027s not worth fixing.  (AFAIK, currently there aren\u0027t many arm32-specific breakages to consider disable LTO for arm32 entirely.)\n\n\u003e is moving this inside an  arch: { arm32:  (or the equivalent in the build system itself) the long-term \"fix\"?\n\nThat said, the above suggestion sounds like a good idea so we continue to get coverage for 64-bit liblog with ThinLTO.",
+      "parentUuid": "b185da11_c4a4ec6c",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
