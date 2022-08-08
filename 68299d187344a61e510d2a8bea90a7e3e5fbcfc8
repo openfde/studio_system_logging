@@ -34,6 +34,24 @@
       "parentUuid": "51478bfb_48642131",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e15b92_d7d6f896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-08T15:37:46Z",
+      "side": 1,
+      "message": "does this help in the meantime though? don\u0027t you still have tens of other projects that are also broken? (it looks that way from buganizer and gerrit?)\n\non a higher level --- do we expect to ever fix this for arm32? is moving this inside an `arch: { arm32: ` (or the equivalent in the build system itself) the long-term \"fix\"?",
+      "parentUuid": "42543dde_06003058",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
