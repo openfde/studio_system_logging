@@ -124,6 +124,24 @@
       "parentUuid": "6796b545_842a2636",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c81843_9f463617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-09T00:28:08Z",
+      "side": 1,
+      "message": "\u003e The opportunity cost is that arm32 is still of interest to NDK users and OEMs (who\u0027re bound to try it when we announce this option) in the near future.\n\nall apps are _required_ to include arm64 code these days, so most of the arm32 NDK bugs i see aren\u0027t feature requests, but just \"this thing doesn\u0027t work on arm32\". the days of only supporting arm32 aren\u0027t _far_ behind us, but they are finally behind us.\n\n\u003e The cost to fix issues when a toolchain hits them is higher.\n\nbut, yeah, \"will people actually try to turn this on for arm32 and then complain to us?\" is probably the NDK question.\n\ni don\u0027t know what (if anything) +danalbert imagined in the ndk build systems, but i\u0027d be very tempted to just have their `LOCAL_LTO\u003dthin` or whatever default to a no-op for arm32!",
+      "parentUuid": "132198ad_b13d41b0",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
