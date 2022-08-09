@@ -106,6 +106,24 @@
       "parentUuid": "c378d5f2_24660f00",
       "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132198ad_b13d41b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2022-08-09T00:12:46Z",
+      "side": 1,
+      "message": "1. is it worth risking the arm64 work for arm32?\n\nAgree with this.  We don\u0027t need to fix all broken things esp. when the benefit of doing so is  bound to decrease as time goes by.\n\n2. suppose we had arm32 --- would we even want to turn it on?\n\nThe opportunity cost is that arm32 is still of interest to NDK users and OEMs (who\u0027re bound to try it when we announce this option) in the near future.  The cost to fix issues when a toolchain hits them is higher.  Even with that under consideration, I agree that dropping LTO for arm32 and marking it explicitly unsupported in the platform, is the right call.",
+      "parentUuid": "6796b545_842a2636",
+      "revId": "68299d187344a61e510d2a8bea90a7e3e5fbcfc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
