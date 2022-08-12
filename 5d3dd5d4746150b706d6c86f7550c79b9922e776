@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a8b36c_2ca2a9eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-12T15:31:43Z",
+      "side": 1,
+      "message": "what/how exactly? isn\u0027t this handled by the logd_binder stuff in system/logging/logd/Android.bp?",
+      "revId": "5d3dd5d4746150b706d6c86f7550c79b9922e776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
