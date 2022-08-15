@@ -16,6 +16,24 @@
       "message": "what/how exactly? isn\u0027t this handled by the logd_binder stuff in system/logging/logd/Android.bp?",
       "revId": "5d3dd5d4746150b706d6c86f7550c79b9922e776",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a39496d_34d4c50b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-08-15T15:59:10Z",
+      "side": 1,
+      "message": "No, liblogd doesn\u0027t include logd_binder (or logd_binary_defaults).\nIf we want to use logd_binder instead of the libbinder dependency here, logd_binder needs to be made host_supported as well as its dependency libincremental_aidl-cpp in frameworks/base/core/java/Android.bp.\n\nWhat/how:\nWhen we add a new frameworks/native/libs/binder/include/binder/Delegate.h header to the generated AIDL files, this fails to build because it doesn\u0027t have frameworks/native/libs/binder/include/ as an include directory. \nRight now it uses frameworks/native/includes that is a global include directory with symlinks and we aren\u0027t adding another symlink to this new header in that directory.",
+      "parentUuid": "51a8b36c_2ca2a9eb",
+      "revId": "5d3dd5d4746150b706d6c86f7550c79b9922e776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
