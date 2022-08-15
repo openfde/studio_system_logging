@@ -16,6 +16,24 @@
       "message": "wasn\u0027t the plan to disable LP32 globally?",
       "revId": "3b905cc226e7b582c70a12987f4ee43a47af7d14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851019d9_6f36ab18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2022-08-15T16:56:22Z",
+      "side": 1,
+      "message": "We\u0027re still discussing whether or not to disable LP32. However we still want this patch to allow ThinLTO for LP32 as an option.",
+      "parentUuid": "f5d656a9_84d31d9c",
+      "revId": "3b905cc226e7b582c70a12987f4ee43a47af7d14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
