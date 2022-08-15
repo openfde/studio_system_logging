@@ -34,6 +34,24 @@
       "parentUuid": "51a8b36c_2ca2a9eb",
       "revId": "5d3dd5d4746150b706d6c86f7550c79b9922e776",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfb23e6_94180b6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-15T22:19:24Z",
+      "side": 1,
+      "message": "(i defer to smoreland here and will rubber-stamp whatever he says makes sense...)",
+      "parentUuid": "0a39496d_34d4c50b",
+      "revId": "5d3dd5d4746150b706d6c86f7550c79b9922e776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
