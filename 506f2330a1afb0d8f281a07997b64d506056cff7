@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e31bf7_95c0f8f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2022-08-16T03:45:17Z",
+      "side": 1,
+      "message": "While investigating b/235163405, it took me a while to find the source of some log message. This is the diagram I wish I had to save me a couple of hours reading the code. It may be useful to others.",
+      "revId": "506f2330a1afb0d8f281a07997b64d506056cff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
