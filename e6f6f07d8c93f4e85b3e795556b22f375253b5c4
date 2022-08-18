@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e4f4e3_22012287",
+        "filename": "liblog/include/private/android_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-18T21:59:07Z",
+      "side": 1,
+      "message": "(this one looks pretty suspect in cs/ too!)",
+      "revId": "e6f6f07d8c93f4e85b3e795556b22f375253b5c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
