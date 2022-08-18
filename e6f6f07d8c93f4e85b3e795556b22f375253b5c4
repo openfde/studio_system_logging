@@ -16,6 +16,24 @@
       "message": "(this one looks pretty suspect in cs/ too!)",
       "revId": "e6f6f07d8c93f4e85b3e795556b22f375253b5c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4415dc9_bad1315e",
+        "filename": "liblog/include/private/android_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1453063
+      },
+      "writtenOn": "2022-08-18T22:00:37Z",
+      "side": 1,
+      "message": "left as an exercise for the schmuck^Wperson who next has to poke around in this code because their local toolchain build fails",
+      "parentUuid": "77e4f4e3_22012287",
+      "revId": "e6f6f07d8c93f4e85b3e795556b22f375253b5c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
