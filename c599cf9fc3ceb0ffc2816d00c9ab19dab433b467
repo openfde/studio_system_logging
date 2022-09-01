@@ -16,6 +16,24 @@
       "message": "actually, here you can use a regular C `if` rather than a preprocessor `#if` (another advantage of ensuring you\u0027re always using 0 or 1.)\n\nwhy would you care? because it protects against bit-rot --- you\u0027re always passing the guarded code to the compiler, regardless of build configuration, so you don\u0027t get a nasty surprise when you edit this code (perhaps as part of a global rename, say, so you weren\u0027t even paying attention), merge your change, and break the next release build (after you\u0027ve gone to bed).",
       "revId": "c599cf9fc3ceb0ffc2816d00c9ab19dab433b467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd20324_a4d04ea2",
+        "filename": "liblog/pmsg_writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1956414
+      },
+      "writtenOn": "2022-09-01T15:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed667f75_5f57274b",
+      "revId": "c599cf9fc3ceb0ffc2816d00c9ab19dab433b467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
