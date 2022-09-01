@@ -75,21 +75,21 @@ int PmsgWrite(log_id_t logId, struct timespec* ts, struct iovec* vec, size_t nr)
   size_t i, payloadSize;
   ssize_t ret;
 
-  if (!__android_log_is_debuggable()) {
-    if (logId != LOG_ID_EVENTS && logId != LOG_ID_SECURITY) {
-      return -1;
+#if ANDROID_DEBUGGABLE
+  if (logId != LOG_ID_EVENTS && logId != LOG_ID_SECURITY) {
+    return -1;
+  }
+
+  if (logId == LOG_ID_EVENTS) {
+    if (vec[0].iov_len < 4) {
+      return -EINVAL;
     }
 
-    if (logId == LOG_ID_EVENTS) {
-      if (vec[0].iov_len < 4) {
-        return -EINVAL;
-      }
-
-      if (SNET_EVENT_LOG_TAG != *static_cast<uint32_t*>(vec[0].iov_base)) {
-        return -EPERM;
-      }
+    if (SNET_EVENT_LOG_TAG != *static_cast<uint32_t*>(vec[0].iov_base)) {
+      return -EPERM;
     }
   }
+#endif
 
   GetPmsgFd();
 
