@@ -51,6 +51,24 @@
       "parentUuid": "05fea7a0_5a25eaf1",
       "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1844bc_328e3f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1143408
+      },
+      "writtenOn": "2022-09-02T19:28:19Z",
+      "side": 1,
+      "message": "I found the bug (b/244731099) you\u0027re referring. Do you mind adding it to the CL description so we know why the revert was not needed? Thank you",
+      "parentUuid": "30399319_4dceaa9f",
+      "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
