@@ -33,6 +33,24 @@
       "message": "The presubmit failures are the same as the previous build failure, so this CL has definitely some links with the issue.",
       "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30399319_4dceaa9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-02T19:10:21Z",
+      "side": 1,
+      "message": "100% confident. see the bug. the infra is broken, and i think ccross has correctly pointed to the _actual_ culprit cl.",
+      "parentUuid": "05fea7a0_5a25eaf1",
+      "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
