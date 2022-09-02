@@ -16,6 +16,23 @@
       "message": "How confident are you that this commit did not cause the build failure?\n\nhttps://android-build.googleplex.com/builds/culprit-assistant/run/74221698-4d32-4ff5-9cb4-20d3197a6167\n\nThe culprit assistant clearly identified the reverted CL as the culprit.",
       "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fea7a0_5a25eaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1143408
+      },
+      "writtenOn": "2022-09-02T19:08:31Z",
+      "side": 1,
+      "message": "The presubmit failures are the same as the previous build failure, so this CL has definitely some links with the issue.",
+      "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
