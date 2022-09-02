@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f42fa32_a30a834d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1143408
+      },
+      "writtenOn": "2022-09-02T19:06:13Z",
+      "side": 1,
+      "message": "How confident are you that this commit did not cause the build failure?\n\nhttps://android-build.googleplex.com/builds/culprit-assistant/run/74221698-4d32-4ff5-9cb4-20d3197a6167\n\nThe culprit assistant clearly identified the reverted CL as the culprit.",
+      "revId": "7adbde6e05bed5041f7fc14cc906d04bc3529e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
