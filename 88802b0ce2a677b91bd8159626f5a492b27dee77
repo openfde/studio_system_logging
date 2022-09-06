@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1af61e1_e253d89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2022-09-06T01:29:40Z",
+      "side": 1,
+      "message": "Remove the diagram. Let me know your thoughts. Thanks.",
+      "revId": "88802b0ce2a677b91bd8159626f5a492b27dee77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
