@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca49664_6c300f2d",
+        "filename": "logd/LogBufferTest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-06T20:48:08Z",
+      "side": 1,
+      "message": "i think it would be easier to convince myself that this is correct if we returned a copy (`std:vector\u003cLogMessage\u003e`) like before, but added the missing lock_guard in here while we take the copy?",
+      "revId": "05e79ae3c0b854460fae0fec4b4fb4660d8261b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7fd943_c32a39af",
+        "filename": "logd/LogBufferTest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-06T20:48:08Z",
+      "side": 1,
+      "message": "`private:` before these? (also to help me convince myself that your change is sufficient, and no-one\u0027s doing anything naughty with these fields directly behind our back :-) )",
+      "revId": "05e79ae3c0b854460fae0fec4b4fb4660d8261b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
