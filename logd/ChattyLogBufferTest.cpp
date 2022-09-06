@@ -82,7 +82,8 @@ TEST_P(ChattyLogBufferTest, deduplication_simple) {
             make_message(300, "test_tag", "duplicate"),
     };
     FixupMessages(&expected_log_messages);
-    auto flush_result = FlushMessages();
+    std::mutex mutex;
+    auto flush_result = FlushMessages(mutex);
     CompareLogMessages(expected_log_messages, flush_result.messages);
 };
 
@@ -123,7 +124,8 @@ TEST_P(ChattyLogBufferTest, deduplication_overflow) {
             make_message(expired_per_chatty_message + 4, "test_tag", "normal"),
     };
     FixupMessages(&expected_log_messages);
-    auto flush_result = FlushMessages();
+    std::mutex mutex;
+    auto flush_result = FlushMessages(mutex);
     CompareLogMessages(expected_log_messages, flush_result.messages);
 }
 
@@ -186,7 +188,8 @@ TEST_P(ChattyLogBufferTest, deduplication_liblog) {
             make_message(20, 1234, 227),
     };
     FixupMessages(&expected_log_messages);
-    auto flush_result = FlushMessages();
+    std::mutex mutex;
+    auto flush_result = FlushMessages(mutex);
     CompareLogMessages(expected_log_messages, flush_result.messages);
 };
 

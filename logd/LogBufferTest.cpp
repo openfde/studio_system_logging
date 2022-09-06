@@ -175,6 +175,7 @@ void FixupMessages(std::vector<LogMessage>* messages) {
 }
 
 TEST_P(LogBufferTest, smoke) {
+    std::mutex mutex;
     std::vector<LogMessage> log_messages = {
             {{
                      .pid = 1,
@@ -189,7 +190,7 @@ TEST_P(LogBufferTest, smoke) {
     FixupMessages(&log_messages);
     LogMessages(log_messages);
 
-    auto flush_result = FlushMessages();
+    auto flush_result = FlushMessages(mutex);
     EXPECT_EQ(2ULL, flush_result.next_sequence);
     CompareLogMessages(log_messages, flush_result.messages);
 }
@@ -364,7 +365,8 @@ TEST_P(LogBufferTest, clear_logs) {
     CompareLogMessages(expected_log_messages, blocking_reader.read_log_messages());
 
     // Finally, Flush messages and ensure that only the 3 logs after the clear remain in the buffer.
-    auto flush_after_clear_result = FlushMessages();
+    std::mutex mutex;
+    auto flush_after_clear_result = FlushMessages(mutex);
     EXPECT_EQ(7ULL, flush_after_clear_result.next_sequence);
     CompareLogMessages(after_clear_messages, flush_after_clear_result.messages);
 }
@@ -413,7 +415,7 @@ TEST_P(LogBufferTest, tail100_blocking_1000total_then1000more) {
     while (retry_count--) {
         usleep(5000);
         auto lock = std::lock_guard{logd_lock};
-        if (blocking_reader.read_log_messages().size() == expected_log_messages.size()) {
+        if (blocking_reader.read_log_message_count() == expected_log_messages.size()) {
             CompareLogMessages(expected_log_messages, blocking_reader.read_log_messages());
             break;
         }
