@@ -52,6 +52,7 @@ class TestWriter : public LogWriter {
     TestWriter(std::vector<LogMessage>* msgs, bool* released)
         : LogWriter(0, true), msgs_(msgs), released_(released) {}
     bool Write(const logger_entry& entry, const char* message) override {
+        auto lock = std::lock_guard{logd_lock};
         msgs_->emplace_back(LogMessage{entry, std::string(message, entry.len), false});
         return true;
     }
@@ -135,7 +136,7 @@ class LogBufferTest : public testing::TestWithParam<std::string> {
             }
         }
 
-        std::vector<LogMessage> read_log_messages() const { return read_log_messages_; }
+        std::vector<LogMessage>& read_log_messages() { return read_log_messages_; }
 
         LogBufferTest& test_;
         std::vector<LogMessage> read_log_messages_;
