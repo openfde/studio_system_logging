@@ -101,6 +101,12 @@ cc_defaults {
             sanitize: {
                 address: false,
             },
+            shared: {
+                static_libs: ["libbase_for_liblog"],
+            },
+            static: {
+                whole_static_libs: ["libbase_for_liblog"],
+            },
         },
         android_arm: {
             // TODO: This is to work around b/24465209. Remove after root cause is fixed
