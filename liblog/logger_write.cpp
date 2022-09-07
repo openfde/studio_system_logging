@@ -52,6 +52,11 @@
 #include <windows.h>
 #endif
 
+#ifdef __ANDROID__
+#define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
+#include <sys/_system_properties.h>
+#endif
+
 using android::base::ErrnoRestorer;
 
 #define LOG_BUF_SIZE 1024
@@ -156,11 +161,24 @@ int32_t __android_log_get_minimum_priority() {
   return minimum_log_priority;
 }
 
+// Use file_logger when explicitly enabled or when logd is not available (ie non-Android)
+static bool use_file_logger() {
 #ifdef __ANDROID__
-static __android_logger_function logger_function = __android_log_logd_logger;
-#else
-static __android_logger_function logger_function = __android_log_stderr_logger;
+  char value[PROP_VALUE_MAX] = {};
+  return __system_property_get("ro.log.file_logger.enabled", value) > 0 && !strcmp(value, "1");
 #endif
+  return true;
+}
+
+static void file_logger(const struct __android_log_message* log_message);
+
+static __android_logger_function logger_function = []() {
+  if (use_file_logger()) {
+    return file_logger;
+  } else {
+    return __android_log_logd_logger;
+  }
+}();
 
 void __android_log_set_logger(__android_logger_function logger) {
   logger_function = logger;
@@ -243,7 +261,7 @@ static uint64_t GetThreadId() {
 #endif
 }
 
-void __android_log_stderr_logger(const struct __android_log_message* log_message) {
+static void filestream_logger(const struct __android_log_message* log_message, FILE* stream) {
   struct tm now;
   time_t t = time(nullptr);
 
@@ -265,14 +283,35 @@ void __android_log_stderr_logger(const struct __android_log_message* log_message
   uint64_t tid = GetThreadId();
 
   if (log_message->file != nullptr) {
-    fprintf(stderr, "%s %c %s %5d %5" PRIu64 " %s:%u] %s\n",
+    fprintf(stream, "%s %c %s %5d %5" PRIu64 " %s:%u] %s\n",
             log_message->tag ? log_message->tag : "nullptr", priority_char, timestamp, getpid(),
             tid, log_message->file, log_message->line, log_message->message);
   } else {
-    fprintf(stderr, "%s %c %s %5d %5" PRIu64 "] %s\n",
+    fprintf(stream, "%s %c %s %5d %5" PRIu64 "] %s\n",
             log_message->tag ? log_message->tag : "nullptr", priority_char, timestamp, getpid(),
             tid, log_message->message);
   }
+}
+
+static void file_logger(const struct __android_log_message* log_message) {
+  static FILE* stream = []() {
+#ifdef __ANDROID__
+    char path[PROP_VALUE_MAX] = {};
+    if (__system_property_get("ro.log.file_logger.path", path) > 0) {
+      FILE* f = fopen(path, "a");
+      if (f != nullptr) return f;
+      fprintf(stderr, "Waring. Cannot open %s for logging: (%s). Falling back to stderr", path,
+              strerror(errno));
+    }
+#endif
+    // defaults to stderr if the sysprop is not set or the file is not available
+    return stderr;
+  }();
+  filestream_logger(log_message, stream);
+}
+
+void __android_log_stderr_logger(const struct __android_log_message* log_message) {
+  filestream_logger(log_message, stderr);
 }
 
 void __android_log_logd_logger(const struct __android_log_message* log_message) {
