@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d04db09_11d4509c",
+        "filename": "logd/LogBufferTest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1452698
+      },
+      "writtenOn": "2022-09-07T07:52:42Z",
+      "side": 1,
+      "message": "We will try your suggestion about adding a missing lock_guard while taking the copy. Btw, the previous commit message and patch may be misleading, let me explain.\n\nWhen read_log_messages() is called, a copy of read_log_messages_ will be constructed which run in test main thread. \nIt will take much time to construct a copy of large Object read_log_messages_(64 KB), during which time the size of read_log_messages is dynamically increasing because logs are constantly being wrote to read_log_messages in another log reader thread. Code as follows：\nline 54 in system/logging/logd/LogBufferTest.h\n    bool Write(const logger_entry\u0026 entry, const char* message) override {\n        msgs_-\u003eemplace_back(LogMessage{entry, std::string(message, entry.len), false});\n        return true;\n    }\n\nThis means that read_log_messages_ is accessed on in two threads, but not guarded by lock.\n\nThere are two solutions in the provided patch:\n1.return a reference not a copy(line 138 in system/logging/logd/LogBufferTest.h). \nthis solution avoids memory allocation and data copies while log is appending to read_log_messages_ in another log reader thread. \n\n2.add a lock to guard read_log_messages_ \nthis solution avoids two threads(reader thread and test thread) accessing read_log_messages_ at the same time.",
+      "parentUuid": "1ca49664_6c300f2d",
+      "revId": "05e79ae3c0b854460fae0fec4b4fb4660d8261b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca7fd943_c32a39af",
         "filename": "logd/LogBufferTest.h",
         "patchSetId": 1
