@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e7fe6d_0838bdde",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-09-08T18:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd80cbc_e9720f2a",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd8fe5e_c3339dbd",
@@ -107,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1416cedf_904baf8e",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-09-08T18:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd8fe5e_c3339dbd",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf8b55ed_6425b94b",
@@ -120,6 +156,24 @@
       "writtenOn": "2022-09-08T17:20:00Z",
       "side": 1,
       "message": "should this try to go through the regular filestream_logger for consistency?",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62a918e_bd4846eb",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-09-08T18:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8b55ed_6425b94b",
       "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
