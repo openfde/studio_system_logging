@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ad9cca_c1e77447",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-08T17:20:00Z",
+      "side": 1,
+      "message": "gah, now cferris added the \"platform\" headers, we should really move these functions there!\n\nwait ... why aren\u0027t you using libbase for this? it doesn\u0027t look like you actually need the secret stuff?",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd8fe5e_c3339dbd",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-08T17:20:00Z",
+      "side": 1,
+      "message": "\"ae\"?",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8b55ed_6425b94b",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-08T17:20:00Z",
+      "side": 1,
+      "message": "should this try to go through the regular filestream_logger for consistency?",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
