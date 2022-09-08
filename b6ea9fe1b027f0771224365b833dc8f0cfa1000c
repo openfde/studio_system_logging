@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f39bd2_559c09b5",
+        "filename": "liblog/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-08T22:39:01Z",
+      "side": 1,
+      "message": "normally i\u0027d complain about unrelated cleanup, but this bugged me when i noticed it the other day, so \"thanks\" :-)",
+      "revId": "b6ea9fe1b027f0771224365b833dc8f0cfa1000c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
