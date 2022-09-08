@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "044d0a3a_32952b38",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-08T17:36:37Z",
+      "side": 1,
+      "message": "yeah, that\u0027s probably less bad. (add a comment to that effect in the build file though, to save the time of everyone who tries to \"clean it up\" :-) also: stop working and go to bed! :-) )",
+      "parentUuid": "f820f822_f1ded8af",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cd8fe5e_c3339dbd",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 1
