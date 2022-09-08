@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f820f822_f1ded8af",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-09-08T17:30:12Z",
+      "side": 1,
+      "message": "There\u0027s a dependency cycle. libbase is currently depending on liblog.\n\nThis can be solved by creating something like libbase.properties which has only the sysprop APIs and doesn\u0027t depend on liblog, and use it from liblog. Are you okay with this?",
+      "parentUuid": "02ad9cca_c1e77447",
+      "revId": "cc9fdcfdff9be54974b63e882c4a4876a14e5b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cd8fe5e_c3339dbd",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 1
