@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6806eeb2_1cdaf00f",
+        "filename": "liblog/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-09-10T23:39:26Z",
+      "side": 1,
+      "message": "Elliott, I found that this is not as easy as it looks. In Soong, static_libs are not transitively applied. As a result, with this CL, clients of liblog should depend on either libbase or libbase_for_liblog, otherwise they experience missing references during linking.\n\nI tried to work around this by replacing static_libs with whole_static_libs so that libbase_for_liblog actually becomes part of liblog. However, then duplicated symbols problem happened for a module that already depends on libbase and liblog; they see android::base::* symbols from both libbase and liblog.\n\nSee the many build failures that I experienced.\n\nI think I can\u0027t help but use the Bionic API. WDYT?",
+      "revId": "b488a92260073562a7997be966cc989bb0f0f104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
