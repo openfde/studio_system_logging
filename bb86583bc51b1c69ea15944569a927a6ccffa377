@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a28662_9a722607",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-13T15:30:44Z",
+      "side": 1,
+      "message": "you don\u0027t actually need this though, right? just the regular \u003csys/system_properties.h\u003e should be fine? (this \"secret\" header file is really just for the stuff _init_ needs to set up the property areas.)",
+      "revId": "bb86583bc51b1c69ea15944569a927a6ccffa377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa5f1cd_131a7ee4",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-13T15:30:44Z",
+      "side": 1,
+      "message": "you can still use ParseBool to make this consistent with libbase. ugh, you can\u0027t --- ParseBool isn\u0027t header-only.\n\ndo we need this second property anyway? just use !path.empty() as the sign we should use the file?",
+      "range": {
+        "startLine": 173,
+        "startChar": 76,
+        "endLine": 173,
+        "endChar": 82
+      },
+      "revId": "bb86583bc51b1c69ea15944569a927a6ccffa377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13981f5_f9bc5ed4",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-13T15:30:44Z",
+      "side": 1,
+      "message": "(note that we have \"\"s literals available now: https://en.cppreference.com/w/cpp/string/basic_string/operator%22%22s)",
+      "range": {
+        "startLine": 308,
+        "startChar": 28,
+        "endLine": 308,
+        "endChar": 41
+      },
+      "revId": "bb86583bc51b1c69ea15944569a927a6ccffa377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
