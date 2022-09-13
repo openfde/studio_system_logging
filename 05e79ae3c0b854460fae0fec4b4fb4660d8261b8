@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18ac0b9e_ae95449b",
+        "filename": "logd/LogBufferTest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-13T00:57:43Z",
+      "side": 1,
+      "message": "have a look at https://android-review.googlesource.com/c/platform/system/logging/+/2216202 --- does that kind of approach seem reasonable? reusing the global logd lock seems weird to me? (what i just upload seems a bit weird too; i\u0027m not sure the new mutex is in the right class, and i\u0027d like to get rid of the \"unused\" temporary mutexes for the single-threaded cases, but it feels like it might be easier to reason about. or am i missing something and we actually do need to use the global logd_mutex?)",
+      "parentUuid": "1d04db09_11d4509c",
+      "revId": "05e79ae3c0b854460fae0fec4b4fb4660d8261b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca7fd943_c32a39af",
         "filename": "logd/LogBufferTest.h",
         "patchSetId": 1
