@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896145b6_a050e9d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-19T21:31:01Z",
+      "side": 1,
+      "message": "not on any device i know of, no, because as far as i\u0027m aware -- and we\u0027ve been threatening to remove this for a couple of years now -- no-one\u0027s still using chatty. i\u0027ve expanded the commit message for clarity though.",
+      "parentUuid": "2eac6919_984cbfb0",
+      "revId": "a9f4a9a0a71b269ee35d54286ed937ad39c7fe13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "299ffb8c_1b189aef",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f565195_553e4ef6",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-19T21:31:01Z",
+      "side": 1,
+      "message": "yeah, i didn\u0027t really get the point either. removed.",
+      "parentUuid": "299ffb8c_1b189aef",
+      "range": {
+        "startLine": 239,
+        "startChar": 41,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "a9f4a9a0a71b269ee35d54286ed937ad39c7fe13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866f5aac_91e75f6f",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-19T21:22:21Z",
       "side": 1,
       "message": "Nit, I don\u0027t think you need the comma here.",
+      "range": {
+        "startLine": 254,
+        "startChar": 62,
+        "endLine": 254,
+        "endChar": 63
+      },
+      "revId": "a9f4a9a0a71b269ee35d54286ed937ad39c7fe13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019fed41_e6c9118c",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-09-19T21:31:01Z",
+      "side": 1,
+      "message": "done, and in the readme too.",
+      "parentUuid": "866f5aac_91e75f6f",
       "range": {
         "startLine": 254,
         "startChar": 62,
