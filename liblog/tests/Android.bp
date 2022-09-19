@@ -132,4 +132,7 @@ cc_test_host {
         "logprint_test.cpp",
     ],
     isolated: true,
+    test_options: {
+        tags: ["no-remote"],
+    },
 }
