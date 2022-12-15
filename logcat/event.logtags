@@ -95,6 +95,11 @@
 # Logged when the supplicant switches to a new state
 50023 wifi_supplicant_state_changed (supplicant_state|1|5)
 
+# A dummy entry for App data usage on mobile data
+# Log Format(screen_state and the app list with data usage info):
+#   screen_state, [(uid:tx_pkts,rx_pkts,tx_bytes,rx_bytes,radio_active_time,delta_radio_active_time,first_active_timestamp,last_active_timestamp),...]
+50500 md_app_data_usage
+
 # Database operation samples.
 # db: the filename of the database
 # sql: the executed query (without query args)
