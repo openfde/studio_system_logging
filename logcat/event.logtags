@@ -95,6 +95,9 @@
 # Logged when the supplicant switches to a new state
 50023 wifi_supplicant_state_changed (supplicant_state|1|5)
 
+# App data usage on mobile data
+50500 md_app_data_usage
+
 # Database operation samples.
 # db: the filename of the database
 # sql: the executed query (without query args)
