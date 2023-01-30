@@ -307,6 +307,7 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
         buf = cp;
 
         const char* b;
+        const char* c;
         if (((b = android::strnstr(cp, len, suspendStr))) &&
             (((b += strlen(suspendStr)) - cp) < len)) {
             len -= b - cp;
@@ -317,8 +318,8 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
             calculateCorrection(now, b, len);
         } else if (((b = android::strnstr(cp, len, healthdStr))) &&
                    (((b += strlen(healthdStr)) - cp) < len) &&
-                   ((b = android::strnstr(b, len -= b - cp, batteryStr))) &&
-                   (((b += strlen(batteryStr)) - cp) < len)) {
+                   ((c = android::strnstr(b, len -= b - cp, batteryStr))) &&
+                   (((c += strlen(batteryStr)) - b) < len)) {
             // NB: healthd is roughly 150us late, so we use it instead to
             //     trigger a check for ntp-induced or hardware clock drift.
             log_time real(CLOCK_REALTIME);
