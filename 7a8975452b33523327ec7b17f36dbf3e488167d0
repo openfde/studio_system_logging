@@ -16,6 +16,24 @@
       "message": "where\u0027s the code?\n\nif this is some pixel-only thing, i don\u0027t think it should go in here. you should just keep that as local config like other OEMs.",
       "revId": "7a8975452b33523327ec7b17f36dbf3e488167d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf34d30_590723d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1385399
+      },
+      "writtenOn": "2023-02-10T04:17:15Z",
+      "side": 1,
+      "message": "1. The source code is not added to codebase yet, and the related code will be added here: https://googleplex-android-review.git.corp.google.com/c/platform/vendor/google/tools/+/20768628/8/connectivity-monitor/src/com/google/android/connectivitymonitor/ADUMMonitor.java, line 211.\n\n2. It should be a pixel-only thing as you mentioned,\nand I have tried to add EventLogTags.logtags in vendor/google/tools/connectivity-monitor/src/com/google/android/connectivitymonitor and flash the full ROM I build in local,\nbut the tag name in event log is still a number(50500) NOT the tag name I defined(md_app_data_usage): https://screenshot.googleplex.com/5JR89vzfBd2h5n2.png\nand when I try to add the same definition in another existed EventLogTags.logtags file like frameworks/opt/telephony/src/java/com/android/internal/telephony/EventLogTags.logtags,\nit shows conflict error due to the id has been used: https://screenshot.googleplex.com/7R4xujYa4XmBDsV.png\nand only the definitions in frameworks/opt/telephony/src/java/com/android/internal/telephony/EventLogTags.logtags are updated to /system/etc/event-log-tags normally,\nDo you know how to add the definition for vendor/google/tools/connectivity-monitor properly?\nIs there any related restriction for the apps under vendor/ folder?",
+      "parentUuid": "94f0d4e0_3f6f793f",
+      "revId": "7a8975452b33523327ec7b17f36dbf3e488167d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
