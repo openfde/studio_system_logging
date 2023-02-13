@@ -34,6 +34,24 @@
       "parentUuid": "94f0d4e0_3f6f793f",
       "revId": "7a8975452b33523327ec7b17f36dbf3e488167d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406f9d85_4cc913b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-02-13T23:26:02Z",
+      "side": 1,
+      "message": "\u003e Is there any related restriction for the apps under vendor/ folder?\n\ni\u0027ve no idea, but it looks like there are other `.logtags` files under vendor, so you might be able to work it out from them.",
+      "parentUuid": "2bf34d30_590723d0",
+      "revId": "7a8975452b33523327ec7b17f36dbf3e488167d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
