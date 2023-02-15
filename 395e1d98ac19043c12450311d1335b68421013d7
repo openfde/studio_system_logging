@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1274921_236bc1b8",
+        "filename": "logcat/logpersist",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-02-15T16:00:19Z",
+      "side": 1,
+      "message": "move this log inside the next if?",
+      "revId": "395e1d98ac19043c12450311d1335b68421013d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
