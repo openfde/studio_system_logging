@@ -16,6 +16,24 @@
       "message": "move this log inside the next if?",
       "revId": "395e1d98ac19043c12450311d1335b68421013d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d11e73_1d40cc07",
+        "filename": "logcat/logpersist",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2023-02-15T16:10:17Z",
+      "side": 1,
+      "message": "Good point, it\u0027s a bit chatty.\n\nI\u0027ve left it there so people seeing the else branch can have an idea why the script wanted to kill the Settings app. But maybe I can extend that message to\n`\"WARNING: could not kill Settings application to pull in new values: am command not found\"`\nAnd then move the first log within the `if`. WDYT?",
+      "parentUuid": "f1274921_236bc1b8",
+      "revId": "395e1d98ac19043c12450311d1335b68421013d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
