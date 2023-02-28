@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0e87a9_e6ae7890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-02-28T20:00:43Z",
+      "side": 1,
+      "message": "Mostly nits, so +2 to fix or answer the questions.",
+      "revId": "beaade43de71b21fb26118b97fa3808fc94f7070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a9cdad_b304167c",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-02-28T20:00:43Z",
+      "side": 1,
+      "message": "Is this supposed to line up with the previous line? It seems like you were lining up the previous two.",
+      "range": {
+        "startLine": 295,
+        "startChar": 15,
+        "endLine": 295,
+        "endChar": 19
+      },
+      "revId": "beaade43de71b21fb26118b97fa3808fc94f7070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8eb64b_f3057c1b",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-02-28T20:00:43Z",
+      "side": 1,
+      "message": "This is kind of awkwardly worded. Would it be better as the comma separated list of \u003cuids\u003e?",
+      "range": {
+        "startLine": 354,
+        "startChar": 63,
+        "endLine": 354,
+        "endChar": 76
+      },
+      "revId": "beaade43de71b21fb26118b97fa3808fc94f7070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011a20e3_2021f155",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-02-28T20:00:43Z",
+      "side": 1,
+      "message": "Sorry to keep nit-picking, but I another awkward phrasing. Does this mean fields as separate messages?",
+      "range": {
+        "startLine": 388,
+        "startChar": 33,
+        "endLine": 388,
+        "endChar": 49
+      },
+      "revId": "beaade43de71b21fb26118b97fa3808fc94f7070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
