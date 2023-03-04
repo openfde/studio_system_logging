@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38eaa4a3_a6f75c5c",
+        "filename": "logd/integration_test/logd_integration_test.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-04T03:25:10Z",
+      "side": 1,
+      "message": "I don\u0027t think it runs in atest yet, but you can run the python script directly",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "e9a5be21eda8d7b6ddec9455e6516b8ac76d6035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
