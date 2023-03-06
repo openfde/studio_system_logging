@@ -22,6 +22,30 @@
       },
       "revId": "e9a5be21eda8d7b6ddec9455e6516b8ac76d6035",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e4107f_10d5723d",
+        "filename": "logd/integration_test/logd_integration_test.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-06T14:38:41Z",
+      "side": 1,
+      "message": "b/271827462",
+      "parentUuid": "38eaa4a3_a6f75c5c",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "e9a5be21eda8d7b6ddec9455e6516b8ac76d6035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
