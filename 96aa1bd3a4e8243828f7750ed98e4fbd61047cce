@@ -22,6 +22,30 @@
       },
       "revId": "96aa1bd3a4e8243828f7750ed98e4fbd61047cce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dfaf93_96c9ec1c",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-06T14:31:43Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/platform/hardware/interfaces/+/2472165",
+      "parentUuid": "9a519c20_5d440a7b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "96aa1bd3a4e8243828f7750ed98e4fbd61047cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
