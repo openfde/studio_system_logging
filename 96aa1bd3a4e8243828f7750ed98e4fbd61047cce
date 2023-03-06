@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a519c20_5d440a7b",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-06T14:06:05Z",
+      "side": 1,
+      "message": "This CL is fine, but I\u0027ll probably remove this HAL, because it doesn\u0027t actually seem to log reliably since I synced last. So, I need to add more processes.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "96aa1bd3a4e8243828f7750ed98e4fbd61047cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
