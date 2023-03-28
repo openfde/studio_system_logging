@@ -16,6 +16,24 @@
       "message": "This is still failing: \"statsd (435) should have logs\"\n\nBut the test itself looks fine (thus +2). We just haven\u0027t switched to use SYSTEM buffer for those native processes.",
       "revId": "8af64a218a98626fa5b5c78bf8b2581850832a3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b3d0b4_89d271ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-28T17:28:32Z",
+      "side": 1,
+      "message": "Yeah, I will switch this test to check only processes in SYSTEM buffers for now, so we have some coverage.",
+      "parentUuid": "f4064b85_f881101b",
+      "revId": "8af64a218a98626fa5b5c78bf8b2581850832a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
