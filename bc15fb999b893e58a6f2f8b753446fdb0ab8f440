@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2308dbfc_579a01bd",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-04-10T17:43:59Z",
+      "side": 1,
+      "message": "is this meaningful with `while True`?",
+      "revId": "bc15fb999b893e58a6f2f8b753446fdb0ab8f440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
