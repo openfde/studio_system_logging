@@ -16,6 +16,24 @@
       "message": "is this meaningful with `while True`?",
       "revId": "bc15fb999b893e58a6f2f8b753446fdb0ab8f440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81b43eb_dc2d1d3f",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-04-10T19:03:53Z",
+      "side": 1,
+      "message": "it used to be \u0027for line in output\u0027. Done.",
+      "parentUuid": "2308dbfc_579a01bd",
+      "revId": "bc15fb999b893e58a6f2f8b753446fdb0ab8f440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
