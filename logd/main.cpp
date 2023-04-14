@@ -74,10 +74,6 @@ using android::base::SetProperty;
 // allows debuggers, etc to be attached to logd at the very beginning, while still having init
 // handle the user, groups, capabilities, files, etc setup.
 static void DropPrivs(bool klogd, bool auditd) {
-    if (set_sched_policy(0, SP_BACKGROUND) < 0) {
-        PLOG(FATAL) << "failed to set background scheduling policy";
-    }
-
     if (!GetBoolProperty("ro.debuggable", false)) {
         if (prctl(PR_SET_DUMPABLE, 0) == -1) {
             PLOG(FATAL) << "failed to clear PR_SET_DUMPABLE";
@@ -290,6 +286,16 @@ int main(int argc, char* argv[]) {
     LogKlog* kl = nullptr;
     if (klogd) {
         kl = new LogKlog(log_buffer, fdDmesg, fdPmesg, al != nullptr, &log_statistics);
+    }
+
+
+    // set_sched_policy will trigger TaskProfiles Load profiles config. however, some configure may
+    // not available and print warning log to kernel. kernel has ratlimit of printk message, which
+    // make the write "logd.klogd: <signature>"  to /dev/kmsg as LogKlog enable indicator not work.
+    // move set_sched_policy here, make sure enable indicator works correctly.
+    // Since logging is for used debug, change here can make this debug feature more robust.
+    if (set_sched_policy(0, SP_BACKGROUND) < 0) {
+        PLOG(FATAL) << "failed to set background scheduling policy";
     }
 
     readDmesg(al, kl);
