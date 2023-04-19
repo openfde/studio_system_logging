@@ -33,6 +33,23 @@
       "message": "git push origin HEAD:refs/for/mirror-goog-studio-master-dev",
       "revId": "af614175d71df97fa61488abc2a4ff5442498e8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9c4633_1abd35b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2003560
+      },
+      "writtenOn": "2023-04-19T03:07:01Z",
+      "side": 1,
+      "message": "git push origin HEAD:refs/for/mirror-goog-studio-master-dev",
+      "revId": "af614175d71df97fa61488abc2a4ff5442498e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
