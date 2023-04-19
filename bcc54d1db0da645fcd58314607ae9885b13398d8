@@ -69,6 +69,24 @@
       "parentUuid": "f2d7fe53_f3242c9e",
       "revId": "bcc54d1db0da645fcd58314607ae9885b13398d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516b65e2_7a152358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-04-19T21:55:00Z",
+      "side": 1,
+      "message": "WDYT about `FrameworkCommand::registerCmd(unique_ptr\u003cCmd\u003e cmd)`?",
+      "parentUuid": "494e3847_6d2d7849",
+      "revId": "bcc54d1db0da645fcd58314607ae9885b13398d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
