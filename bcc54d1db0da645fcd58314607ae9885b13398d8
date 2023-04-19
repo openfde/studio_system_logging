@@ -16,6 +16,23 @@
       "message": "Fixing leaks due to usage of registerCmd API from FrameworkListener.",
       "revId": "bcc54d1db0da645fcd58314607ae9885b13398d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac9fdcf_bc85d6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-04-19T20:41:41Z",
+      "side": 1,
+      "message": "do we care? there\u0027s no actual leak here, is there? because all of this is kept alive permanently anyway?",
+      "revId": "bcc54d1db0da645fcd58314607ae9885b13398d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
