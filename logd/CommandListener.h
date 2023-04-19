@@ -47,12 +47,21 @@ class CommandListener : public FrameworkListener {
         int runCommand(SocketClient* c, int argc, char** argv);     \
                                                                     \
       private:                                                      \
-        LogBuffer* buf() const { return parent_->buf_; }            \
-        LogTags* tags() const { return parent_->tags_; }            \
-        PruneList* prune() const { return parent_->prune_; }        \
-        LogStatistics* stats() const { return parent_->stats_; }    \
+        LogBuffer* buf() const {                                    \
+            return parent_->buf_;                                   \
+        }                                                           \
+        LogTags* tags() const {                                     \
+            return parent_->tags_;                                  \
+        }                                                           \
+        PruneList* prune() const {                                  \
+            return parent_->prune_;                                 \
+        }                                                           \
+        LogStatistics* stats() const {                              \
+            return parent_->stats_;                                 \
+        }                                                           \
         CommandListener* parent_;                                   \
-    }
+    };                                                              \
+    std::unique_ptr<name##Cmd> m##name##Cmd
 
     LogCmd(Clear, clear);
     LogCmd(GetBufSize, getLogSize);

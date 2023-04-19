@@ -41,20 +41,24 @@
 
 #include "LogPermissions.h"
 
+#define RegisterCmd(name)                   \
+    m##name = std::make_unique<name>(this); \
+    registerCmd(m##name.get())
+
 CommandListener::CommandListener(LogBuffer* buf, LogTags* tags, PruneList* prune,
                                  LogStatistics* stats)
     : FrameworkListener(getLogSocket()), buf_(buf), tags_(tags), prune_(prune), stats_(stats) {
-    registerCmd(new ClearCmd(this));
-    registerCmd(new GetBufSizeCmd(this));
-    registerCmd(new SetBufSizeCmd(this));
-    registerCmd(new GetBufSizeReadableCmd(this));
-    registerCmd(new GetBufSizeUsedCmd(this));
-    registerCmd(new GetStatisticsCmd(this));
-    registerCmd(new SetPruneListCmd(this));
-    registerCmd(new GetPruneListCmd(this));
-    registerCmd(new GetEventTagCmd(this));
-    registerCmd(new ReinitCmd(this));
-    registerCmd(new ExitCmd(this));
+    RegisterCmd(ClearCmd);
+    RegisterCmd(GetBufSizeCmd);
+    RegisterCmd(SetBufSizeCmd);
+    RegisterCmd(GetBufSizeReadableCmd);
+    RegisterCmd(GetBufSizeUsedCmd);
+    RegisterCmd(GetStatisticsCmd);
+    RegisterCmd(SetPruneListCmd);
+    RegisterCmd(GetPruneListCmd);
+    RegisterCmd(GetEventTagCmd);
+    RegisterCmd(ReinitCmd);
+    RegisterCmd(ExitCmd);
 }
 
 static void setname() {
