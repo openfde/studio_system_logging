@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0484a3d4_425419f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-04-19T20:38:35Z",
+      "side": 1,
+      "message": "Fixing leaks due to usage of registerCmd API from FrameworkListener.",
+      "revId": "bcc54d1db0da645fcd58314607ae9885b13398d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
