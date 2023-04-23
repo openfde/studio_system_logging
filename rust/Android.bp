@@ -12,6 +12,7 @@ rust_library {
         "liblog_rust",
     ],
     vendor_available: true,
+    product_available: true,
     target: {
         android: {
             rustlibs: [
@@ -21,6 +22,7 @@ rust_library {
     },
     apex_available: [
         "//apex_available:platform",
+        "//apex_available:anyapex",
         "com.android.uwb",
     ],
     min_sdk_version: "29",
