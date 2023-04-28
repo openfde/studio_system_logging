@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f27d860_422862d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1069898
+      },
+      "writtenOn": "2023-04-28T18:03:05Z",
+      "side": 1,
+      "message": "PTAL, cherry-picking to android13-tests-dev",
+      "revId": "548e0e15702672e84c33fe7ba4badf2db809de0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
