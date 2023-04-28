@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e39d61313831bc6bdf5ac4f01c728ed769edc172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e667f428_e6540830",
+        "filename": "logd/device_test_config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-04-28T15:24:53Z",
+      "side": 1,
+      "message": "for such devices, CTS is run N times, right, so we\u0027ll still run the tests for the native ABIs?",
+      "revId": "e39d61313831bc6bdf5ac4f01c728ed769edc172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
