@@ -33,6 +33,24 @@
       "message": "for such devices, CTS is run N times, right, so we\u0027ll still run the tests for the native ABIs?",
       "revId": "e39d61313831bc6bdf5ac4f01c728ed769edc172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8872852_672197bd",
+        "filename": "logd/device_test_config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1069898
+      },
+      "writtenOn": "2023-04-28T17:25:15Z",
+      "side": 1,
+      "message": "Right. Most x86 chromebooks support 4 ABIs: x86_32/64 and arm32/64. After this change arm32/64 will be skipped on such devices, while native x86_32/64 will still be tested.",
+      "parentUuid": "e667f428_e6540830",
+      "revId": "e39d61313831bc6bdf5ac4f01c728ed769edc172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
