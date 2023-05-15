@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03ec9ad_cb67fede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2023-05-15T18:17:50Z",
+      "side": 1,
+      "message": "The CL description is not clear. Please make it more clear. For example, what does \"then this module can never be enabled\" mean? Does \"never enabled\" refer to logging or to something else? How does \"never enabled\" connect to the rest of the CL description?",
+      "revId": "36ccf35ad0f511beabbff5ae1b5701d7538f6118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
