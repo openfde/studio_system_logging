@@ -16,6 +16,52 @@
       "message": "The CL description is not clear. Please make it more clear. For example, what does \"then this module can never be enabled\" mean? Does \"never enabled\" refer to logging or to something else? How does \"never enabled\" connect to the rest of the CL description?",
       "revId": "36ccf35ad0f511beabbff5ae1b5701d7538f6118",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2e23bc_f63ffc5b",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-05-15T20:07:49Z",
+      "side": 1,
+      "message": "why?\n\nin particular:\n1. why isn\u0027t _that_ the bug here?\n2. if that\u0027s actually expected, is the bug that set_sched_policy() is logging when it shouldn\u0027t?",
+      "range": {
+        "startLine": 292,
+        "startChar": 72,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "36ccf35ad0f511beabbff5ae1b5701d7538f6118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8defde65_2fc30f3b",
+        "filename": "logd/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-05-15T20:07:49Z",
+      "side": 1,
+      "message": "does this need to happen before other threads are started?",
+      "range": {
+        "startLine": 297,
+        "startChar": 8,
+        "endLine": 297,
+        "endChar": 24
+      },
+      "revId": "36ccf35ad0f511beabbff5ae1b5701d7538f6118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
