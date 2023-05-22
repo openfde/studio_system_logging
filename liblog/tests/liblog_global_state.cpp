@@ -159,7 +159,17 @@ static std::string UniqueLogTag() {
   return tag;
 }
 
+static void InitGlobalLogTagProperty() {
+  auto global_log_tag_property = std::string("log.tag");
+  ASSERT_TRUE(android::base::SetProperty(global_log_tag_property, ""));
+
+  auto global_persist_log_tag_property = std::string("persist.log.tag");
+  ASSERT_TRUE(android::base::SetProperty(global_persist_log_tag_property, ""));
+}
+
 TEST(liblog_global_state, is_loggable_both_default) {
+  InitGlobalLogTagProperty();
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -167,6 +177,8 @@ TEST(liblog_global_state, is_loggable_both_default) {
 }
 
 TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
+  InitGlobalLogTagProperty();
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -195,6 +207,8 @@ TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
 
 TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 #ifdef __ANDROID__
+  InitGlobalLogTagProperty();
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -219,6 +233,8 @@ TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 
 TEST(liblog_global_state, is_loggable_both_set) {
 #ifdef __ANDROID__
+  InitGlobalLogTagProperty();
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
