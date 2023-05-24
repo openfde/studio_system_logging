@@ -16,6 +16,24 @@
       "message": "this should probably remember the current values and reset them after the test. (though that\u0027s a bit tricky if multiple tests are being run concurrently, since this is a global.)",
       "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93244933_ea6651be",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-05-24T08:37:00Z",
+      "side": 1,
+      "message": "I try to remember the current values and restore values after testing, but it is not possible because testcases run in multi process.\n\nI don\u0027t think there is any need to restore the values becasue the changed value does not affect other test cases.",
+      "parentUuid": "e0ee0772_68f2b094",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
