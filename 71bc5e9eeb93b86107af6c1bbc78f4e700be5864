@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b004cf_3fa2a59d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-05-26T22:29:28Z",
+      "side": 1,
+      "message": "yeah, i\u0027m not sure there\u0027s a way to mark a _subset_ of tests of \"don\u0027t run these in parallel\", but we could just use `isolated: false` for the whole cc_test? (or break out the ones that can\u0027t run in parallel into their own cc_test?)",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ee0772_68f2b094",
         "filename": "liblog/tests/liblog_global_state.cpp",
         "patchSetId": 1
