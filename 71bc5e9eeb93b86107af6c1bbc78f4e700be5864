@@ -86,6 +86,24 @@
       "message": "how about saving the values of the properties, and restoring them once the test was executed ?",
       "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce43e7e_301da9b0",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-05-26T08:12:46Z",
+      "side": 1,
+      "message": "It is not possible because testcases run in multi process.\nThis issue have a dependency with 4 testcases.\nfor example)\nTC1: run - remember value - init value - testing\nTC2: run - remember value (its value is empty) - init value - testing\nTC3: run - remember value (its value is empty)\nTC1: restore value - exit\nTC3: testing -\u003e fail\nTC2: restore value with empyt - exit\n\nSo I made a workaround code to sync each testcase.\nworkaround using properties to set status of each testcase.\nIt is working well, but it is complex and have many modification.",
+      "parentUuid": "3a094c80_de34fa49",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
