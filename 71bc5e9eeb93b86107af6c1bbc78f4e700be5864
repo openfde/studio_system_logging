@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a446bb2_6c50fd67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664563
+      },
+      "writtenOn": "2023-05-26T07:59:40Z",
+      "side": 1,
+      "message": "Proposing 2 approaches to deal with persist.log.tag value in the is_loggable tests, see comment \nhttps://android-review.googlesource.com/c/platform/system/logging/+/2598328/comment/e0ee0772_68f2b094/",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ee0772_68f2b094",
@@ -32,6 +49,41 @@
       "side": 1,
       "message": "I try to remember the current values and restore values after testing, but it is not possible because testcases run in multi process.\n\nI don\u0027t think there is any need to restore the values becasue the changed value does not affect other test cases.",
       "parentUuid": "e0ee0772_68f2b094",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a8a06b_70f498ef",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1664563
+      },
+      "writtenOn": "2023-05-26T07:59:40Z",
+      "side": 1,
+      "message": "I see 2 ways to deal with the problem we have (there might be others though...): \nfirst option : \nmake the test aware of persist.log.tag and skip known-to-fail cases. \n\u003e\u003echeck persist.log.tag value during test, and bypass all the tests that are checking that log level under test is lower than the value set in persist.log.tag (or adapt the expected result based on persist.log.tag value)\nfor example I think something like below could work:\n\nint is_log_expected(int loglevel, int default)\n    if persist.log.tag \u003d\u003d \"\"\n        return default\n    else\n        //get log level associated with persist.log.tag and compare with the requested one\n        return (persist_log_tag_loglevel \u003e loglevel ) ? 1 : 0;\n \n  EXPECT_EQ(ANDROID_LOG_DEBUG, __android_log_set_minimum_priority(ANDROID_LOG_WARN));\n  EXPECT_EQ(is_log_expected(ANDROID_LOG_WARN, 0), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));\n  EXPECT_EQ(is_log_expected(ANDROID_LOG_WARN, 0), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));\n  EXPECT_EQ(is_log_expected(ANDROID_LOG_WARN, 1) , __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));\n\nsecond option : pursue saving persist.log.tag and have it deal with the concurrent test case. For this we would need 3 global variables : \n* one to remember the previous value of persist.log.tag\n* one to determine if the value was already saved or not\n* one to determine if there\u0027s a test on going\nthe logic needs to be added in all the test cases that assume a value in persist.log.tag\n\n\nthen the logic would be\n\ntests_on_going \u003d 0\nalready_saved \u003d false\n\n\u003e\u003eat each test startup:\n\nif(!already_saved)\n    saved_value \u003d persist.log.tag\n    already_saved \u003d true\n    tests_on_going ++\n    \n\u003e\u003eat each test tear down\nif (tests_on_going-- \u003d\u003d 0)\n    persist.log.tag \u003d saved_value\n    already_saved \u003d false",
+      "parentUuid": "93244933_ea6651be",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a094c80_de34fa49",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1664563
+      },
+      "writtenOn": "2023-05-26T07:59:40Z",
+      "side": 1,
+      "message": "how about saving the values of the properties, and restoring them once the test was executed ?",
       "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
