@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f0ee76e_2201c38a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-05-27T03:56:13Z",
+      "side": 1,
+      "message": "I tested with isolated:false, it makes most testcase inoperable.",
+      "parentUuid": "42b004cf_3fa2a59d",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ee0772_68f2b094",
         "filename": "liblog/tests/liblog_global_state.cpp",
         "patchSetId": 1
