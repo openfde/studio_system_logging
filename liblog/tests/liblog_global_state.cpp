@@ -159,57 +159,104 @@ static std::string UniqueLogTag() {
   return tag;
 }
 
+#define BOOLEAN_TRUE 0xFF
+#define BOOLEAN_FALSE 0xFE
+
+static int log_priority(char value) {
+  switch (toupper(value)) {
+    case 'V': return ANDROID_LOG_VERBOSE;
+    case 'D': return ANDROID_LOG_DEBUG;
+    case 'I': return ANDROID_LOG_INFO;
+    case 'W': return ANDROID_LOG_WARN;
+    case 'E': return ANDROID_LOG_ERROR;
+    case 'F': /* FALLTHRU */ /* Not officially supported */
+    case 'A': return ANDROID_LOG_FATAL;
+    case BOOLEAN_FALSE: /* FALLTHRU */ /* Not Officially supported */
+    case 'S': return ANDROID_LOG_SILENT;
+  }
+  return -1;
+}
+
+static int is_log_expected(int expected_loggable, int priority, int expected_minimum_priority, int expected_tag_priority = -1) {
+  if (expected_tag_priority < 0) {
+    auto global_log_tag_value = android::base::GetProperty("log.tag", "");
+    auto global_persist_log_tag_value = android::base::GetProperty("persist.log.tag", "");
+
+    int global_priority = -1;
+    if (!global_persist_log_tag_value.empty()) {
+      global_priority = log_priority(static_cast<char>(global_persist_log_tag_value.c_str()[0]));
+    } else {
+        if (!global_log_tag_value.empty()) {
+            global_priority = log_priority(static_cast<char>(global_log_tag_value.c_str()[0]));
+        }
+    }
+
+    if (global_priority < 0) {
+      return expected_loggable;
+    } else {
+      if (expected_minimum_priority != ANDROID_LOG_DEFAULT) {
+        int prio = (global_priority <= expected_minimum_priority) ? global_priority : expected_minimum_priority;
+        return (prio <= priority) ? 1 : 0;
+      } else {
+        return (global_priority <= priority) ? 1 : 0;
+      }
+    }
+  } else {
+    return expected_loggable;
+  }
+}
+
 TEST(liblog_global_state, is_loggable_both_default) {
   auto tag = UniqueLogTag();
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
 TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
   auto tag = UniqueLogTag();
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   EXPECT_EQ(ANDROID_LOG_DEFAULT, __android_log_set_minimum_priority(ANDROID_LOG_DEBUG));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   EXPECT_EQ(ANDROID_LOG_DEBUG, __android_log_set_minimum_priority(ANDROID_LOG_WARN));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_INFO, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   EXPECT_EQ(android::base::WARNING, android::base::SetMinimumLogSeverity(android::base::DEBUG));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   EXPECT_EQ(android::base::DEBUG, android::base::SetMinimumLogSeverity(android::base::WARNING));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_INFO, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
 TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 #ifdef __ANDROID__
   auto tag = UniqueLogTag();
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   auto log_tag_property = std::string("log.tag.") + tag;
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, "d"));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, "w"));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, ""));
 #else
@@ -220,9 +267,9 @@ TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 TEST(liblog_global_state, is_loggable_both_set) {
 #ifdef __ANDROID__
   auto tag = UniqueLogTag();
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEFAULT), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   // When both a tag and a minimum priority are set, we use the lower value of the two.
 
@@ -230,27 +277,27 @@ TEST(liblog_global_state, is_loggable_both_set) {
   auto log_tag_property = std::string("log.tag.") + tag;
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, "w"));
   EXPECT_EQ(ANDROID_LOG_DEFAULT, __android_log_set_minimum_priority(ANDROID_LOG_DEBUG));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   // tag = warning, minimum_priority = warning, expect 'warning'
   EXPECT_EQ(ANDROID_LOG_DEBUG, __android_log_set_minimum_priority(ANDROID_LOG_WARN));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(0, ANDROID_LOG_INFO, ANDROID_LOG_WARN, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_WARN, ANDROID_LOG_WARN), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   // tag = debug, minimum_priority = warning, expect 'debug'
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, "d"));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   // tag = debug, minimum_priority = debug, expect 'debug'
   EXPECT_EQ(ANDROID_LOG_WARN, __android_log_set_minimum_priority(ANDROID_LOG_DEBUG));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
-  EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_INFO, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
+  EXPECT_EQ(is_log_expected(1, ANDROID_LOG_WARN, ANDROID_LOG_DEBUG, ANDROID_LOG_DEBUG), __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 
   ASSERT_TRUE(android::base::SetProperty(log_tag_property, ""));
 #else
