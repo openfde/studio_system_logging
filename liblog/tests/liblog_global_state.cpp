@@ -23,7 +23,88 @@
 
 #include <gtest/gtest.h>
 
-TEST(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
+class liblog_global_state : public testing::Test {
+  private:
+    const int MAX_RETRY_COUNT = 5;
+    const int MAX_COUNT_OF_LOGLEVEL_TESTCASE = 10;
+
+    int testcase_index = -1;
+
+    std::string global_log_tag_value = "";
+    std::string global_persist_log_tag_value = "";
+
+    const std::string global_log_testcase_property = "log.global_state_test.";
+    const std::string global_log_tag_property = "log.tag";
+    const std::string global_persist_log_tag_property = "persist.log.tag";
+
+  protected:
+    void SetUp() override {
+    }
+
+    void TearDown() override {
+        RestoreGlobalLogTagProperty();
+    }
+
+    std::string UniqueLogTag() {
+      std::string tag = LOG_TAG;
+      tag += "-" + std::to_string(getpid());
+      return tag;
+    }
+
+    void InitGlobalLogTagProperty(int index) {
+      testcase_index = index;
+      ASSERT_GE(testcase_index, 0);
+
+      std::string log_testcase_property(global_log_testcase_property + std::to_string(testcase_index));
+      ASSERT_TRUE(android::base::SetProperty(log_testcase_property, "true"));
+
+      global_log_tag_value = android::base::GetProperty(global_log_tag_property, "");
+      global_persist_log_tag_value = android::base::GetProperty(global_persist_log_tag_property, "");
+
+      ASSERT_TRUE(android::base::SetProperty(global_log_tag_property, ""));
+      ASSERT_TRUE(android::base::SetProperty(global_persist_log_tag_property, ""));
+    }
+
+    void RestoreGlobalLogTagProperty() {
+      if (0 <= testcase_index) {
+        std::string log_testcase_property(global_log_testcase_property + std::to_string(testcase_index));
+        ASSERT_TRUE(android::base::SetProperty(log_testcase_property, ""));
+
+        if ((!global_log_tag_value.empty()) || (!global_persist_log_tag_value.empty())) {
+          // Wait for the marking of other testcase to complete
+          sleep(1);
+
+          int retry = 0;
+          while(retry++ < MAX_RETRY_COUNT) {
+            bool completed = true;
+            for (int i=0; i<MAX_COUNT_OF_LOGLEVEL_TESTCASE; i++) {
+              std::string testcase_property(global_log_testcase_property + std::to_string(i));
+              std::string testcase_value = android::base::GetProperty(testcase_property, "");
+              if (testcase_value == "true") {
+                completed = false;
+              }
+            }
+
+            if (completed) {
+              break;
+            } else {
+              sleep(1);
+            }
+          }
+        }
+
+        if (!global_log_tag_value.empty()) {
+          ASSERT_TRUE(android::base::SetProperty(global_log_tag_property, global_log_tag_value));
+        }
+
+        if (!global_persist_log_tag_value.empty()) {
+          ASSERT_TRUE(android::base::SetProperty(global_persist_log_tag_property, global_persist_log_tag_value));
+        }
+      }
+    }
+};
+
+TEST_F(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
   using namespace android::base;
   bool message_seen = false;
   LogSeverity expected_severity = WARNING;
@@ -49,7 +130,7 @@ TEST(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, libbase_logs_with_liblog_set_logger) {
+TEST_F(liblog_global_state, libbase_logs_with_liblog_set_logger) {
   using namespace android::base;
   // These must be static since they're used by the liblog logger function, which only accepts
   // lambdas without captures.  The items used by the libbase logger are explicitly not static, to
@@ -77,7 +158,7 @@ TEST(liblog_global_state, libbase_logs_with_liblog_set_logger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
+TEST_F(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
   using namespace android::base;
   bool message_seen = false;
   std::string expected_message = "libbase test message";
@@ -100,7 +181,7 @@ TEST(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
   message_seen = false;
 }
 
-TEST(liblog_global_state, liblog_logs_with_liblog_set_logger) {
+TEST_F(liblog_global_state, liblog_logs_with_liblog_set_logger) {
   using namespace android::base;
   // These must be static since they're used by the liblog logger function, which only accepts
   // lambdas without captures.  The items used by the libbase logger are explicitly not static, to
@@ -127,7 +208,7 @@ TEST(liblog_global_state, liblog_logs_with_liblog_set_logger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, SetAborter_with_liblog) {
+TEST_F(liblog_global_state, SetAborter_with_liblog) {
   using namespace android::base;
 
   std::string expected_message = "libbase test message";
@@ -153,20 +234,18 @@ TEST(liblog_global_state, SetAborter_with_liblog) {
   message_seen = false;
 }
 
-static std::string UniqueLogTag() {
-  std::string tag = LOG_TAG;
-  tag += "-" + std::to_string(getpid());
-  return tag;
-}
+TEST_F(liblog_global_state, is_loggable_both_default) {
+  InitGlobalLogTagProperty(0);
 
-TEST(liblog_global_state, is_loggable_both_default) {
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
-TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
+TEST_F(liblog_global_state, is_loggable_minimum_log_priority_only) {
+  InitGlobalLogTagProperty(1);
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -193,8 +272,10 @@ TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
-TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
+TEST_F(liblog_global_state, is_loggable_tag_log_priority_only) {
 #ifdef __ANDROID__
+  InitGlobalLogTagProperty(2);
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -217,8 +298,10 @@ TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 #endif
 }
 
-TEST(liblog_global_state, is_loggable_both_set) {
+TEST_F(liblog_global_state, is_loggable_both_set) {
 #ifdef __ANDROID__
+  InitGlobalLogTagProperty(3);
+
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
