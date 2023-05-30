@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4818ff6_77be8486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-05-30T08:17:36Z",
+      "side": 1,
+      "message": "I add new patch\nPlease check https://android-review.googlesource.com/c/platform/system/logging/+/2606706.\n\nand https://android-review.googlesource.com/c/platform/system/logging/+/2606707",
+      "parentUuid": "6f0ee76e_2201c38a",
+      "revId": "71bc5e9eeb93b86107af6c1bbc78f4e700be5864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ee0772_68f2b094",
         "filename": "liblog/tests/liblog_global_state.cpp",
         "patchSetId": 1
