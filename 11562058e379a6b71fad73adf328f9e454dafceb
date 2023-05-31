@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984c93be_2dec1cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664563
+      },
+      "writtenOn": "2023-05-31T07:55:09Z",
+      "side": 1,
+      "message": "Agree with the proposal to adjust the expected result values to determine if the test is pass or not.",
+      "revId": "11562058e379a6b71fad73adf328f9e454dafceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69006453_50b86441",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1664563
+      },
+      "writtenOn": "2023-05-31T07:55:09Z",
+      "side": 1,
+      "message": "exoected_tag_priority typo",
+      "revId": "11562058e379a6b71fad73adf328f9e454dafceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
