@@ -51,6 +51,24 @@
       "parentUuid": "69006453_50b86441",
       "revId": "11562058e379a6b71fad73adf328f9e454dafceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26389207_8968c73a",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2009436
+      },
+      "writtenOn": "2023-06-01T01:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae97d75_605c2913",
+      "revId": "11562058e379a6b71fad73adf328f9e454dafceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
