@@ -27,10 +27,15 @@ fn security_log_enabled() -> bool {
     }
 }
 
+/// A struct representing that liblog call returned an error. No details are provided.
+#[derive(Clone, Copy)]
+pub struct LogContextError;
+
 /// Event log context.
 pub struct LogContext {
     ctx: log_bindgen::android_log_context,
-    log_type: log_bindgen::log_id
+    log_type: log_bindgen::log_id,
+    last_error: Option<LogContextError>,
 }
 
 /// Log context is essentially a buffer with some associated state. All data that is appended to
@@ -47,37 +52,86 @@ impl LogContext {
         // The method returns a pointer that is stored and always freed exactly once via Drop below.
         let ctx = unsafe { log_bindgen::create_android_logger(tag) };
         if !ctx.is_null() {
-            Some(LogContext{ ctx, log_type })
+            Some(LogContext{ ctx, log_type, last_error: None })
         } else {
             None
         }
     }
 
+    fn store_failure(&mut self, status: i32) {
+        if status != 0 {
+            self.last_error = Some(LogContextError)
+        }
+    }
+
     /// Appends an i32 to the context.
-    pub fn append_i32(self, data: i32) -> Self {
+    pub fn append_i32(mut self, data: i32) -> Self {
         // This will only be called on a non-null pointer returned from create_android_logger
         // previously, so should be safe.
-        unsafe { log_bindgen::android_log_write_int32(self.ctx, data) };
+        self.store_failure(unsafe { log_bindgen::android_log_write_int32(self.ctx, data) });
+        self
+    }
+
+    /// Appends an i64 to the context.
+    pub fn append_i64(mut self, data: i64) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.store_failure(unsafe { log_bindgen::android_log_write_int64(self.ctx, data) });
+        self
+    }
+
+    /// Appends an f32 to the context.
+    pub fn append_f32(mut self, data: f32) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.store_failure(unsafe { log_bindgen::android_log_write_float32(self.ctx, data) });
         self
     }
 
     /// Append a string to the context.
-    pub fn append_str(self, data: &str) -> Self {
+    pub fn append_str(mut self, data: &str) -> Self {
         // This will only be called on a non-null pointer returned from create_android_logger
         // previously, and the function will only read data.len() characters from the str, the
         // pointer itself won't be stored, so should be safe.
-        unsafe {
+        self.store_failure(unsafe {
             log_bindgen::android_log_write_string8_len(
                 self.ctx, data.as_ptr() as *const c_char, data.len())
-        };
+        });
         self
     }
 
-    /// Writes the context to a given buffer type and consumes the context.
-    pub fn write(self) {
+    /// Begin a sublist of values.
+    pub fn begin_list(mut self) -> Self {
         // This will only be called on a non-null pointer returned from create_android_logger
         // previously, so should be safe.
-        unsafe { log_bindgen::android_log_write_list(self.ctx, self.log_type) };
+        self.store_failure(unsafe { log_bindgen::android_log_write_list_begin(self.ctx) });
+        self
+    }
+
+    /// End a sublist of values.
+    pub fn end_list(mut self) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.store_failure(unsafe { log_bindgen::android_log_write_list_end(self.ctx) });
+        self
+    }
+
+    /// Writes the context to a given buffer type and consumes the context. Ignores any errors.
+    pub fn write(self) {
+        let _result = self.try_write();
+    }
+
+    /// Writes the context to a given buffer type and consumes the context.
+    /// Returns an error if constructing the message or sending it failed.
+    pub fn try_write(mut self) -> Result<(), LogContextError> {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.store_failure(unsafe { log_bindgen::android_log_write_list(self.ctx, self.log_type) });
+        if let Some(error) = self.last_error {
+            Err(error)
+        } else {
+            Ok(())
+        }
     }
 }
 
