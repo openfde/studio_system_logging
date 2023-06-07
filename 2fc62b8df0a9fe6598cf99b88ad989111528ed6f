@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1046dead_3235225a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009465
+      },
+      "writtenOn": "2023-06-07T10:42:42Z",
+      "side": 1,
+      "message": "This looks like two changes in one - adding errors and adding the new types. Introducing status processing to me actually looks like more nontrivial change, that maybe should have unit tests, though I am not sure if it is possible to test this class.",
+      "revId": "2fc62b8df0a9fe6598cf99b88ad989111528ed6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a594c996_26f412c0",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2009465
+      },
+      "writtenOn": "2023-06-07T10:42:42Z",
+      "side": 1,
+      "message": "Missing function comment.\nI think the function name is slightly misleading. It implies that what it receives has already failed but actually it checks the status and maybe sets the error. Maybe `check_status`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "2fc62b8df0a9fe6598cf99b88ad989111528ed6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
