@@ -22,6 +22,30 @@
       },
       "revId": "33c080d4703320699141c504874f58b1adefd789",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b1b7b9_4fb6d8b2",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-06-07T17:29:40Z",
+      "side": 1,
+      "message": "See b/155922578, Android S bug where there was actually missing logs, due to other bugs, not due to logs dropping off. There was never test coverage added for that case, and that\u0027s why I originally added these tests here.",
+      "parentUuid": "3f2424a2_b55d3744",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "33c080d4703320699141c504874f58b1adefd789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
