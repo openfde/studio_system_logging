@@ -72,6 +72,22 @@ impl LogContext {
         self
     }
 
+    /// Appends an i64 to the context.
+    pub fn append_i64(mut self, data: i64) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.update_last_error(unsafe { log_bindgen::android_log_write_int64(self.ctx, data) });
+        self
+    }
+
+    /// Appends an f32 to the context.
+    pub fn append_f32(mut self, data: f32) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.update_last_error(unsafe { log_bindgen::android_log_write_float32(self.ctx, data) });
+        self
+    }
+
     /// Append a string to the context.
     pub fn append_str(mut self, data: &str) -> Self {
         // This will only be called on a non-null pointer returned from create_android_logger
@@ -84,6 +100,22 @@ impl LogContext {
                 data.len(),
             )
         });
+        self
+    }
+
+    /// Begin a sublist of values.
+    pub fn begin_list(mut self) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.update_last_error(unsafe { log_bindgen::android_log_write_list_begin(self.ctx) });
+        self
+    }
+
+    /// End a sublist of values.
+    pub fn end_list(mut self) -> Self {
+        // This will only be called on a non-null pointer returned from create_android_logger
+        // previously, so should be safe.
+        self.update_last_error(unsafe { log_bindgen::android_log_write_list_end(self.ctx) });
         self
     }
 
