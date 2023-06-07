@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba355cf9_401d8e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-06-07T14:18:01Z",
+      "side": 1,
+      "message": "Good point, I extracted aosp/2617613 for the errors change.\n\nI\u0027d greatly appreciate suggestions how to test this. Conditionally import `log_bindgen` and create mocks?",
+      "parentUuid": "1046dead_3235225a",
+      "revId": "2fc62b8df0a9fe6598cf99b88ad989111528ed6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a594c996_26f412c0",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-07T10:42:42Z",
       "side": 1,
       "message": "Missing function comment.\nI think the function name is slightly misleading. It implies that what it receives has already failed but actually it checks the status and maybe sets the error. Maybe `check_status`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "2fc62b8df0a9fe6598cf99b88ad989111528ed6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb0a515_14d92b74",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-06-07T14:18:01Z",
+      "side": 1,
+      "message": "`check_status` sounds like an immutable operation to me, so I renamed it to `update_last_error` instead (see aosp/2617613).",
+      "parentUuid": "a594c996_26f412c0",
       "range": {
         "startLine": 59,
         "startChar": 7,
