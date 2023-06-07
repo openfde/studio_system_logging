@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2424a2_b55d3744",
+        "filename": "logd/integration_test/logd_integration_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-06-07T17:23:07Z",
+      "side": 1,
+      "message": "Are these test cases helpful, or have we seen them catch problems?\n\nSeems like vendor.ir-default should be able to add logging if it wants to, and if zygote has no logs I imagine there is a bigger problem that would be caught by something else.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "33c080d4703320699141c504874f58b1adefd789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
