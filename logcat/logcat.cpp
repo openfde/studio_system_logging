@@ -57,6 +57,9 @@
 #include <private/android_logger.h>
 #include <processgroup/sched_policy.h>
 #include <system/thread_defs.h>
+#include "logcat.pb.h"
+
+using com::android::logcat::proto::LogCatEntryProto;
 
 #define DEFAULT_MAX_ROTATED_LOGS 4
 
@@ -68,6 +71,10 @@ using android::base::StringPrintf;
 using android::base::WaitForProperty;
 using android::base::WriteFully;
 
+namespace {
+enum OutputType { TEXT, BINARY, PROTO };
+}
+
 class Logcat {
   public:
     int Run(int argc, char** argv);
@@ -75,6 +82,7 @@ class Logcat {
   private:
     void RotateLogs();
     void ProcessBuffer(struct log_msg* buf);
+    uint64_t PrintToProto(const AndroidLogEntry& entry);
     void PrintDividers(log_id_t log_id, bool print_dividers);
     void SetupOutputAndSchedulingPolicy(bool blocking);
     int SetLogFormat(const char* format_string);
@@ -97,8 +105,9 @@ class Logcat {
     size_t max_rotated_logs_ = DEFAULT_MAX_ROTATED_LOGS;  // 0 means "unbounded"
     uint64_t out_byte_count_ = 0;
 
+    enum OutputType output_type_ = TEXT;
+
     // For binary log buffers
-    int print_binary_ = 0;
     std::unique_ptr<EventTagMap, decltype(&android_closeEventTagMap)> event_tag_map_{
             nullptr, &android_closeEventTagMap};
     bool has_opened_event_tag_map_ = false;
@@ -216,14 +225,57 @@ void Logcat::ProcessBuffer(struct log_msg* buf) {
 
         print_count_ += match;
         if (match || print_it_anyway_) {
-            PrintDividers(buf->id(), print_dividers_);
-            out_byte_count_ += android_log_printLogLine(logformat_.get(), output_file_, &entry);
+            switch (output_type_) {
+                case TEXT: {
+                    PrintDividers(buf->id(), print_dividers_);
+                    out_byte_count_ +=
+                            android_log_printLogLine(logformat_.get(), output_file_, &entry);
+                    break;
+                }
+                case PROTO: {
+                    out_byte_count_ += PrintToProto(entry);
+                    break;
+                }
+                case BINARY: {
+                    error(EXIT_FAILURE, errno, "Binary output reached ProcessBuffer");
+                }
+            }
         }
     }
 
     if (log_rotate_size_kb_ > 0 && (out_byte_count_ / 1024) >= log_rotate_size_kb_) {
         RotateLogs();
     }
+}
+
+uint64_t Logcat::PrintToProto(const AndroidLogEntry& entry) {
+    // Convert AndroidLogEntry to LogCatEntryProto
+    LogCatEntryProto proto;
+    proto.set_message(entry.message, entry.messageLen);
+    proto.set_pid(entry.pid);
+    proto.set_tid(entry.tid);
+    proto.set_uid(entry.uid);
+    proto.set_tag(entry.tag);
+    proto.set_time_sec(entry.tv_sec);
+    proto.set_time_nsec(entry.tv_nsec);
+    proto.set_tag(entry.tag, entry.tagLen);
+
+    // Serialize
+    std::string data;
+    proto.SerializeToString(&data);
+
+    // Write magic number
+    uint64_t magic = 0xBFABFAFABAFABFAB;
+    WriteFully(&magic, sizeof(uint64_t));
+
+    // Write size to receiver can split proto messages
+    uint64_t size[1];
+    size[0] = data.length();
+    WriteFully(size, sizeof(uint64_t));
+
+    // Write proto
+    WriteFully(data.data(), data.length());
+    return sizeof(uint64_t) * 2 + sizeof(data.length());
 }
 
 void Logcat::PrintDividers(log_id_t log_id, bool print_dividers) {
@@ -300,6 +352,7 @@ static void show_help() {
   -v, --format=FORMAT         Sets log print format. See FORMAT below.
   -D, --dividers              Print dividers between each log buffer.
   -B, --binary                Output the log in binary.
+  -R, --proto                 Output the log in protobuffer.
 
   Output files:
 
@@ -575,6 +628,7 @@ int Logcat::Run(int argc, char** argv) {
           { pid_str,         required_argument, nullptr, 0 },
           { print_str,       no_argument,       nullptr, 0 },
           { "prune",         optional_argument, nullptr, 'p' },
+          { "proto",         no_argument,       nullptr, 'R' },
           { "regex",         required_argument, nullptr, 'e' },
           { "rotate-count",  required_argument, nullptr, 'n' },
           { "rotate-kbytes", required_argument, nullptr, 'r' },
@@ -588,7 +642,7 @@ int Logcat::Run(int argc, char** argv) {
         };
         // clang-format on
 
-        int c = getopt_long(argc, argv, ":cdDhLt:T:gG:sQf:r:n:v:b:BSpP:m:e:", long_options,
+        int c = getopt_long(argc, argv, ":cdDhLt:T:gG:sQf:r:n:v:b:BSpP:m:e:R", long_options,
                             &option_index);
         if (c == -1) break;
 
@@ -747,7 +801,7 @@ int Logcat::Run(int argc, char** argv) {
                 break;
 
             case 'B':
-                print_binary_ = 1;
+                output_type_ = BINARY;
                 break;
 
             case 'f':
@@ -794,6 +848,10 @@ int Logcat::Run(int argc, char** argv) {
 
             case '?':
                 error(EXIT_FAILURE, 0, "Unknown option '%s'.", argv[optind]);
+                break;
+
+            case 'R':
+                output_type_ = PROTO;
                 break;
 
             default:
@@ -1095,10 +1153,14 @@ If you have enabled significant logging, look into using the -G option to increa
             continue;
         }
 
-        if (print_binary_) {
-            WriteFully(&log_msg, log_msg.len());
-        } else {
-            ProcessBuffer(&log_msg);
+        switch (output_type_) {
+            case BINARY:
+                WriteFully(&log_msg, log_msg.len());
+                break;
+            case TEXT:
+            case PROTO:
+                ProcessBuffer(&log_msg);
+                break;
         }
         if (blocking && output_file_ == stdout) fflush(stdout);
     }
