@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package com.android.logcat.proto;
+option java_multiple_files = true;
+option optimize_for = LITE_RUNTIME;
+
+enum LogCatPriorityProto {
+   ANDROID_LOG_UNKNOWN = 0;
+  ANDROID_LOG_DEFAULT = 1;
+  ANDROID_LOG_VERBOSE = 2;
+  ANDROID_LOG_DEBUG = 3;
+  ANDROID_LOG_INFO = 4;
+  ANDROID_LOG_WARN = 5;
+  ANDROID_LOG_ERROR = 6;
+  ANDROID_LOG_FATAL = 7;
+  ANDROID_LOG_SILENT = 8;
+}
+
+message LogCatEntryProto {
+  uint64 time_sec = 1;
+  uint64 time_nsec = 2;
+  LogCatPriorityProto priority =3;
+  uint64 uid = 4;
+  uint64 pid = 5;
+  uint64  tid = 6;
+  string message = 7;
+}

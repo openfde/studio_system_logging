@@ -57,6 +57,9 @@
 #include <private/android_logger.h>
 #include <processgroup/sched_policy.h>
 #include <system/thread_defs.h>
+#include "logcat.pb.h"
+
+using com::android::logcat::proto::LogCatEntryProto;
 
 #define DEFAULT_MAX_ROTATED_LOGS 4
 
@@ -67,6 +70,10 @@ using android::base::Split;
 using android::base::StringPrintf;
 using android::base::WaitForProperty;
 using android::base::WriteFully;
+
+namespace {
+enum OutputType { TEXT, BINARY, PROTO };
+}
 
 class Logcat {
   public:
@@ -97,8 +104,9 @@ class Logcat {
     size_t max_rotated_logs_ = DEFAULT_MAX_ROTATED_LOGS;  // 0 means "unbounded"
     uint64_t out_byte_count_ = 0;
 
+    enum OutputType output_type_ = TEXT;
+
     // For binary log buffers
-    int print_binary_ = 0;
     std::unique_ptr<EventTagMap, decltype(&android_closeEventTagMap)> event_tag_map_{
             nullptr, &android_closeEventTagMap};
     bool has_opened_event_tag_map_ = false;
@@ -216,8 +224,37 @@ void Logcat::ProcessBuffer(struct log_msg* buf) {
 
         print_count_ += match;
         if (match || print_it_anyway_) {
-            PrintDividers(buf->id(), print_dividers_);
-            out_byte_count_ += android_log_printLogLine(logformat_.get(), output_file_, &entry);
+            switch (output_type_) {
+                case TEXT: {
+                    PrintDividers(buf->id(), print_dividers_);
+                    out_byte_count_ +=
+                            android_log_printLogLine(logformat_.get(), output_file_, &entry);
+                    break;
+                }
+                case PROTO: {
+                    // Convert AndroidLogEntry to LogCatEntryProto
+                    LogCatEntryProto proto;
+                    proto.set_message("");
+                    std::string data;
+                    proto.SerializeToString(&data);
+
+                    // TODO magic number
+
+                    // Write size
+                    uint64_t size[1];
+                    WriteFully(size, sizeof(uint64_t));
+                    out_byte_count_ += sizeof(uint64_t);
+
+                    // Write proto
+                    WriteFully(data.data(), data.length());
+                    out_byte_count_ += sizeof(data.length());
+
+                    break;
+                }
+                case BINARY: {
+                    error(EXIT_FAILURE, errno, "Binary output reached ProcessBuffer");
+                }
+            }
         }
     }
 
@@ -575,6 +612,7 @@ int Logcat::Run(int argc, char** argv) {
           { pid_str,         required_argument, nullptr, 0 },
           { print_str,       no_argument,       nullptr, 0 },
           { "prune",         optional_argument, nullptr, 'p' },
+          { "proto",         no_argument,       nullptr, 'O' },
           { "regex",         required_argument, nullptr, 'e' },
           { "rotate-count",  required_argument, nullptr, 'n' },
           { "rotate-kbytes", required_argument, nullptr, 'r' },
@@ -747,7 +785,7 @@ int Logcat::Run(int argc, char** argv) {
                 break;
 
             case 'B':
-                print_binary_ = 1;
+                output_type_ = BINARY;
                 break;
 
             case 'f':
@@ -795,6 +833,10 @@ int Logcat::Run(int argc, char** argv) {
             case '?':
                 error(EXIT_FAILURE, 0, "Unknown option '%s'.", argv[optind]);
                 break;
+
+            case 'O':
+                output_type_ = PROTO;
+                return EXIT_SUCCESS;
 
             default:
                 error(EXIT_FAILURE, 0, "Unknown getopt_long() result '%c'.", c);
@@ -1095,10 +1137,14 @@ If you have enabled significant logging, look into using the -G option to increa
             continue;
         }
 
-        if (print_binary_) {
-            WriteFully(&log_msg, log_msg.len());
-        } else {
-            ProcessBuffer(&log_msg);
+        switch (output_type_) {
+            case BINARY:
+                WriteFully(&log_msg, log_msg.len());
+                break;
+            case TEXT:
+            case PROTO:
+                ProcessBuffer(&log_msg);
+                break;
         }
         if (blocking && output_file_ == stdout) fflush(stdout);
     }
