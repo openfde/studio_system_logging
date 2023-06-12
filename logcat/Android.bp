@@ -47,6 +47,7 @@ cc_binary {
     logtags: ["event.logtags"],
     srcs: [
         "logcat.cpp",
+        "logcat.proto",
     ],
 }
 
