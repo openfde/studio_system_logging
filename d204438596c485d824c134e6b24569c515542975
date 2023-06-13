@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990cf98e_5ee32da6",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1059960
+      },
+      "writtenOn": "2023-06-13T13:36:59Z",
+      "side": 1,
+      "message": "Do we actually need this magic number? The caller knows it\u0027s asking for a protobuffer. What\u0027s the thinking behind this?",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
