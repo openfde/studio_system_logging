@@ -34,6 +34,24 @@
       "parentUuid": "96363684_98dd9998",
       "revId": "a3e30759e3ddc71f3e4422668dcdcd9bb7eabff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98686578_e7a1af44",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-13T21:12:53Z",
+      "side": 1,
+      "message": "\"Android is always little-endian.\" (https://developer.android.com/ndk/guides/abis which is more canonical than it might seem, because the CDD defers to that page for its official ABI definitions)",
+      "parentUuid": "aca345a4_20fc75c8",
+      "revId": "a3e30759e3ddc71f3e4422668dcdcd9bb7eabff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
