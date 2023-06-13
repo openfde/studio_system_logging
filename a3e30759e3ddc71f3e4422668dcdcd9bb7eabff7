@@ -16,6 +16,24 @@
       "message": "we only support little-endian anyway, so you can just WriteFully size.",
       "revId": "a3e30759e3ddc71f3e4422668dcdcd9bb7eabff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca345a4_20fc75c8",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-13T21:11:26Z",
+      "side": 1,
+      "message": "I had vague memories of support for `mips`. But yea, maybe the odd of a CPU manufacturer coming up with BI architecture do not justify this gymnastic or even a `#ifdef`.",
+      "parentUuid": "96363684_98dd9998",
+      "revId": "a3e30759e3ddc71f3e4422668dcdcd9bb7eabff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
