@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ced9e9_2b693a12",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-13T17:45:26Z",
+      "side": 1,
+      "message": "And the byte stream received will be:\n\n`logcat: Unknown option \u0027(null)\u0027.`\n\nI don\u0027t want the reader to interpret `logcat: ` as an integer of how much to read after that. Depending how they code it, they could allocate a very large array or even a negative array and throw in Java/Kotlin.",
+      "parentUuid": "1a1d57fd_0d14e68f",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135615cd_f32b6c7b",
