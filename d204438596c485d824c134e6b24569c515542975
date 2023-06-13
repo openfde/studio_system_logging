@@ -46,6 +46,30 @@
       },
       "revId": "d204438596c485d824c134e6b24569c515542975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1d57fd_0d14e68f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1059960
+      },
+      "writtenOn": "2023-06-13T17:38:43Z",
+      "side": 1,
+      "message": "Not sure what you mean. If Logcat doesn\u0027t support protobuf, the command `logcat  --proto` will be rejected",
+      "parentUuid": "1b3d113c_b43929f3",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
