@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0c664bc_1cc8a7f9",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1059960
+      },
+      "writtenOn": "2023-06-13T17:52:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow. It\u0027s the responsibility of the caller to know the API level on the device and issue a compatible command. For example, Android Studio uses `-v epoch` on devices that support it but doesn\u0027t use it on older devices.\n\nSimilarly, `--binary` is only supported on newer device (there is a -B` for older device), but the binary format doesn\u0027t prefix with a magic number either. There\u0027s no need.\n\nIf I ask for proto format, I expect proto format. if the binary doesn\u0027t support it, it will terminate with an error and the caller needs to be able to handle that too",
+      "parentUuid": "d8ced9e9_2b693a12",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "135615cd_f32b6c7b",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 9
