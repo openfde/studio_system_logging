@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a36eedd_7933148e",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-13T18:00:50Z",
+      "side": 1,
+      "message": "We cannot just use API level to test if `logcat --proto` is supported. This codebase is API 33. Before this CL lands, proto output is not supported. After it lands, it is supported. But this is still API 33. \n\nAlthough the other way we could go would be to check for API 33 and if logcat is broken with Studio, tell people to use the latest build of AOSP? I am unsure this is advisable. WDIT @enh?",
+      "parentUuid": "f0c664bc_1cc8a7f9",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "135615cd_f32b6c7b",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 9
