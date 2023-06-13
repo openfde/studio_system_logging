@@ -16,6 +16,23 @@
       "message": "Please let me know if there\u0027s anything I can do to help with the review 😊",
       "revId": "7e56714c704a9e67b266e5fc7b17d364c9656961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45586d96_6bb76770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-06-13T16:25:00Z",
+      "side": 1,
+      "message": "The existing API is only called in one place. Rather than using the errno anti-pattern inside the context and introducing `try_write` variants, perhaps we should just make the existing functions all return an appropriate Result\u003c\u003e type and fix up the call-site.",
+      "revId": "7e56714c704a9e67b266e5fc7b17d364c9656961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
