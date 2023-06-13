@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37defc97_ad6b6360",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1059960
+      },
+      "writtenOn": "2023-06-13T18:33:42Z",
+      "side": 1,
+      "message": "So we officially support the --proto from 34 up.",
+      "parentUuid": "9a36eedd_7933148e",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "d204438596c485d824c134e6b24569c515542975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "135615cd_f32b6c7b",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 9
