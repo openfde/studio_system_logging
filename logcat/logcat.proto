@@ -25,4 +25,6 @@ message LogcatEntryProto {
   uint64 tid = 6;
   bytes tag = 7;
   bytes message = 8;
+  // The executable associated with the pid (or package name for an app).
+  optional string process_name = 9;
 }
