@@ -58,6 +58,7 @@
 #include <processgroup/sched_policy.h>
 #include <system/thread_defs.h>
 #include "logcat.pb.h"
+#include "process_names.h"
 
 using com::android::logcat::proto::LogcatEntryProto;
 using com::android::logcat::proto::LogcatPriorityProto;
@@ -114,6 +115,9 @@ class Logcat {
 
     enum OutputType output_type_ = TEXT;
 
+    // When outputting protobuffer, resolve the pid name by looking up /proc/PID/cmdline|comm
+    bool retrieve_process_name_ = false;
+
     // For binary log buffers
     std::unique_ptr<EventTagMap, decltype(&android_closeEventTagMap)> event_tag_map_{
             nullptr, &android_closeEventTagMap};
@@ -131,6 +135,8 @@ class Logcat {
     bool printed_start_[LOG_ID_MAX] = {};
 
     bool debug_ = false;
+
+    ProcessNames process_names_;
 };
 
 static void pinLogFile(int fd, size_t sizeKB) {
@@ -289,6 +295,12 @@ uint64_t Logcat::PrintToProto(const AndroidLogEntry& entry) {
     proto.set_tid(entry.tid);
     proto.set_tag(entry.tag, entry.tagLen);
     proto.set_message(entry.message, entry.messageLen);
+    if (retrieve_process_name_) {
+        const std::string name = process_names_.Get(entry.pid);
+        if (!name.empty()) {
+            proto.set_process_name(name);
+        }
+    }
 
     // Serialize
     std::string data;
@@ -372,6 +384,8 @@ static void show_help() {
   --wrap
       Sleep for 2 hours or until buffer about to wrap (whichever comes first).
       Improves efficiency of polling by providing an about-to-wrap wakeup.
+  --processnames
+      For protobuffer outputs only. Retrieve the process name associated with a pid.
 
   Formatting:
 
@@ -634,12 +648,14 @@ int Logcat::Run(int argc, char** argv) {
         static const char print_str[] = "print";
         static const char uid_str[] = "uid";
         static const char proto_str[] = "proto";
+        static const char processname_str[] = "processname";
         // clang-format off
         static const struct option long_options[] = {
           { "binary",        no_argument,       nullptr, 'B' },
           { "buffer",        required_argument, nullptr, 'b' },
           { "buffer-size",   optional_argument, nullptr, 'g' },
           { "clear",         no_argument,       nullptr, 'c' },
+          { processname_str,       no_argument,       nullptr, 0 },
           { debug_str,       no_argument,       nullptr, 0 },
           { "dividers",      no_argument,       nullptr, 'D' },
           { "file",          required_argument, nullptr, 'f' },
@@ -724,6 +740,9 @@ int Logcat::Run(int argc, char** argv) {
                 if (long_options[option_index].name == proto_str) {
                     output_type_ = PROTO;
                     break;
+                }
+                if (long_options[option_index].name == processname_str) {
+                    retrieve_process_name_ = true;
                 }
                 break;
 
