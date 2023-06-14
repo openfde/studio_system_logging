@@ -1,0 +1,388 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa31bff_db5d5d6b",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "the grammar was correct before, but the _comment_ is just plain wrong. if you want to change this line, delete the #ifdef :-)\n\n(if you _really_ want to clean up, switch to \u003candroid-base/properties.h\u003e instead!)",
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e16828_76e8b066",
+        "filename": "logcat/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "why?",
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a5a158_3303d588",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "\"process name\" is probably clearer",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 25
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48feeef8_4e97849f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "we should at least try to be consistent. i like \"process names\" better, but \"pid names\" is fine too, as long as we\u0027re consistent.",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e68383_22f6eb7b",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\n\n--\n\nalso --- this isn\u0027t correct, is it? you actually mean the process name, not the whole command line?\n\nalso --- your comment makes it clear this doesn\u0027t belong in \"general options\" :-)\n\nmaybe --proto and --proto-full?",
+      "range": {
+        "startLine": 386,
+        "startChar": 11,
+        "endLine": 386,
+        "endChar": 12
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c36ab1_1b632025",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "does nothing on android. use the CHECK family from libbase instead.\n\nalso: missing copyright header.\n\nalso: missing `#pragma once`.",
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506252ae_3537598a",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "stray ;",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebb36c7_b2849dd5",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "missing whitespace\n\n(we should probably just enable clang-format in here. i didn\u0027t realize we hadn\u0027t. did you --no-verify or something?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606beb7f_9810f96b",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "stray",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94df2721_a7047a4f",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "i think `contains` is a more common name for this.",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e294cb3e_28facfd3",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "stray",
+      "range": {
+        "startLine": 30,
+        "startChar": 72,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b239f4_a6127255",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "stray",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb3de73_86ab171c",
+        "filename": "logcat/lru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Common Typos: Common typo found: \"acccess\" -- should it be \"access\"?\n\nAnalyzer Description: Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos.\nOwner: ayeaye-team@google.com\n\nCommon typo found: \"acccess\" -- should it be \"access\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e507ca4_3a74eb26",
+        "filename": "logcat/lru_tests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0d737f_7fbf980c",
+        "filename": "logcat/processCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "these aren\u0027t polling. \"Get\" would make more sense, but i\u0027m assuming you wanted to differentiate between the cheap \"get from cache\" and the expensive \"get from OS\", so \"Read\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27aa9b46_cd4a3afa",
+        "filename": "logcat/processCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "no need for a single-use local; just inline in the if.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70b1554_085a0f17",
+        "filename": "logcat/processCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "i think this is just Basename()?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17be9e8_dee9b491",
+        "filename": "logcat/processCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-14T15:55:04Z",
+      "side": 1,
+      "message": "when do you fall through to this case?",
+      "revId": "90bd7e16b5a0e9d0e7c5dae611f737d060d570f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
