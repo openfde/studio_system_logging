@@ -1,0 +1,8 @@
+{
+  "presubmit": [
+    {
+      "name": "logcat_tests",
+      "host": true
+    }
+  ]
+}
