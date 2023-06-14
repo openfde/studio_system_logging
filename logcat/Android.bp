@@ -49,7 +49,21 @@ cc_binary {
     srcs: [
         "logcat.cpp",
         "logcat.proto",
+        "processCache.cpp",
     ],
+}
+
+cc_test_host {
+    name: "lru_tests",
+
+    static_libs: [
+        "libgtest",
+    ],
+
+    srcs: [
+        "lru_tests.cpp",
+    ],
+    test_suites: ["general-tests"],
 }
 
 sh_binary {
