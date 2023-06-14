@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cfec661_c67ed5fb",
+        "filename": "liblog/tests/liblog_global_state.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1955624
+      },
+      "writtenOn": "2023-06-14T11:36:51Z",
+      "side": 1,
+      "message": "Can you fix all the warnings before we try to move forward?",
+      "revId": "6aededf2abedfdd8daa13b257f91ff364f1f0212",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
