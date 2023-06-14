@@ -34,7 +34,7 @@
 #include <android-base/macros.h>
 #include <android-base/scopeguard.h>
 #include <android-base/stringprintf.h>
-#ifdef __ANDROID__  // includes sys/properties.h which does not exist outside
+#ifdef __ANDROID__  // includes sys/properties.h which does not has outside
 #include <cutils/properties.h>
 #endif
 #include <gtest/gtest.h>
