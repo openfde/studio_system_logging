@@ -33,6 +33,24 @@
       "message": "The existing API is only called in one place. Rather than using the errno anti-pattern inside the context and introducing `try_write` variants, perhaps we should just make the existing functions all return an appropriate Result\u003c\u003e type and fix up the call-site.",
       "revId": "7e56714c704a9e67b266e5fc7b17d364c9656961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33c9ad5_a703ed0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-06-14T13:48:54Z",
+      "side": 1,
+      "message": "Good point, thanks. I changed the API as requested and created aosp/2625929 for updating the existing call-site.",
+      "parentUuid": "45586d96_6bb76770",
+      "revId": "7e56714c704a9e67b266e5fc7b17d364c9656961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
