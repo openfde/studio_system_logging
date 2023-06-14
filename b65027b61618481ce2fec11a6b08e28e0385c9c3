@@ -33,6 +33,24 @@
       "message": "Commit message should also mention lists, and I\u0027d like to just return `Result\u003c\u003e` rather than setting an errno-style value, as per my comment on the last commit",
       "revId": "b65027b61618481ce2fec11a6b08e28e0385c9c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bde7179_3d2c3733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2023-06-14T13:49:48Z",
+      "side": 1,
+      "message": "Thanks, updated as requested 😊",
+      "parentUuid": "6c2b662e_30e9d744",
+      "revId": "b65027b61618481ce2fec11a6b08e28e0385c9c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
