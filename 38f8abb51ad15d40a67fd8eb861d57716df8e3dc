@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c359e208_596205ab",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T15:34:36Z",
+      "side": 1,
+      "message": "process_name (since it\u0027s two words in english)",
+      "range": {
+        "startLine": 119,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a391a96e_592e0b2f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T15:34:36Z",
+      "side": 1,
+      "message": "\"look up\" is a verb, but this is data. i think you mean \"Mapping from pids to process names\". but the need for a comment seems like a sign that \"Proc\" is a bad class name and \"proc\" is a bad variable name?\n\nsay what it _is_ rather than how it _works_? \"process name cache\"?",
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655ffcb0_9c80b1cf",
+        "filename": "logcat/logcat.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T15:34:36Z",
+      "side": 1,
+      "message": "well, that\u0027s a slightly different thing again.\n\nyou _can_ implement that --- see /proc/\u003cpid\u003e/exe. but that\u0027s not what you have here. i\u0027d just drop the comment. it\u0027s not like there\u0027s any special case here --- the usual rules around process names (\"it\u0027s under the process\u0027 control, so could be anything\") apply.\n\nif you want to say _something_ i think you should probably point out that the name might be _completely_ wrong --- given a sufficiently unspammy (or large) log, and a sufficiently high turnover of pids, by the time you _query_ the pid, it might actually be a completely different process.",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb4d6eb_4eb6a5c5",
+        "filename": "logcat/proc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T15:34:36Z",
+      "side": 1,
+      "message": "prefer \"why\" to what here too --- where did 100 come from?",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
