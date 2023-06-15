@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa8630b_65ccf146",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91bd646_e9f268f6",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f11812b_48c55ff2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-15T18:03:29Z",
       "side": 1,
       "message": "(same comment as before)",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d796b0_62f71b33",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f11812b_48c55ff2",
       "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc63091f_f5b7e871",
+        "filename": "logcat/process_name.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "Please elaborate how I can do this more simply, I don\u0027t how we can remove the path, it has no separator before the executable name.\n\n```\n$ /system/bin/xxd /proc/self/cmdline\n00000000: 2f73 7973 7465 6d2f 6269 6e2f 7878 6400  /system/bin/xxd.\n00000010: 2f70 726f 632f 7365 6c66 2f63 6d64 6c69  /proc/self/cmdli\n00000020: 6e65 00                                  ne.\n```\n\nDo you mean remove the test for `\u0027 \u0027`?",
+      "parentUuid": "db252fa7_442b4fe5",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f90956d7_a6103d35",
         "filename": "logcat/process_name.cpp",
         "patchSetId": 10
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-15T18:03:29Z",
       "side": 1,
       "message": "they\u0027re kernel threads.",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a504b7bd_feacdc99",
+        "filename": "logcat/process_name.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "I thought these were not visible to userspace. Thanks for clarifying.",
+      "parentUuid": "f90956d7_a6103d35",
       "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27173051_29e28b51",
+        "filename": "logcat/process_name.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "I think anything running on the device should have a memory budget. Or at least try to reduce its memory footprint. Even if it only runs for a developer.",
+      "parentUuid": "1dd56f26_668bc230",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9362074a_ce066911",
@@ -105,6 +201,30 @@
       "writtenOn": "2023-06-15T18:03:29Z",
       "side": 1,
       "message": "oh, interesting. that\u0027s better than i\u0027d have expected. (because, yes, this seems like the right metric.)\n\ngiven that i tend to see about 1k processes after boot, i\u0027d have expected this to be lower. i guess most of them aren\u0027t spamming the log!",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c81ee6_54546b61",
+        "filename": "logcat/process_name.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T19:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9362074a_ce066911",
       "range": {
         "startLine": 32,
         "startChar": 52,
