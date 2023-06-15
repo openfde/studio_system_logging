@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacee239_ae8f74da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "lgtm apart from the command-line options.\n\ni guess i have a further question there --- do you actually have a user for *not* resolving pids to names? does aalbert actually need both these options? if not, assume YAGNI :-)",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c1ba4b_e1289d6c",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "_still_ doesn\u0027t belong in \"general options\" :-)\n\nwas there a reason you didn\u0027t think --proto should take an optional argument to control specifics? seems neater than having multiple arguments (and missing code to point out that you can\u0027t have this without the other)?",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2d8219_1ff23686",
+        "filename": "logcat/process_names.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "(this is why i said Basename() with a capital --- the libbase version deals in strings :-) )",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba77c04_fb29f4d8",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "\u003cstdint.h\u003e\n\n(don\u0027t use the c* headers unless you need one of their random differences from the regular header [and if you do, document it])",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90db4f03_4a83ef06",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "remove this line (or at least the \"100 entry\")...",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b946bac_19f0616d",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T23:16:37Z",
+      "side": 1,
+      "message": "...and move this to be a doc comment for kMaxCacheEntries.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
