@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2c36d5_04eeb64f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T17:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c359e208_596205ab",
+      "range": {
+        "startLine": 119,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a391a96e_592e0b2f",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-15T15:34:36Z",
       "side": 1,
       "message": "\"look up\" is a verb, but this is data. i think you mean \"Mapping from pids to process names\". but the need for a comment seems like a sign that \"Proc\" is a bad class name and \"proc\" is a bad variable name?\n\nsay what it _is_ rather than how it _works_? \"process name cache\"?",
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99df8b6f_e5280eb3",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T17:41:49Z",
+      "side": 1,
+      "message": "The fact that it is cached is an implementation detail. Renamed to `ProcessName`",
+      "parentUuid": "a391a96e_592e0b2f",
       "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba533c02_29d21895",
+        "filename": "logcat/logcat.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T17:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "655ffcb0_9c80b1cf",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb4d6eb_4eb6a5c5",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-15T15:34:36Z",
       "side": 1,
       "message": "prefer \"why\" to what here too --- where did 100 come from?",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "38f8abb51ad15d40a67fd8eb861d57716df8e3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a113ccf_03b0ed90",
+        "filename": "logcat/proc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T17:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb4d6eb_4eb6a5c5",
       "range": {
         "startLine": 27,
         "startChar": 54,
