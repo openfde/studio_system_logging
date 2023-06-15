@@ -124,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be419be_45ba51ae",
+        "filename": "logcat/process_name.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-15T20:44:37Z",
+      "side": 1,
+      "message": "TLDR: You were right, `basename` is better. \n\nI had no idea we have a `const char*` version of `basename` in `bionic`. If you google `man basename` you get (https://man7.org/linux/man-pages/man3/basename.3.html)\n\n```\nchar *basename(char *path);\n```\n\nImplemented as (https://sourceware.org/git/?p\u003dglibc.git;a\u003dblob;f\u003dstring/basename.c;h\u003dd5b5d4763dd3fa307497cc99788b0bb24c95bcf1;hb\u003drefs/heads/master#l22)\n\n```\nchar * __basename (const char *filename) {\nchar *p \u003d strrchr (filename, \u0027/\u0027);\nreturn p ? p + 1 : (char *) filename;\n}\n````  \n\nThis changes everything and I will gladly take one call to `basename` instead of my 17 lines implementation, even if that means to copy the string and parse again for `\u0027\\0\u0027`. \n\nI guess we went with it because it is `std::string` friendly and it does not break other programs?",
+      "parentUuid": "0377cada_53516e85",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f90956d7_a6103d35",
