@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91bd646_e9f268f6",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "prefer plurals for collections. (this isn\u0027t _a_ process name.)",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f11812b_48c55ff2",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "(same comment as before)",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db252fa7_442b4fe5",
+        "filename": "logcat/process_name.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "/proc/\u003cpid\u003e/cmdline has NUL bytes between everything, so you can do this much more simply:\n```\n~$ xxd /proc/self/cmdline\n00000000: 7878 6400 2f70 726f 632f 7365 6c66 2f63  xxd./proc/self/c\n00000010: 6d64 6c69 6e65 00                        mdline.\n~$ \n```",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90956d7_a6103d35",
+        "filename": "logcat/process_name.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "they\u0027re kernel threads.",
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd56f26_668bc230",
+        "filename": "logcat/process_name.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "this is logcat though --- why do i care?",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9362074a_ce066911",
+        "filename": "logcat/process_name.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-15T18:03:29Z",
+      "side": 1,
+      "message": "oh, interesting. that\u0027s better than i\u0027d have expected. (because, yes, this seems like the right metric.)\n\ngiven that i tend to see about 1k processes after boot, i\u0027d have expected this to be lower. i guess most of them aren\u0027t spamming the log!",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "aa5fa516c2f285e1b348c3f7a37a2a5af06738e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
