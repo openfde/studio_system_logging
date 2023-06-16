@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece9509a_786951fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-16T22:21:40Z",
+      "side": 1,
+      "message": "yeah, i\u0027m assuming we don\u0027t need the switch for no process names, so we should get rid of that when aalbert confirms. otherwise lgtm.",
+      "revId": "d42c8653c547b2243c73b1319694221ad575deb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3a1b8c_f7091d63",
+        "filename": "logcat/process_names.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-16T22:21:40Z",
+      "side": 1,
+      "message": "you still need `cmdline.c_str()`, right? that\u0027s the trick to throw away everything after the first \u0027\\0\u0027.",
+      "revId": "d42c8653c547b2243c73b1319694221ad575deb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
