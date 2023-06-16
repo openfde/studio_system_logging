@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fbb0c35_e0148fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-16T20:22:45Z",
+      "side": 1,
+      "message": "My approach was to allow people who don\u0027t need it to disable. Hard to tell since Studios is the only user. Pinging @aalbert to see if he needs it.",
+      "parentUuid": "aacee239_ae8f74da",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c1ba4b_e1289d6c",
         "filename": "logcat/logcat.cpp",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-15T23:16:37Z",
       "side": 1,
       "message": "_still_ doesn\u0027t belong in \"general options\" :-)\n\nwas there a reason you didn\u0027t think --proto should take an optional argument to control specifics? seems neater than having multiple arguments (and missing code to point out that you can\u0027t have this without the other)?",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c8b3a8_983d3c78",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-16T20:22:45Z",
+      "side": 1,
+      "message": "Done. I am removing documentation all together. This is for tooling and they should know",
+      "parentUuid": "c4c1ba4b_e1289d6c",
       "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338c9ac4_9ca249d5",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-16T20:22:45Z",
+      "side": 1,
+      "message": "Done. I had no idea it was such a mess (https://stackoverflow.com/questions/13642827/cstdint-vs-stdint-h).",
+      "parentUuid": "2ba77c04_fb29f4d8",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90db4f03_4a83ef06",
@@ -98,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194aed1d_c366e151",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-16T20:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90db4f03_4a83ef06",
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b946bac_19f0616d",
@@ -111,6 +189,30 @@
       "writtenOn": "2023-06-15T23:16:37Z",
       "side": 1,
       "message": "...and move this to be a doc comment for kMaxCacheEntries.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "cceab9173985c77d2e253eb7c05eb1fd4e7e6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2963fb30_caccdcea",
+        "filename": "logcat/process_names.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2023-06-16T20:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b946bac_19f0616d",
       "range": {
         "startLine": 27,
         "startChar": 3,
