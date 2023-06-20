@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01832944_41c4e953",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-20T17:07:42Z",
+      "side": 0,
+      "message": "restore",
+      "revId": "9c4db54e0468a5579e87beb20807a0adda5e7cdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1984bf19_2836742c",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-20T17:07:42Z",
+      "side": 0,
+      "message": "restore",
+      "revId": "9c4db54e0468a5579e87beb20807a0adda5e7cdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
