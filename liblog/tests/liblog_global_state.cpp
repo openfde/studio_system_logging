@@ -23,7 +23,32 @@
 
 #include <gtest/gtest.h>
 
-TEST(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
+using android::base::GetProperty;
+using android::base::SetProperty;
+
+// b/279123901: Reset persist.log.tag while running tests in this file. The system property
+// overrides the default log level for all tags including the tag that is uniquely used in this
+// test. persist.log.tag value is recovered after the test is done.
+class liblog_global_state : public testing::Test {
+ protected:
+  liblog_global_state() : persist_log_tag(GetProperty(PERSIST_LOG_TAG, "")) {
+    if (!persist_log_tag.empty()) {
+      SetProperty(PERSIST_LOG_TAG, "");
+    }
+  }
+
+  ~liblog_global_state() override {
+    if (!persist_log_tag.empty()) {
+      SetProperty(PERSIST_LOG_TAG, persist_log_tag);
+    }
+  }
+
+ private:
+  static constexpr char PERSIST_LOG_TAG[] = "persist.log.tag";
+  const std::string persist_log_tag;
+};
+
+TEST_F(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
   using namespace android::base;
   bool message_seen = false;
   LogSeverity expected_severity = WARNING;
@@ -49,7 +74,7 @@ TEST(liblog_global_state, libbase_logs_with_libbase_SetLogger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, libbase_logs_with_liblog_set_logger) {
+TEST_F(liblog_global_state, libbase_logs_with_liblog_set_logger) {
   using namespace android::base;
   // These must be static since they're used by the liblog logger function, which only accepts
   // lambdas without captures.  The items used by the libbase logger are explicitly not static, to
@@ -77,7 +102,7 @@ TEST(liblog_global_state, libbase_logs_with_liblog_set_logger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
+TEST_F(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
   using namespace android::base;
   bool message_seen = false;
   std::string expected_message = "libbase test message";
@@ -100,7 +125,7 @@ TEST(liblog_global_state, liblog_logs_with_libbase_SetLogger) {
   message_seen = false;
 }
 
-TEST(liblog_global_state, liblog_logs_with_liblog_set_logger) {
+TEST_F(liblog_global_state, liblog_logs_with_liblog_set_logger) {
   using namespace android::base;
   // These must be static since they're used by the liblog logger function, which only accepts
   // lambdas without captures.  The items used by the libbase logger are explicitly not static, to
@@ -127,7 +152,7 @@ TEST(liblog_global_state, liblog_logs_with_liblog_set_logger) {
   EXPECT_TRUE(message_seen);
 }
 
-TEST(liblog_global_state, SetAborter_with_liblog) {
+TEST_F(liblog_global_state, SetAborter_with_liblog) {
   using namespace android::base;
 
   std::string expected_message = "libbase test message";
@@ -159,14 +184,14 @@ static std::string UniqueLogTag() {
   return tag;
 }
 
-TEST(liblog_global_state, is_loggable_both_default) {
+TEST_F(liblog_global_state, is_loggable_both_default) {
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
-TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
+TEST_F(liblog_global_state, is_loggable_minimum_log_priority_only) {
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
@@ -193,7 +218,7 @@ TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
 }
 
-TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
+TEST_F(liblog_global_state, is_loggable_tag_log_priority_only) {
 #ifdef __ANDROID__
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
@@ -217,7 +242,7 @@ TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
 #endif
 }
 
-TEST(liblog_global_state, is_loggable_both_set) {
+TEST_F(liblog_global_state, is_loggable_both_set) {
 #ifdef __ANDROID__
   auto tag = UniqueLogTag();
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
