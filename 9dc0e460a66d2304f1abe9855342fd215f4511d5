@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441c9a5d_3892fa06",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-23T22:48:31Z",
+      "side": 1,
+      "message": "no c-style casts, but you shouldn\u0027t need a cast here at all, right?",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "9dc0e460a66d2304f1abe9855342fd215f4511d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
