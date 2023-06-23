@@ -28,6 +28,8 @@
 #endif
 
 #include <atomic>
+#include <chrono>
+#include <ctime>
 
 #include <android-base/errno_restorer.h>
 #include <android-base/macros.h>
@@ -252,17 +254,18 @@ static uint64_t GetThreadId() {
 }
 
 static void filestream_logger(const struct __android_log_message* log_message, FILE* stream) {
-  struct tm now;
-  time_t t = time(nullptr);
+  using std::chrono::time_point_cast;
+  using Ms = std::chrono::milliseconds;
+  using Sec = std::chrono::seconds;
 
-#if defined(_WIN32)
-  localtime_s(&now, &t);
-#else
-  localtime_r(&t, &now);
-#endif
+  auto now = std::chrono::system_clock::now();
+  auto now_t = std::chrono::system_clock::to_time_t(now);
+  auto now_local = std::localtime(&now_t);
+  auto ms_friction = time_point_cast<Ms>(now) - time_point_cast<Sec>(now);
 
-  char timestamp[32];
-  strftime(timestamp, sizeof(timestamp), "%m-%d %H:%M:%S", &now);
+  char timestamp[sizeof("mm-DD HH::MM::SS.mmm\0")];
+  auto n = std::strftime(timestamp, sizeof(timestamp), "%m-%d %H:%M:%S", now_local);
+  snprintf(timestamp + n, sizeof(timestamp) - n, ".%03lld", ms_friction.count());
 
   static const char log_characters[] = "XXVDIWEF";
   static_assert(arraysize(log_characters) - 1 == ANDROID_LOG_SILENT,
@@ -271,15 +274,14 @@ static void filestream_logger(const struct __android_log_message* log_message, F
       log_message->priority > ANDROID_LOG_SILENT ? ANDROID_LOG_FATAL : log_message->priority;
   char priority_char = log_characters[priority];
   uint64_t tid = GetThreadId();
+  const char* tag = log_message->tag ? log_message->tag : " nullptr";
 
   if (log_message->file != nullptr) {
-    fprintf(stream, "%s %c %s %5d %5" PRIu64 " %s:%u] %s\n",
-            log_message->tag ? log_message->tag : "nullptr", priority_char, timestamp, getpid(),
-            tid, log_message->file, log_message->line, log_message->message);
+    fprintf(stream, "%s %5d %5" PRIu64 " %c %-8s: %s:%u %s\n", timestamp, getpid(), tid,
+            priority_char, tag, log_message->file, log_message->line, log_message->message);
   } else {
-    fprintf(stream, "%s %c %s %5d %5" PRIu64 "] %s\n",
-            log_message->tag ? log_message->tag : "nullptr", priority_char, timestamp, getpid(),
-            tid, log_message->message);
+    fprintf(stream, "%s %5d %5" PRIu64 " %c %-8s: %s\n", timestamp, getpid(), tid, priority_char,
+            tag, log_message->message);
   }
 }
 
