@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3945372_27fcbc61",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-23T22:56:58Z",
+      "side": 1,
+      "message": "use \u003c*.h\u003e rather than \u003cc*\u003e unless you _need_ the differences (and if you do, state which ones).",
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30ccf4a_3eac3124",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-23T22:56:58Z",
+      "side": 1,
+      "message": "don\u0027t `using` for a single use; just inline them.",
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1723b47a_d269c721",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-23T22:56:58Z",
+      "side": 1,
+      "message": "fraction",
+      "range": {
+        "startLine": 264,
+        "startChar": 12,
+        "endLine": 264,
+        "endChar": 13
+      },
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6e83e9_de5088c3",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-23T22:56:58Z",
+      "side": 1,
+      "message": "is this whole thing clearer if we just use clock_gettime() or timespec_get() and then take the nanoseconds directly from there (equivalent to what the logging code you\u0027re emulating here does)?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 74
+      },
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
