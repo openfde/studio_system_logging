@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f052a62f_dc0be489",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-24T01:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3945372_27fcbc61",
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f30ccf4a_3eac3124",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-23T22:56:58Z",
       "side": 1,
       "message": "don\u0027t `using` for a single use; just inline them.",
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387690f6_56a4cd0f",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-24T01:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30ccf4a_3eac3124",
       "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +107,54 @@
       "writtenOn": "2023-06-23T22:56:58Z",
       "side": 1,
       "message": "is this whole thing clearer if we just use clock_gettime() or timespec_get() and then take the nanoseconds directly from there (equivalent to what the logging code you\u0027re emulating here does)?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 74
+      },
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c4599c_c865d7c6",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-24T01:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1723b47a_d269c721",
+      "range": {
+        "startLine": 264,
+        "startChar": 12,
+        "endLine": 264,
+        "endChar": 13
+      },
+      "revId": "3604f317e13fe171aa3f879b9d973066af379c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d21c44_dc3c2d61",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-24T01:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6e83e9_de5088c3",
       "range": {
         "startLine": 257,
         "startChar": 2,
