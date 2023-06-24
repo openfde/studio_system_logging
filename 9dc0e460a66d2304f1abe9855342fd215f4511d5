@@ -22,6 +22,30 @@
       },
       "revId": "9dc0e460a66d2304f1abe9855342fd215f4511d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52db1d56_37210a00",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-24T01:43:15Z",
+      "side": 1,
+      "message": "Casting is needed actually.\n\n```\nerror: return type \u0027std::nullptr_t\u0027 must match previous return type \u0027char *\u0027 when lambda expression has unspecified explicit return type\n```\n\nSwitched to static_cast.",
+      "parentUuid": "441c9a5d_3892fa06",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "9dc0e460a66d2304f1abe9855342fd215f4511d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
