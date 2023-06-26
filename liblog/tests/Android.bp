@@ -98,6 +98,22 @@ cc_test {
         "cts",
         "vts10",
     ],
+<<<<<<< HEAD   (239793 Merge "logd: don't require chatty to pass CTS" into android1)
+=======
+    test_config: "device_test_config.xml",
+    data: [
+        "liblog_device_preparer.sh",
+    ],
+}
+
+sh_test {
+    name: "liblog_device_preparer.sh",
+    src: "liblog_device_preparer.sh",
+    test_suites: [
+        "cts",
+        "general-tests",
+    ],
+>>>>>>> CHANGE (eaee83 Reset persist.log.tag while running testing)
 }
 
 cc_test_host {
