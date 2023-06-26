@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b03404_2a089e54",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-26T14:17:33Z",
+      "side": 1,
+      "message": "(this localtime_s/localtime_r nonsense is probably something we should hide in libbase or somewhere --- but not a regression.)",
+      "revId": "207934d72916e3e0b43c5540f6eff50c10b6da64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
