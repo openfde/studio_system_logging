@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa688e91_b0a54211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-27T12:33:34Z",
+      "side": 1,
+      "message": "Cherry-picked to android12L-dev. (android12L-tests-dev doesn\u0027t exist for this project.)",
+      "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
