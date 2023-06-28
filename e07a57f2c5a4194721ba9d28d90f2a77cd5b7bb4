@@ -16,6 +16,23 @@
       "message": "GA+1 as code cleanup",
       "revId": "e07a57f2c5a4194721ba9d28d90f2a77cd5b7bb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486cee95_f7335fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2023-06-28T18:45:06Z",
+      "side": 1,
+      "message": "BP+2 to work around existing failing tests.",
+      "revId": "e07a57f2c5a4194721ba9d28d90f2a77cd5b7bb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
