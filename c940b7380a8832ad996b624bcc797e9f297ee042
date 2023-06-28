@@ -16,6 +16,23 @@
       "message": "Cherry-picked to android12L-dev. (android12L-tests-dev doesn\u0027t exist for this project.)",
       "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0512ec7d_a7376b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-06-28T00:07:52Z",
+      "side": 1,
+      "message": "Not sure why linter is complaining in this branch... while calm in aosp-master.",
+      "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
