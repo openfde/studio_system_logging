@@ -33,6 +33,23 @@
       "message": "Not sure why linter is complaining in this branch... while calm in aosp-master.",
       "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82c91e4_23b1b4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-07-05T19:12:40Z",
+      "side": 1,
+      "message": "(i don\u0027t think its complaint is a regression, so bypass lgtm...)",
+      "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
