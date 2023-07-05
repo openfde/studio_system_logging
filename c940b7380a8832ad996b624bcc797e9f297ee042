@@ -50,6 +50,24 @@
       "message": "(i don\u0027t think its complaint is a regression, so bypass lgtm...)",
       "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b387d995_91813055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-07-05T23:45:16Z",
+      "side": 1,
+      "message": "I\u0027ve fixed this by amending the OWNERS file.",
+      "parentUuid": "0512ec7d_a7376b8d",
+      "revId": "c940b7380a8832ad996b624bcc797e9f297ee042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
