@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ea34cd_1a639faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930446
+      },
+      "writtenOn": "2023-07-10T06:05:19Z",
+      "side": 1,
+      "message": "Dear Google,\nPlease review this patches for solving CTS failures",
+      "revId": "a30aef55a97d8e95a16a19ea169a39b96d726ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
