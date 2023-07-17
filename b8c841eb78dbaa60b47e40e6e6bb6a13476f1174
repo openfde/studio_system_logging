@@ -33,6 +33,24 @@
       "message": "this branch doesn\u0027t merge anywhere else, right?",
       "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908649ca_dbfba9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-07-17T14:01:56Z",
+      "side": 1,
+      "message": "Thanks for asking this. I found that this auto-merges to android13-tests-dev and eventually to main. To prevent the auto-merges, I\u0027ve put DO NOT MERGE: in the commit message.",
+      "parentUuid": "e08568a9_e6ede572",
+      "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
