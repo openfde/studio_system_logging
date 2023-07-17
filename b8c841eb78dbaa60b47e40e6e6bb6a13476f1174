@@ -51,6 +51,24 @@
       "parentUuid": "e08568a9_e6ede572",
       "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad492c98_f9a02971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955624
+      },
+      "writtenOn": "2023-07-17T15:51:04Z",
+      "side": 1,
+      "message": "If you put \"Merged-In: \u003cchange-id of the previous patch\u003e\" would have the same effect. But let\u0027s keep it as-is.",
+      "parentUuid": "908649ca_dbfba9c0",
+      "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
