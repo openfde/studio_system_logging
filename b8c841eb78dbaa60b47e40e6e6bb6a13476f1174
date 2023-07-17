@@ -16,6 +16,23 @@
       "message": "I\u0027ve tested this in our reference platform after setting `setprop persist.log.tag\u003dI`.",
       "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08568a9_e6ede572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-07-17T13:57:42Z",
+      "side": 1,
+      "message": "this branch doesn\u0027t merge anywhere else, right?",
+      "revId": "b8c841eb78dbaa60b47e40e6e6bb6a13476f1174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
