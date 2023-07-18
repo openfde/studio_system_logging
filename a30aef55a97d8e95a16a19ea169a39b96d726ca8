@@ -16,6 +16,23 @@
       "message": "Dear Google,\nPlease review this patches for solving CTS failures",
       "revId": "a30aef55a97d8e95a16a19ea169a39b96d726ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f766427_5a0fc303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-07-18T07:54:34Z",
+      "side": 1,
+      "message": "Please abandon this ticket.\nFix patch merged to android12L-tests-dev branch by https://android-review.googlesource.com/c/platform/system/logging/+/2658221",
+      "revId": "a30aef55a97d8e95a16a19ea169a39b96d726ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
