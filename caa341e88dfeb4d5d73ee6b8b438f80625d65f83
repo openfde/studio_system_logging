@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5860a14d_466cc99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2028265
+      },
+      "writtenOn": "2023-08-04T07:30:26Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/libgbl/cargo.toml;drc\u003d215aa37cabc742606f7358648aec6fad942a7739                                                                                   reply-fe9015737363077972-2586_HTML-480586097-100024764-18142@email.beenverified.comreply-fe9015737363077972-2586_HTML-480586097-100024764-18142@email.beenverified.comreply-fe9015737363077972-2586_HTML-480586097-100024764-18142@email.beenverified.comreply-fe9015737363077972-2586_HTML-480586097-100024764-18142@email.beenverified.com100024764-18142@email.beenverified.com",
+      "revId": "caa341e88dfeb4d5d73ee6b8b438f80625d65f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88ef0d7f_fe3a6a0e",
