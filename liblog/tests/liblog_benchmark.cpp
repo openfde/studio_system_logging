@@ -877,6 +877,7 @@ BENCHMARK(BM_lookupEventFormat);
 
 // Must be functionally identical to liblog internal SendLogdControlMessage()
 static void send_to_control(char* buf, size_t len) {
+  static const size_t kPageSize = getpagesize();
   int sock =
       socket_local_client("logd", ANDROID_SOCKET_NAMESPACE_RESERVED, SOCK_STREAM | SOCK_CLOEXEC);
   if (sock < 0) return;
@@ -888,7 +889,7 @@ static void send_to_control(char* buf, size_t len) {
     return;
   }
   while ((ret = read(sock, buf, len)) > 0) {
-    if (((size_t)ret == len) || (len < PAGE_SIZE)) {
+    if (((size_t)ret == len) || (len < kPageSize)) {
       break;
     }
     len -= ret;
