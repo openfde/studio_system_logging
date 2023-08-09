@@ -78,6 +78,7 @@ static int socket_local_client(const std::string& name, int type, bool timeout) 
 
 /* worker for sending the command to the logger */
 ssize_t SendLogdControlMessage(char* buf, size_t buf_size) {
+  static const size_t kPageSize = getpagesize();
   ssize_t ret;
   size_t len;
   char* cp;
@@ -96,7 +97,7 @@ ssize_t SendLogdControlMessage(char* buf, size_t buf_size) {
   len = buf_size;
   cp = buf;
   while ((ret = TEMP_FAILURE_RETRY(read(sock, cp, len))) > 0) {
-    if (((size_t)ret == len) || (buf_size < PAGE_SIZE)) {
+    if (((size_t)ret == len) || (buf_size < kPageSize)) {
       break;
     }
 
