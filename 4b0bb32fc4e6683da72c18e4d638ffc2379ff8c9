@@ -16,6 +16,23 @@
       "message": "Removed the merge conflict markers.",
       "revId": "4b0bb32fc4e6683da72c18e4d638ffc2379ff8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c697bd3_baa2b8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-08-18T19:36:36Z",
+      "side": 1,
+      "message": "(bypassing lint since this is fixed on newer branches already.)",
+      "revId": "4b0bb32fc4e6683da72c18e4d638ffc2379ff8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
