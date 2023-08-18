@@ -33,6 +33,23 @@
       "message": "(bypassing lint since this is fixed on newer branches already.)",
       "revId": "4b0bb32fc4e6683da72c18e4d638ffc2379ff8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7241dd3_55a2b11d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-08-18T19:37:24Z",
+      "side": 1,
+      "message": "huh, looks like we actually need tomcherry for OWNERS on this old branch...",
+      "revId": "4b0bb32fc4e6683da72c18e4d638ffc2379ff8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
