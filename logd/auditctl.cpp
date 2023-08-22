@@ -15,14 +15,17 @@
  */
 
 #include <android-base/parseint.h>
+#include <android-base/properties.h>
 #include <error.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include "libaudit.h"
 
+using android::base::GetUintProperty;
+
 static void usage(const char* cmdline) {
-    fprintf(stderr, "Usage: %s [-r rate]\n", cmdline);
+    fprintf(stderr, "Usage: %s [-r rate][-p]\n", cmdline);
 }
 
 static void do_update_rate(uint32_t rate) {
@@ -43,12 +46,16 @@ int main(int argc, char* argv[]) {
     bool update_rate = false;
     int opt;
 
-    while ((opt = getopt(argc, argv, "r:")) != -1) {
+    while ((opt = getopt(argc, argv, "r:p")) != -1) {
         switch (opt) {
             case 'r':
                 if (!android::base::ParseUint<uint32_t>(optarg, &rate)) {
                     error(EXIT_FAILURE, errno, "Invalid Rate");
                 }
+                update_rate = true;
+                break;
+            case 'p':
+                rate = GetUintProperty<uint32_t>("persist.debug.logd.audit.rate", 5);
                 update_rate = true;
                 break;
             default: /* '?' */
