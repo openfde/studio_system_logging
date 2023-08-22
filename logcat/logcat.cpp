@@ -21,6 +21,7 @@
 #include <fcntl.h>
 #include <getopt.h>
 #include <linux/f2fs.h>
+#include <linux/fs.h>
 #include <malloc.h>
 #include <math.h>
 #include <sched.h>
@@ -101,6 +102,10 @@ class Logcat {
         }
     }
 
+    const bool IS_USERDEBUG_OR_ENG =
+            android::base::GetProperty("ro.build.type", "") == "userdebug" ||
+            android::base::GetProperty("ro.build.type", "") == "eng";
+
     // Used for all options
     std::unique_ptr<AndroidLogFormat, decltype(&android_log_format_free)> logformat_{
             android_log_format_new(), &android_log_format_free};
@@ -154,12 +159,34 @@ static void unpinLogFile(const char* pathname) {
     }
 }
 
-static FILE* openLogFile(const char* path, size_t sizeKB) {
+#define FS_COMPR_FL 0x00000004 /* Compress file */
+
+static void startCompMode(int fd) {
+    // Ignore errors.
+    long flag = FS_COMPR_FL;
+    ioctl(fd, FS_IOC_SETFLAGS, &flag);
+}
+
+static void releaseCompBlocks(const char* pathname) {
+    int fd = open(pathname, O_RDONLY);
+    if (fd != -1) {
+        // Ignore errors.
+        unsigned long long blkcnt;
+        ioctl(fd, F2FS_IOC_RELEASE_COMPRESS_BLOCKS, &blkcnt);
+        close(fd);
+    }
+}
+
+static FILE* openLogFile(const char* path, size_t sizeKB, bool is_userdebug_or_eng) {
     int fd = open(path, O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, S_IRUSR | S_IWUSR | S_IRGRP);
     if (fd == -1) {
         error(EXIT_FAILURE, errno, "couldn't open output file '%s'", path);
     }
-    pinLogFile(fd, sizeKB);
+    if (!is_userdebug_or_eng) {
+        pinLogFile(fd, sizeKB);
+    } else {
+        startCompMode(fd);
+    }
     return fdopen(fd, "w");
 }
 
@@ -169,6 +196,10 @@ void Logcat::RotateLogs() {
 
     fclose(output_file_);
     output_file_ = nullptr;
+
+    if (IS_USERDEBUG_OR_ENG) {
+        releaseCompBlocks(output_file_name_);
+    }
 
     // Compute the maximum number of digits needed to count up to
     // maxRotatedLogs in decimal.  eg:
@@ -194,7 +225,9 @@ void Logcat::RotateLogs() {
             break;
         }
 
-        unpinLogFile(file0.c_str());
+        if (!IS_USERDEBUG_OR_ENG) {
+            unpinLogFile(file0.c_str());
+        }
 
         if (rename(file0.c_str(), file1.c_str()) == -1 && errno != ENOENT) {
             error(0, errno, "rename('%s', '%s') failed while rotating log files", file0.c_str(),
@@ -202,7 +235,7 @@ void Logcat::RotateLogs() {
         }
     }
 
-    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_);
+    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_, IS_USERDEBUG_OR_ENG);
     out_byte_count_ = 0;
 }
 
@@ -347,7 +380,7 @@ void Logcat::SetupOutputAndSchedulingPolicy(bool blocking) {
         }
     }
 
-    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_);
+    output_file_ = openLogFile(output_file_name_, log_rotate_size_kb_, IS_USERDEBUG_OR_ENG);
 
     struct stat sb;
     if (fstat(fileno(output_file_), &sb) == -1) {
