@@ -16,6 +16,24 @@
       "message": "we\u0027re trying to reduce the amount of this kind of code in the platform...",
       "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22a8b31_0fd87455",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2023-08-28T20:51:31Z",
+      "side": 1,
+      "message": "Could you suggest an alternative way for this? can I use a persistent value instead of this with device.mk files, in which I can set the persistent value by referring build types?",
+      "parentUuid": "5088a641_ed6c7180",
+      "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
