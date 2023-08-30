@@ -1171,8 +1171,9 @@ If you have enabled significant logging, look into using the -G option to increa
         }
 
         if (ret < 0) {
-            if (ret == -EAGAIN) break;
-
+            if (ret == -EAGAIN || ret == -EWOULDBLOCK || ret == -ETIMEDOUT) {
+                break;
+            }
             if (ret == -EIO) {
                 error(EXIT_FAILURE, 0, "Unexpected EOF!");
             }
