@@ -70,6 +70,24 @@
       "parentUuid": "bc3c6277_fdd0dd15",
       "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c326ba16_2e32b2a4",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2023-08-30T21:34:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bbf29b6_b4cf2b97",
+      "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
