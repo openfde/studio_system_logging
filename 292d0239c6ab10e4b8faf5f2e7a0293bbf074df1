@@ -16,6 +16,46 @@
       "message": "(seems plausible to me, but probably worth waiting to see if tomcherry has any deeper insight...)",
       "revId": "292d0239c6ab10e4b8faf5f2e7a0293bbf074df1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967c9d74_4f8d0cfa",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2023-08-30T16:50:07Z",
+      "side": 1,
+      "message": "This seems reasonable. Simply connecting shouldn\u0027t take over 2s and would point to something being fundamentally broken with logd on with the system.",
+      "revId": "292d0239c6ab10e4b8faf5f2e7a0293bbf074df1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd35d934_12460e54",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2023-08-30T16:50:07Z",
+      "side": 1,
+      "message": "If I understand correct, this would be returned because there is a timeout on the socket and not because the socket is creating as non-blocking? It\u0027d be worth a comment clarifying this.\n\nSeems good too.",
+      "range": {
+        "startLine": 1174,
+        "startChar": 42,
+        "endLine": 1174,
+        "endChar": 54
+      },
+      "revId": "292d0239c6ab10e4b8faf5f2e7a0293bbf074df1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
