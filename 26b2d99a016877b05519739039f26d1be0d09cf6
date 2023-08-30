@@ -52,6 +52,24 @@
       "parentUuid": "f22a8b31_0fd87455",
       "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbf29b6_b4cf2b97",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2023-08-30T16:23:44Z",
+      "side": 1,
+      "message": "Ok, I will add this as an independent feature. Thank you.",
+      "parentUuid": "bc3c6277_fdd0dd15",
+      "revId": "26b2d99a016877b05519739039f26d1be0d09cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
