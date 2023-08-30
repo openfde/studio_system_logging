@@ -16,6 +16,24 @@
       "message": "Did you mean to include another file? This only changes a message slightly and doesn\u0027t match the comment.",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5959ba2f_8350f045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-08-30T20:08:57Z",
+      "side": 1,
+      "message": "i think what they\u0027re trying to say is \"this string is wrong, so this code to pull suspend times out of the kernel logs is broken\" :-(\n\nit does look like the kernel doesn\u0027t _output_ \"Suspended for\" and only outputs \"suspended for\", but interestingly it looks like there\u0027s a kernel script that still has the wrong case here (tools/power/pm-graph/sleepgraph.py) so i suspect this changed at some point and broke the code here.\n\nseems legit to me?",
+      "parentUuid": "1aea6228_6cfeaaf1",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
