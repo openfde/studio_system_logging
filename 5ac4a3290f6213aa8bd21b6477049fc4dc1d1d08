@@ -34,6 +34,24 @@
       "parentUuid": "1aea6228_6cfeaaf1",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a033d43a_91639fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644353
+      },
+      "writtenOn": "2023-08-31T01:41:33Z",
+      "side": 1,
+      "message": "it is from “PM: Timekeeping suspended for 61.736 seconds”，the timekeeping mode of kernel.",
+      "parentUuid": "5959ba2f_8350f045",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
