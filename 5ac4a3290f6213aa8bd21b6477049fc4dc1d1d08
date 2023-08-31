@@ -52,6 +52,24 @@
       "parentUuid": "5959ba2f_8350f045",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abcc2ca_8d585f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-08-31T01:42:59Z",
+      "side": 1,
+      "message": "Is there any possibility that an older, but still valid kernel uses the upper-cased version?\n\nFor sleepgraph.py, if I read the script properly, it\u0027s looking for one of a number of different messages to indicate the machine is resuming. It does look for the \"Timekeeping suspended for\", which appears to be the current message, so I think that script is fine.",
+      "parentUuid": "5959ba2f_8350f045",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
