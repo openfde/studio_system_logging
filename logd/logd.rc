@@ -34,3 +34,6 @@ on fs
 
 on property:sys.boot_completed=1
     start logd-auditctl
+
+on property:persist.debug.logd.audit.rate=*
+    start logd-auditctl
