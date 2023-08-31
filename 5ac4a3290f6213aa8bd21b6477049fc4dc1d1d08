@@ -70,6 +70,24 @@
       "parentUuid": "5959ba2f_8350f045",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574369eb_3799d5bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644353
+      },
+      "writtenOn": "2023-08-31T01:49:05Z",
+      "side": 1,
+      "message": "main line kernel not uses the upper-cased from 4.14. and 2.14 linux kerner not found the upper-cased",
+      "parentUuid": "3abcc2ca_8d585f2e",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
