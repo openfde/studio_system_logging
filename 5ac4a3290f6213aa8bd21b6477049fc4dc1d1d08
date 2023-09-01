@@ -126,6 +126,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83724f79_603c8fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644353
+      },
+      "writtenOn": "2023-09-01T02:00:40Z",
+      "side": 1,
+      "message": "hi guys log print from https://android.googlesource.com/kernel/common/+/refs/heads/android-4.14-stable/kernel/time/timekeeping_debug.c#79",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e715e0ff_0562b96a",
@@ -139,6 +156,24 @@
       "writtenOn": "2023-09-01T01:53:43Z",
       "side": 1,
       "message": "it is a input error, writer\u0027s logical should strlen \"suspendedStr\",but input \"suspendStr\",so it do not sniff",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8372afd3_57644239",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1644353
+      },
+      "writtenOn": "2023-09-01T02:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e715e0ff_0562b96a",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
