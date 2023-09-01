@@ -106,6 +106,24 @@
       "parentUuid": "574369eb_3799d5bc",
       "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba45f6cf_edbdaa05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644353
+      },
+      "writtenOn": "2023-09-01T01:50:58Z",
+      "side": 1,
+      "message": "look this   “} else if (((b \u003d android::strnstr(cp, len, suspendedStr))) \u0026\u0026\n                   (((b +\u003d strlen(suspendStr)) - cp) \u003c len)) ”   line，here has a logical error，i think it is clerical error.  so,I change \"suspendStr\" to \"suspendedStr\u0027 also.",
+      "parentUuid": "dedcca5e_7d7e73da",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
