@@ -22,6 +22,30 @@
       },
       "revId": "1b6c6186fb0bff99c78d2d1f562a11cd19ad5375",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b272fe_80914d71",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-09-05T22:31:13Z",
+      "side": 1,
+      "message": "gah... that implies that we\u0027re no longer building the win32 stuff by default? or is this code just not built for windows? judging by the treehugger failures, looks like the former :-(",
+      "parentUuid": "b3f2ff67_6cd09bd2",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 20
+      },
+      "revId": "1b6c6186fb0bff99c78d2d1f562a11cd19ad5375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
