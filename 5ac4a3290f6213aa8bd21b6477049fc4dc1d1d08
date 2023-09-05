@@ -143,6 +143,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53bbcf5_7040efea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-09-05T22:43:34Z",
+      "side": 1,
+      "message": "\u003e +adelva: 4.14 is the oldest kernel version still supported in V, right?\n\n+maennich, since adelva\u0027s ooo.",
+      "parentUuid": "ba45f6cf_edbdaa05",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e715e0ff_0562b96a",
