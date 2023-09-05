@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#define _POSIX_THREAD_SAFE_FUNCTIONS  // For mingw localtime_r().
+
 #include <log/logprint.h>
 
 #include <assert.h>
@@ -1462,11 +1464,7 @@ char* android_log_formatLogLine(AndroidLogFormat* p_format, char* defaultBuffer,
     snprintf(timeBuf, sizeof(timeBuf), p_format->monotonic_output ? "%6lld" : "%19lld",
              (long long)now);
   } else {
-#if !defined(_WIN32)
     ptm = localtime_r(&now, &tmBuf);
-#else
-    ptm = localtime(&now);
-#endif
     strftime(timeBuf, sizeof(timeBuf), &"%Y-%m-%d %H:%M:%S"[p_format->year_output ? 0 : 3], ptm);
   }
   len = strlen(timeBuf);
