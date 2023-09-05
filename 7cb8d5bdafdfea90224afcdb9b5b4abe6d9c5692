@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd5338c_84f3572c",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2023-09-05T16:12:42Z",
+      "side": 1,
+      "message": "It\u0027d be clearer to readers if you have a descriptive local variable with this conditional instead of having it inline in the function call.",
+      "range": {
+        "startLine": 290,
+        "startChar": 7,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "7cb8d5bdafdfea90224afcdb9b5b4abe6d9c5692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
