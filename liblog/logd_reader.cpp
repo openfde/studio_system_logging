@@ -281,8 +281,16 @@ static int logdOpen(struct logger_list* logger_list) {
     return sock;
   }
 
-  sock = socket_local_client("logdr", SOCK_SEQPACKET,
-                             (logger_list->mode & ANDROID_LOG_NONBLOCK) ? true : false);
+  /* Set timeouts for non-blocking mode but not if wrapping mode is also set.
+   * Wrapping mode intructs logd to wake the client when the log is about to
+   * wrap(get prunned) to minimize CPU usage so the socket should stay open for
+   * up to 2hours.*/
+  sock = socket_local_client(
+      "logdr", SOCK_SEQPACKET,
+      ((logger_list->mode & ANDROID_LOG_NONBLOCK) && !(logger_list->mode & ANDROID_LOG_WRAP))
+          ? true
+          : false);
+
   if (sock <= 0) {
     if ((sock == -1) && errno) {
       return -errno;
