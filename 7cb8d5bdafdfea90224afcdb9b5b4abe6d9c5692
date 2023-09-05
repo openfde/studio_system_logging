@@ -22,6 +22,30 @@
       },
       "revId": "7cb8d5bdafdfea90224afcdb9b5b4abe6d9c5692",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7773aa_fc601d80",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1966075
+      },
+      "writtenOn": "2023-09-05T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fd5338c_84f3572c",
+      "range": {
+        "startLine": 290,
+        "startChar": 7,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "7cb8d5bdafdfea90224afcdb9b5b4abe6d9c5692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
