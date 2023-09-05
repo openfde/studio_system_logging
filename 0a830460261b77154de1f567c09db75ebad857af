@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b03775d_67e91ba0",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-09-05T18:44:39Z",
+      "side": 1,
+      "message": "(i\u0027m struggling to understand what \"non-blocking wrapping mode\" would even mean ... they sound like they\u0027re mutually exclusive?)",
+      "revId": "0a830460261b77154de1f567c09db75ebad857af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5ef974_b45cca8e",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-09-05T18:44:39Z",
+      "side": 1,
+      "message": "pruned",
+      "range": {
+        "startLine": 287,
+        "startChar": 14,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "0a830460261b77154de1f567c09db75ebad857af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
