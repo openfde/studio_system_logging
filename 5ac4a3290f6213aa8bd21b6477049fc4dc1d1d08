@@ -161,6 +161,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b0a07b_a32aeea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1402878
+      },
+      "writtenOn": "2023-09-06T09:55:49Z",
+      "side": 1,
+      "message": "Support for the last 4.14 and 4.19 kernels runs out in Jan 2024.\n\nSo, it is safe to say there is nothing older than 4.14 supported in V.\n\nhttps://source.android.com/docs/core/architecture/kernel/android-common#compatibility-matrix",
+      "parentUuid": "d53bbcf5_7040efea",
+      "revId": "5ac4a3290f6213aa8bd21b6477049fc4dc1d1d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e715e0ff_0562b96a",
