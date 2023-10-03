@@ -22,6 +22,30 @@
       },
       "revId": "5ada29e87c9ce7ad60d576977ca67fd9adc7ba65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d63225_d582d9ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-10-03T15:54:54Z",
+      "side": 1,
+      "message": "I\u0027ve kept the \"Test:\" line, but agree on removing the other two.  Not resolving just in case you wanted the \"Test:\" line removed too.",
+      "parentUuid": "45adbf0b_8caffdfc",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "5ada29e87c9ce7ad60d576977ca67fd9adc7ba65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
