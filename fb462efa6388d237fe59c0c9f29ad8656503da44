@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbd3a00_46e3d78b",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-10-11T15:29:23Z",
+      "side": 1,
+      "message": "is it worth having two different timeouts? do we ever see non-tail timeouts in practice? simpler to just bump this to 5s, and i think no-one will even notice?",
+      "revId": "fb462efa6388d237fe59c0c9f29ad8656503da44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
