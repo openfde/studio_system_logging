@@ -45,6 +45,30 @@
       },
       "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a389062_0c9de35f",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2056052
+      },
+      "writtenOn": "2023-10-11T10:46:27Z",
+      "side": 1,
+      "message": "Using the c++ parser gives a way to specify a useful default value that will be used if this is does not have a proper numeric value.",
+      "parentUuid": "b588fd77_b9ecbfb3",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
