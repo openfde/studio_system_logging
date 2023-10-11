@@ -69,6 +69,30 @@
       },
       "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8261b1_72679a2e",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-10-11T15:48:59Z",
+      "side": 1,
+      "message": "doesn\u0027t the init syntax let you supply a default too? (i know we _talked_ about that, but did it not get implemented?)\n\nthe getprop command _definitely_ does, because i know where that code lives so i actually checked that one :-)",
+      "parentUuid": "2a389062_0c9de35f",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
