@@ -40,9 +40,13 @@
 
 #include "logger.h"
 
+// Socket timeouts (in seconds) for regular and tail operations.
+#define LIBLOG_DEFAULT_SOCK_TIMEOUT_S 2
+#define LIBLOG_TAIL_SOCK_TIMEOUT_S 5
+
 // Connects to /dev/socket/<name> and returns the associated fd or returns -1 on error.
 // O_CLOEXEC is always set.
-static int socket_local_client(const std::string& name, int type, bool timeout) {
+static int socket_local_client(const std::string& name, int type, long timeout) {
   sockaddr_un addr = {.sun_family = AF_LOCAL};
 
   std::string path = "/dev/socket/" + name;
@@ -58,8 +62,8 @@ static int socket_local_client(const std::string& name, int type, bool timeout) 
 
   if (timeout) {
     // Sending and receiving messages should be instantaneous, but we don't want to wait forever if
-    // logd is hung, so we set a gracious 2s timeout.
-    struct timeval t = {2, 0};
+    // logd is hung, so we set a timeout.
+    struct timeval t = {timeout, 0};
     if (setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &t, sizeof(t)) == -1) {
       return -1;
     }
@@ -82,7 +86,7 @@ ssize_t SendLogdControlMessage(char* buf, size_t buf_size) {
   size_t len;
   char* cp;
   int errno_save = 0;
-  int sock = socket_local_client("logd", SOCK_STREAM, true);
+  int sock = socket_local_client("logd", SOCK_STREAM, LIBLOG_DEFAULT_SOCK_TIMEOUT_S);
   if (sock < 0) {
     return sock;
   }
@@ -275,7 +279,7 @@ int android_logger_set_prune_list(struct logger_list* logger_list, const char* b
 static int logdOpen(struct logger_list* logger_list) {
   char buffer[256], *cp, c;
   int ret, remaining, sock;
-  bool set_timeout;
+  long socket_timeout = 0;
 
   sock = atomic_load(&logger_list->fd);
   if (sock > 0) {
@@ -286,10 +290,16 @@ static int logdOpen(struct logger_list* logger_list) {
    * Wrapping mode intructs logd to wake the client when the log is about to
    * wrap(get pruned) to minimize CPU usage so the socket should stay open for
    * up to 2hours.*/
-  set_timeout = (logger_list->mode & ANDROID_LOG_NONBLOCK) &&
-                !(logger_list->mode & ANDROID_LOG_WRAP);
+  if ((logger_list->mode & ANDROID_LOG_NONBLOCK) && !(logger_list->mode & ANDROID_LOG_WRAP)) {
+    if (logger_list->tail) {
+      // Tail is an expensive operation, so use a different timeout.
+      socket_timeout = LIBLOG_TAIL_SOCK_TIMEOUT_S;
+    } else {
+      socket_timeout = LIBLOG_DEFAULT_SOCK_TIMEOUT_S;
+    }
+  }
 
-  sock = socket_local_client("logdr", SOCK_SEQPACKET, set_timeout);
+  sock = socket_local_client("logdr", SOCK_SEQPACKET, socket_timeout);
 
   if (sock <= 0) {
     if ((sock == -1) && errno) {
