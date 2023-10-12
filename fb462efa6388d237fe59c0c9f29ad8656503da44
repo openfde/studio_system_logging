@@ -16,6 +16,24 @@
       "message": "is it worth having two different timeouts? do we ever see non-tail timeouts in practice? simpler to just bump this to 5s, and i think no-one will even notice?",
       "revId": "fb462efa6388d237fe59c0c9f29ad8656503da44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6bf0b5_ec3cbc20",
+        "filename": "liblog/logd_reader.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1966075
+      },
+      "writtenOn": "2023-10-12T07:02:24Z",
+      "side": 1,
+      "message": "Makes perfect sense. Will not affect regular operations. Thanks for suggesting!",
+      "parentUuid": "efbd3a00_46e3d78b",
+      "revId": "fb462efa6388d237fe59c0c9f29ad8656503da44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
