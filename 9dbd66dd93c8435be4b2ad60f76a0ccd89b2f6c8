@@ -117,6 +117,30 @@
       },
       "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca835ab9_dd764d70",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-10-12T16:19:01Z",
+      "side": 1,
+      "message": "but `-r` already does that --- you end up with a no-op either way. i\u0027d argue that the \"fail early\" behavior of `-r` is better because you get an error, rather than silently getting a value you didn\u0027t ask for.",
+      "parentUuid": "30f41ea1_6629aef3",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
