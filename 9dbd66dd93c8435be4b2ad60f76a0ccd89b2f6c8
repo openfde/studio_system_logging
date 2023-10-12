@@ -93,6 +93,30 @@
       },
       "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f41ea1_6629aef3",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2056052
+      },
+      "writtenOn": "2023-10-12T16:10:37Z",
+      "side": 1,
+      "message": "I\u0027m always scared for things that expand as command arguments. \nsetprop persist.debug.logd.audit.rate \"42 -m BAD-MAGIC\".\nThe auditctl is the part that knows what input that can be valid and should to that check internally to be sure. Better safe than sorrow.",
+      "parentUuid": "9a8261b1_72679a2e",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
