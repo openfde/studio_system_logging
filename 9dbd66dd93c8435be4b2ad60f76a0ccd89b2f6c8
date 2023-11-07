@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfddf7c_2da98794",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2023-11-07T10:01:30Z",
+      "side": 1,
+      "message": "Removed in patchset2.",
+      "parentUuid": "f6e6c892_77d90c26",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b588fd77_b9ecbfb3",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "but `-r` already does that --- you end up with a no-op either way. i\u0027d argue that the \"fail early\" behavior of `-r` is better because you get an error, rather than silently getting a value you didn\u0027t ask for.",
       "parentUuid": "30f41ea1_6629aef3",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "9dbd66dd93c8435be4b2ad60f76a0ccd89b2f6c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bb530c_c27e886b",
+        "filename": "logd/auditctl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2023-11-07T10:01:30Z",
+      "side": 1,
+      "message": "To clarify, Peter was worried about \"shell-style\" variable expansion. AFAICT, init keeps expanded properties intact (arguments are space-split only *before* expansion), so we should be fine.\n\nPatchset 2 uses init\u0027s syntax for property expansion and defaults.",
+      "parentUuid": "ca835ab9_dd764d70",
       "range": {
         "startLine": 28,
         "startChar": 40,
