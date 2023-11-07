@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5763916a_cd00c8d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-07T16:03:18Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be a _debug_ property, right?\n\nbut persist.logd.audit.rate would sgtm, unless jeffv knows something i don\u0027t...",
+      "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
