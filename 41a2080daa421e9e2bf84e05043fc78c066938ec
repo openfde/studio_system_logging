@@ -34,6 +34,24 @@
       "parentUuid": "5763916a_cd00c8d7",
       "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb642654_3ba26031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-09T15:55:44Z",
+      "side": 1,
+      "message": "heh, yeah, my worry was that it might be _more_ permissive than security would like, but i defer to jeffv for that...\n\n(it would be good to have some docs about making this kind of decision, but the only mention of `persist.debug.` i found on source.android.com wasn\u0027t relevant. +jiyong in case he\u0027s aware of any good documentation from when we was involved in adding more selinux labels to properties...)",
+      "parentUuid": "bacdb187_784306de",
+      "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
