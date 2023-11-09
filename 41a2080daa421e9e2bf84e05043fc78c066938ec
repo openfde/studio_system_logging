@@ -16,6 +16,24 @@
       "message": "this shouldn\u0027t be a _debug_ property, right?\n\nbut persist.logd.audit.rate would sgtm, unless jeffv knows something i don\u0027t...",
       "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacdb187_784306de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2023-11-09T10:44:20Z",
+      "side": 1,
+      "message": "I don\u0027t know if your objection is that debug properties are too permissive or not permissive enough. :)\n\nOur primary usecase is internal, mostly userdebug builds, but it might also be useful to have this available on user builds since SELinux rules can sometimes differ there. It could also be helpful to app developers sometimes.\n\nRemoving .debug would change us from a persist_debug_prop to a logd_prop. The former is settable from shell in userdebug/eng, not sure about the latter. If we decide we want it settable on user, I guess we\u0027d set it to shell_prop explicitly.",
+      "parentUuid": "5763916a_cd00c8d7",
+      "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
