@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3e1c75_67a8cf83",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-09T17:55:51Z",
+      "side": 1,
+      "message": "maybe i\u0027m just not awake yet, but i don\u0027t understand why this is two separate comparisons? why don\u0027t we just change healthdStr to be ?\n```\nstatic const char healthdStr[] \u003d \"healthd: battery \";\n```\nwhat comes between \"healthd\" and \": battery \"?\n\nin fact, why do we even need to look for \": battery \" at all?",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
