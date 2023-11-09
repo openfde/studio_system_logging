@@ -52,6 +52,24 @@
       "parentUuid": "bacdb187_784306de",
       "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86fe2f9_15578315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-11-09T16:20:51Z",
+      "side": 1,
+      "message": "We don\u0027t seem to have a documentation for this, but the comment at [1] looks applicable to here. `persist.debug.*` is discouraged because it is labeled as `persist_debug_prop` which is `core_property_type` which we would like to seal. You may argue that reading this sysprop doesn\u0027t cause any harm, and I agree with that, but we\u0027d better not make any further exceptions to the rule.\n\nI wish you can give a new label to this sysprop and make it writable only by the shell. \n\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/public/property.te;drc\u003d74ced30a63d321491780f9b3cf47dd321165ae8b;l\u003d347",
+      "parentUuid": "eb642654_3ba26031",
+      "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
