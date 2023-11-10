@@ -16,6 +16,24 @@
       "message": "maybe i\u0027m just not awake yet, but i don\u0027t understand why this is two separate comparisons? why don\u0027t we just change healthdStr to be ?\n```\nstatic const char healthdStr[] \u003d \"healthd: battery \";\n```\nwhat comes between \"healthd\" and \": battery \"?\n\nin fact, why do we even need to look for \": battery \" at all?",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a9a53a_9430b8a4",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1962984
+      },
+      "writtenOn": "2023-11-10T02:25:45Z",
+      "side": 1,
+      "message": "{quote}why don\u0027t we just change healthdStr to be ?{quote}\nWe are not the code maintainer for this module, sure, if you want to reduce the healthdStr string length, it will also be fixed this problem, I think. \n\n{quote}in fact, why do we even need to look for \": battery \" at all?{quote}\nBut here our modification is want to address the end of healthd string position. since the condition is looking at the starting address only I think. So here we want to take care of the comparison for whole healthdStr, that\u0027s why we take a look of bettery str.  \nAnd the problem comes from the kernel log for every output line of prefix is changed after linux-5.15 version. it becomes to this kind of prefix, \n[  133.203472][  T374] xxxxxxxxxxx  , \nso make a shift offset with healthdStr. \n\nps: please note, on linux-5.4 version platform, this is not the problem. If you want to reproduce this symptom, take a platform within linux-5.15 version.",
+      "parentUuid": "1f3e1c75_67a8cf83",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
