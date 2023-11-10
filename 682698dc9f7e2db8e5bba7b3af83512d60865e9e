@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4953e79_e89f4f6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2023-11-10T14:17:15Z",
+      "side": 1,
+      "message": "Tested on Sony hardware. Confirmed to build for redfin in AOSP.",
+      "revId": "682698dc9f7e2db8e5bba7b3af83512d60865e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
