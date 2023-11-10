@@ -70,6 +70,24 @@
       "parentUuid": "eb642654_3ba26031",
       "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4a2ddf_a670cc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2023-11-10T06:39:04Z",
+      "side": 1,
+      "message": "Okay, so:\n\n1. Rename to persist.logd.audit.rate.\n2. Upload SELinux policy to label it with a unique label, which shell is allowed to write to.",
+      "parentUuid": "f86fe2f9_15578315",
+      "revId": "41a2080daa421e9e2bf84e05043fc78c066938ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
