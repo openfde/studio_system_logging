@@ -16,6 +16,23 @@
       "message": "Tested on Sony hardware. Confirmed to build for redfin in AOSP.",
       "revId": "682698dc9f7e2db8e5bba7b3af83512d60865e9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e2f5d7_ec7ba94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-10T16:08:31Z",
+      "side": 1,
+      "message": "(annoyingly, since i\u0027m not the owner, i can\u0027t put these two changes together in a topic... this half looks fine to me now, but i\u0027ll treat the need for jeffv\u0027s +2 on the selinux side as the real signal this is okay. i\u0027ll upgrade to +2 if you put these in a topic :-) )",
+      "revId": "682698dc9f7e2db8e5bba7b3af83512d60865e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
