@@ -34,6 +34,24 @@
       "parentUuid": "1f3e1c75_67a8cf83",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7566cd76_a575765f",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-10T20:53:11Z",
+      "side": 1,
+      "message": "well, the \"real\" maintainers have all left the company, so it\u0027s just you and me now :-)\n\ni\u0027ll be honest --- i don\u0027t even understand why healthd is here at all? suspend/resume makes sense: obviously that corresponds to a \"jump\" in time while we\u0027re suspended. but what does healthd\u0027s battery status message have to do with time? (and what does the next comment mean? \"150us late\" for _what_?)\n\nfrom the fact that you\u0027re trying to _fix_ this, i assume you know why this is important, so please tell me (or even better: add a comment) :-)\n\nso, yes, if you think this will work as well with just _one_ string comparison, let\u0027s do that --- that will make it less likely we\u0027ll ever have to come back and fix this again!\n\n(and if not, including the exact kernel log line that\u0027s the counterexample would be useful too!)",
+      "parentUuid": "b5a9a53a_9430b8a4",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
