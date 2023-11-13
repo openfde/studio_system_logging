@@ -104,6 +104,24 @@
       "parentUuid": "7566cd76_a575765f",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4732564b_7fdbd5c6",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2023-11-13T18:16:36Z",
+      "side": 1,
+      "message": "I am also new to this code, but it appears that healthd\u0027s 150us is introduced by http://r.android.com/169582 (logd: klogd: sniff for time correction on Mediatek\n), which leads me to http://r.android.com/161934 (healthd: logd: add timestamp to kernel logged battery messages).\n\nFrom http://r.android.com/161934 it looks like it is trying to parse klog from BatteryMonitor (not from kernel), which currently lives at:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/core/healthd/BatteryMonitor.cpp;l\u003d531;drc\u003d2b1a0599c4530c34b57ba109917904451b55214e\n\nIt appears that the timestamp added by http://r.android.com/161934 (healthd: logd: add timestamp to kernel logged battery messages) is later deleted by http://r.android.com/193907 (logd: isMonotonic improvements).\n\nI am not sure what it is trying to correct honestly. 😞 But I also vote for replacing healthdStr directly.",
+      "parentUuid": "1f61b5d8_0a9ae852",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
