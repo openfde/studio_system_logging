@@ -69,6 +69,24 @@
       "parentUuid": "b5a9a53a_9430b8a4",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61b5d8_0a9ae852",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1962984
+      },
+      "writtenOn": "2023-11-13T02:52:55Z",
+      "side": 1,
+      "message": "{quote}\nsuspend/resume makes sense: obviously that corresponds to a \"jump\" in time while we\u0027re suspended but what does healthd\u0027s battery status message have to do with time?\n{quote}\nI am be honest as well.... , I am not sure why the real owner use \"healthd\" string for the comparison to do the time sync. But from our observation, the healthd print from android would be a period print while the module activate, I think it may be the reason that time sync should be keeping sync for a period of time. And the suspend / resume string, I think from the target , while the system suspend down, the all log on target would be NOT print of since the cpu down, and while the resume wake , the log print up again from the target, so , during the time of suspend and resume, the log is missing, and sure, the time log is missing as well. so the time correction should be sync with \"suspend\" and \"resume\" stage. \n\n{quote}\nfrom the fact that you\u0027re trying to fix this, i assume you know why this is important, so please tell me (or even better: add a comment) :-)\n{quote}\nwhile we are debugging some issue on the target platform, especially on the point of view from linux kernel side, sometime we will check the timestamp log with android user-land side, ex. IOCTL from user-land, with the sample time-line , it\u0027s easier to see the time-line stage for the problem addressing. \nAnd also we will use perfetto for the problem analysis, it\u0027s also a burden that is the user-land and kernel side time stamp is mismatch. \n\nThanks,\nDavidwang",
+      "parentUuid": "7566cd76_a575765f",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
