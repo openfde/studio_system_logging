@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e531694e_e2b47da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962984
+      },
+      "writtenOn": "2023-11-13T03:16:32Z",
+      "side": 1,
+      "message": "https://gerrit.pixelexperience.org/plugins/gitiles/system_core/+/acb1ddf56c98a75a49b263f99ef07ce361dc4323\n\nwe found the real thinking of the healthd string comparison. \n\n\"periodic notification \" \n\nI think this is main idea.",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3e1c75_67a8cf83",
