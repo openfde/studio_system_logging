@@ -304,6 +304,11 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
         }
         buf = cp;
 
+        if (len > 8 && cp[0] == '[' && cp[7] == ']' && isdigit(cp[6])) {
+            cp += 8;
+            len -= 8;
+        }
+
         const char* b;
         if (((b = android::strnstr(cp, len, suspendStr))) &&
             (((b += strlen(suspendStr)) - cp) < len)) {
