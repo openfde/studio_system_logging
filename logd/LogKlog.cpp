@@ -298,6 +298,10 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
     }
     if (cp) {
         len -= cp - buf;
+        if (len > 8 && cp[0] == '[' && cp[7] == ']' && isdigit(cp[6])) {
+            cp += 8;
+            len -= 8;
+        }
         if ((len > 0) && isspace(*cp)) {
             ++cp;
             --len;
