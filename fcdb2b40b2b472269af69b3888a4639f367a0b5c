@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1300c2e6_3993f560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-17T23:28:21Z",
+      "side": 1,
+      "message": "()",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f3e1c75_67a8cf83",
         "filename": "logd/LogKlog.cpp",
         "patchSetId": 2
@@ -138,6 +155,24 @@
       "side": 1,
       "message": "\u003e https://gerrit.pixelexperience.org/plugins/gitiles/system_core/+/acb1ddf56c98a75a49b263f99ef07ce361dc4323\n\n\nah, okay, reading through the (sadly internal-only) bug that that references, it looks like this was a hack to try to deal with the fact that there might be drift on boot, before the first suspend/resume. interestingly, the comments on the bug seem to admit that this doesn\u0027t work very well, and present https://android-review.googlesource.com/c/platform/system/core/+/193907 as a better solution (as elsk@ pointed out).\n\nso, yes, i think we should probably delete this code here, and if it _does_ turn out to still be a problem, try to fix it better? (if we\u0027re not doing this frequently and/or early enough, we could just base it on time and/or number of logged messages since the last time we tried to correct?)\n\ni note also that there\u0027s similar but dead (?) code in system/logging/liblog/logprint.cpp:\n```\n        } else if (((e \u003d strstr(line, healthd))) \u0026\u0026\n                   ((e \u003d strstr(e + sizeof(healthd) - 1, battery)))) {\n          /* NB: healthd is roughly 150us late, worth the price to\n           * deal with ntp-induced or hardware clock drift. */\n          e +\u003d sizeof(battery) - 1;\n```\n(i\u0027ve sent out https://android-review.googlesource.com/c/platform/system/logging/+/2828490 to remove that.)",
       "parentUuid": "4732564b_7fdbd5c6",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c007e7_a516b3af",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-17T23:28:21Z",
+      "side": 1,
+      "message": "see https://android-review.git.corp.google.com/c/platform/system/logging/+/2832732 where mtk have actually implemented the \"on a timer\" suggestion...",
+      "parentUuid": "ac328890_709fb145",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
