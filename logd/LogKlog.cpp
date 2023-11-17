@@ -26,6 +26,7 @@
 #include <sys/prctl.h>
 #include <sys/uio.h>
 #include <syslog.h>
+#include <time.h>
 
 #include <private/android_filesystem_config.h>
 #include <private/android_logger.h>
@@ -197,6 +198,7 @@ char* android::log_strntok_r(char* s, ssize_t& len, char*& last,
     // NOTREACHED
 }
 
+static time_t last_correction_time_utc = time(nullptr);
 log_time LogKlog::correction = (log_time(CLOCK_REALTIME) < log_time(CLOCK_MONOTONIC))
                                        ? log_time(log_time::EPOCH)
                                        : (log_time(CLOCK_REALTIME) - log_time(CLOCK_MONOTONIC));
@@ -313,15 +315,6 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
                    (((b += strlen(resumeStr)) - cp) < len)) {
             len -= b - cp;
             calculateCorrection(now, b, len);
-        } else if (((b = android::strnstr(cp, len, healthdStr))) &&
-                   (((b += strlen(healthdStr)) - cp) < len) &&
-                   ((b = android::strnstr(b, len -= b - cp, batteryStr))) &&
-                   (((b += strlen(batteryStr)) - cp) < len)) {
-            // NB: healthd is roughly 150us late, so we use it instead to
-            //     trigger a check for ntp-induced or hardware clock drift.
-            log_time real(CLOCK_REALTIME);
-            log_time mono(CLOCK_MONOTONIC);
-            correction = (real < mono) ? log_time(log_time::EPOCH) : (real - mono);
         } else if (((b = android::strnstr(cp, len, suspendedStr))) &&
                    (((b += strlen(suspendedStr)) - cp) < len)) {
             len -= b - cp;
@@ -344,6 +337,16 @@ log_time LogKlog::sniffTime(const char*& buf, ssize_t len, bool reverse) {
                 } else {
                     correction += real;
                 }
+            }
+        } else {
+            time_t current_time_utc = time(nullptr);
+            if (current_time_utc < last_correction_time_utc ||
+                current_time_utc - last_correction_time_utc > 60) {
+                log_time real(CLOCK_REALTIME);
+                log_time mono(CLOCK_MONOTONIC);
+                correction = (real < mono) ? log_time(log_time::EPOCH) : (real - mono);
+
+                last_correction_time_utc = current_time_utc;
             }
         }
 
