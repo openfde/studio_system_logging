@@ -16,6 +16,24 @@
       "message": "ah, interesting... see the related discussion on https://android-review.googlesource.com/c/platform/system/logging/+/2405598 where i was suggesting we delete this code completely.\n\ni hadn\u0027t thought of devices without batteries. (despite the fact that there\u0027s a TV running Android in the room i\u0027m typing this in!)\n\nobviously deleting that code would solve this problem in a very literal way, but -- like on the other change -- i\u0027m curious whether that would that leave your devices with clock synchronization problems?\n\nif so, we\u0027ll want to use one of the alternative mechanisms (time or number of logged messages) i suggested in my comment on the other change. (i\u0027ll be out all next week, so let me know if you have chance to try implementing and testing either of those options.)",
       "revId": "42202ca78a4883c7cf64fd1d1d90134261da06c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47f8c66_09191fc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2007245
+      },
+      "writtenOn": "2023-11-17T11:55:02Z",
+      "side": 1,
+      "message": "The clock synchronization problems still exists after removing the dead code,\nso I tried to implement the time based mechanism to correct time every 60 seconds, the frequency is almost the same as before.",
+      "parentUuid": "1ddb277b_a437e3b1",
+      "revId": "42202ca78a4883c7cf64fd1d1d90134261da06c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
