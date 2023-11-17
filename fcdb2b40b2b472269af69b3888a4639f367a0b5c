@@ -175,6 +175,24 @@
       "parentUuid": "ac328890_709fb145",
       "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debb45f2_0863167c",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-17T23:29:40Z",
+      "side": 1,
+      "message": "(gah, stupid url rewriting... https://android-review.googlesource.com/c/platform/system/logging/+/2832732)",
+      "parentUuid": "91c007e7_a516b3af",
+      "revId": "fcdb2b40b2b472269af69b3888a4639f367a0b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
