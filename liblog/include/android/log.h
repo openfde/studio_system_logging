@@ -105,6 +105,14 @@ int __android_log_write(int prio, const char* tag, const char* text);
 int __android_log_print(int prio, const char* tag, const char* fmt, ...)
     __attribute__((__format__(printf, 3, 4)));
 
+int __android_log_print_ext(
+        android_LogPriority prio,
+        const char* tag,
+        const char* file,
+        unsigned int line,
+        const char* fmt,
+        ... );
+
 /**
  * Equivalent to `__android_log_print`, but taking a `va_list`.
  * (If `__android_log_print` is like `printf`, this is like `vprintf`.)

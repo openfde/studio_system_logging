@@ -8,6 +8,7 @@ LIBLOG {
     __android_log_print;
     __android_log_vprint;
     __android_log_write;
+    __android_log_print_ext;
   local:
     *;
 };

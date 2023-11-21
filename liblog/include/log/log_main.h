@@ -87,6 +87,14 @@ extern int __fake_use_va_args(int, ...);
 #define android_vprintLog(prio, cond, tag, ...) \
   __android_log_vprint(prio, tag, __VA_ARGS__)
 
+int __android_log_print_ext(
+        android_LogPriority prio,
+        const char* tag,
+        const char* file,
+        unsigned int line,
+        const char* fmt,
+        ... );
+
 /*
  * Log macro that allows you to specify a number for the priority.
  */
@@ -332,6 +340,9 @@ extern int __fake_use_va_args(int, ...);
  *
  * The second argument may be NULL or "" to indicate the "global" tag.
  */
+#define ALOG(priority, tag, ...) __android_log_print_ext(ANDROID_##priority, tag, \
+    __FILE__, __LINE__, ##__VA_ARGS__)
+
 #ifndef ALOG
 #define ALOG(priority, tag, ...) LOG_PRI(ANDROID_##priority, tag, __VA_ARGS__)
 #endif
