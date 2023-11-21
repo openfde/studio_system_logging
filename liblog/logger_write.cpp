@@ -405,6 +405,35 @@ int __android_log_vprint(int prio, const char* tag, const char* fmt, va_list ap)
   return 1;
 }
 
+int __android_log_print_ext(
+    android_LogPriority prio,
+    const char* tag,
+    const char* file,
+    unsigned int line,
+    const char* fmt,
+    ... )
+{
+  char buf[LOG_BUF_SIZE] = { 0x00 };
+  if (fmt) {
+    va_list vaList;
+    va_start( vaList, fmt );
+    vsnprintf( buf, LOG_BUF_SIZE - 1, fmt, vaList );
+    va_end( vaList );
+  }
+
+  __android_log_message log_message;
+  log_message.struct_size = sizeof(__android_log_message);
+  log_message.buffer_id = LOG_ID_MAIN;
+  log_message.priority = prio;
+  log_message.tag = tag;
+  log_message.file = file;
+  log_message.line = line;
+  log_message.message = buf;
+
+  __android_log_write_log_message( &log_message );
+  return 0;
+}
+
 int __android_log_print(int prio, const char* tag, const char* fmt, ...) {
   ErrnoRestorer errno_restorer;
 
