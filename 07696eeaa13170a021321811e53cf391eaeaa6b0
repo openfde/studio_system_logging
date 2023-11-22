@@ -88,6 +88,24 @@
       "parentUuid": "932381b1_7f1e11f4",
       "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade7f1ae_44b5b97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2023-11-22T19:31:35Z",
+      "side": 1,
+      "message": "From another perspective, this will increase the size of each log entry because it is a system-wide change. As a consequence, if you do not increase log buffer size in the same change, this will result in more truncated logs (that is, you keep less early logs).\n\nre \n\n\u003e The users can use __android_log_set_logger to determine to print file and line information or not. So they have a choice here:\n\nThat is true, but I think the default should be to NOT print the contextual information. Then, a user can opt-into printing contextual information by calling set_logger(). (meme related: https://xkcd.com/1172/)\n\n-----\n\n(Just FYI: update_engine (shared with ChromeOS) uses a different log library (libbrillo IIRC) that does include contextual information. In Android, the log functionality is just a wrapper over liblog with file \u0026 line info. That being said, I do not recommend using it outside of update_engine because it is heavy-weighted.)",
+      "parentUuid": "32f2be63_13563099",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
