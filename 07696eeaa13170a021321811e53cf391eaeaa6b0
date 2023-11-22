@@ -52,6 +52,24 @@
       "parentUuid": "a2221d5a_a8e3f6a7",
       "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932381b1_7f1e11f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-22T01:56:35Z",
+      "side": 1,
+      "message": "The users can use __android_log_set_logger to determine to print file and line information or not. So they have a choice here:\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/logging/liblog/include/android/log.h;l\u003d245",
+      "parentUuid": "49b905bb_6c087d2c",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
