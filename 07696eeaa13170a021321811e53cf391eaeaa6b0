@@ -34,6 +34,24 @@
       "parentUuid": "bf222015_debf0d5b",
       "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b905bb_6c087d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-11-22T01:49:50Z",
+      "side": 1,
+      "message": "I think the users should at least have a choice on whether to have the contextual info in their log message or not. We must not do that at the system-level unconditionally. Perhaps introducing another macro other than `ALOG*`, or guard this behind a build flag so that the function name etc. get emitted only in the builds with the flag on?\n\nI\u0027d like to defer the decision to Elliott who I believe is owning this library.",
+      "parentUuid": "a2221d5a_a8e3f6a7",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
