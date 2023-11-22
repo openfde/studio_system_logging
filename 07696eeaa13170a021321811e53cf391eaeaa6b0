@@ -70,6 +70,24 @@
       "parentUuid": "49b905bb_6c087d2c",
       "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f2be63_13563099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-11-22T02:01:32Z",
+      "side": 1,
+      "message": "Yeah, but in this change, you re-defined ALOG where everybody uses.",
+      "parentUuid": "932381b1_7f1e11f4",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
