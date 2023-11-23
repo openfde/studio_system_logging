@@ -106,6 +106,24 @@
       "parentUuid": "32f2be63_13563099",
       "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8336d4cc_3175af3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-23T14:07:48Z",
+      "side": 1,
+      "message": "Many logging component from Android source code already contain file name and line information.\nFor example, from libchrome and libbase, we can use LOG(INFO) \u003c\u003c \"I\u0027m a log line.\"; Then, it will\nprint log source file name and line number, that\u0027s very useful. So I suggest that we can enable this\nfeature for ALOG also as default.\n\nIf you do not agree with enabling this in Android ALOG, then I have these suggestions:\n1. Enable this as default( you do not agree ).\n2. Add a build flag( #define marco ) to enable this feature, and [enable] it as default; user can decide to disable it or not( remove the flag ). Since most of android system is running on cell phone or carkit, or other high performance platform. For these lower performance platform such as watch devices, user can disable this.\n3. Add a build flag( #define marco ) to enable this feature, and [disable] it as default; user can decide to enable it or not( remove the flag ).\n4. Add a property to control if adding file name and line number or not. But property component may use ALOG internally.\n5. Other methods.\n\nHope you can agree one of these.",
+      "parentUuid": "ade7f1ae_44b5b97c",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
