@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d19b399_1b7ca9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-24T12:24:51Z",
+      "side": 1,
+      "message": "Yes, you are right.\nAs default, libbase will will ignore file name and line number but user can register customed log callback to get more useful information. So we have more choice there.\nAnd actually, in liblog library it will also ignore file name and line number information also.\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/libchrome/base/logging.cc;l\u003d928;drc\u003d563009ea45dfad1b2c911b17de613d8a4844dea9\nBut from libchrome library, it will present file name and line information as default.",
+      "parentUuid": "fcc0ed7a_d0d5e4a4",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a60ef320_74d418b9",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 2
@@ -157,6 +175,30 @@
       "writtenOn": "2023-11-24T02:14:23Z",
       "side": 1,
       "message": "Is this enough?  `__android_log_logd_logger` does not use `file` and `line`. See [1]. File and line are printed only when the log sink is set to stderr. [2]\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:system/logging/liblog/logger_write.cpp;drc\u003d74c4f1a1777cfa7e621033b6be2f6b92b7066d73;l\u003d335\n\n[2] https://cs.android.com/android/platform/superproject/main/+/main:system/logging/liblog/logger_write.cpp;drc\u003d74c4f1a1777cfa7e621033b6be2f6b92b7066d73;l\u003d276",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 50
+      },
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29a9244_e280acd1",
+        "filename": "liblog/logger_write.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-24T12:24:51Z",
+      "side": 1,
+      "message": "Yes, as default, __android_log_logd_logger will not use file and line member.\nSo that is as you expected, if user do not register any callback, finally, __android_log_logd_logger will work and ignore file and line number.\nBut we can offer more choice to user with this patch, isn\u0027t?\n\nThanks very much, really.\nIn fact we need this choice.",
+      "parentUuid": "a60ef320_74d418b9",
       "range": {
         "startLine": 428,
         "startChar": 0,
