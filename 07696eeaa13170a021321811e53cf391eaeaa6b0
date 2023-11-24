@@ -162,6 +162,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead0c427_9f2c207a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-24T12:35:48Z",
+      "side": 1,
+      "message": "With this patch, the user can register a callback to show file and line number.\nFor example( not the best one ):\n\nextern \"C\" void __android_logger_function_costumed( const struct __android_log_message* log_message )\n{\n    const char* file \u003d log_message-\u003efile;\n    const char* split \u003d file;\n    while( file \u0026\u0026 *( file++ ) !\u003d \u0027\\0\u0027 )\n    {\n        if( \u0027/\u0027 \u003d\u003d *file || \u0027\\\\\u0027 \u003d\u003d *file )\n        {\n            split \u003d file + 1;\n        }\n    }\n\n    if( !split )\n    {\n        split \u003d \"Unknown\";\n    }\n\n    std::string str;\n    str.append( \"[\" ).append( split ).append( \":\" ).append( std::to_string( log_message-\u003eline ) );\n    str.append( \"] \" ).append( log_message-\u003emessage );\n\n    __android_log_message new_log \u003d *log_message;\n    new_log.message \u003d str.c_str();\n    __android_log_logd_logger( \u0026new_log );\n}\n\nAnd user can select proper chance( yes, from the process beginning ) to call:\n__android_log_set_logger(\u0026 __android_logger_function_costumed);\n\nThen we can track issue easier.",
+      "parentUuid": "7d19b399_1b7ca9f6",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a60ef320_74d418b9",
