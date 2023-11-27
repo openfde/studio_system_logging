@@ -16,6 +16,24 @@
       "message": "A couple drive-by thoughts.\n\nFirst and foremost, great find and thanks for the work here.\n\nI wonder if, instead of deleting the code, we\u0027d want to consider moving it into a helper function, and introduce a compile-time conditional variable for calling into that function.  i.e. something like:\n\n```\n#if ANDROID_LOGD_USE_LONG_THREAD_NAMES\nretval \u003d tidToLongNameHelper(tid, retval);\n#endif\n```\n\nin the main function.  And then I\u0027d suggest only defining that variable non-zero for `eng` builds (not `userdebug`, and obviously not `user`).\n\nI don\u0027t think we want this to be a runtime conditional, but it seems like this could be useful information for `eng` builds, and I think we\u0027re less worried about performance there?\n\nI\u0027m marking this comment \"Resolved\", because that\u0027s just a suggestion and not in anyway a blocker.  It\u0027s possible this is a bad idea if we have automated infrastructure parsing these logs, and the logic needs to be different for `eng` and non-`eng` builds (although said logic will need to change anyway, and be aware of both styles if it parses older logs).\n\nThanks!",
       "revId": "d7148e4739d1b2b31630e5645bdf2f746657f81c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246b3157_3c5eb120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-11-27T19:52:23Z",
+      "side": 1,
+      "message": "In a side conversation, Zimuzo mentioned not wanting to keep this logic in `eng` builds either, to avoid creating a performance distraction that might get people noticing something we\u0027ve already solved.  That\u0027s a great counterargument, and I\u0027m fine with landing this as is.\n\nI\u0027ll defer to enh@ for the +2, but giving a +1 to make it clear I consider this comment fully resolved.",
+      "parentUuid": "1edbc7ae_d5caa358",
+      "revId": "d7148e4739d1b2b31630e5645bdf2f746657f81c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
