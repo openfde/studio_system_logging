@@ -16,6 +16,40 @@
       "message": "Hi Elliott, can you PTAL. Thanks!",
       "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55602845_8bfa2269",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-28T01:35:41Z",
+      "side": 1,
+      "message": "what\u0027s the race here?",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0baba0_17f001af",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-28T01:35:41Z",
+      "side": 1,
+      "message": "do we actually need any of this crap? can we just use https://source.corp.google.com/h/android/platform/superproject/main/+/main:system/libbase/include/android-base/properties.h;l\u003d77?q\u003dCachedProp\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main%20-file:prebuilts%2Fvndk%2F%20-file:prebuilts%2Fruntime%2F instead?",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
