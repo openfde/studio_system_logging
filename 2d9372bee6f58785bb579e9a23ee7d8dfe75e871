@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f56b457_b2bd57d0",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2023-11-28T14:52:23Z",
+      "side": 1,
+      "message": "I _think_ it refers to a case when some other thread has grabbed the lock and is updating the property, but either hasn\u0027t finished or it hasn\u0027t propagated to the current thread\u0027s cpu cache, so it can get a pretty stale value.",
+      "parentUuid": "55602845_8bfa2269",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a0baba0_17f001af",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-28T01:35:41Z",
       "side": 1,
       "message": "do we actually need any of this crap? can we just use https://source.corp.google.com/h/android/platform/superproject/main/+/main:system/libbase/include/android-base/properties.h;l\u003d77?q\u003dCachedProp\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main%20-file:prebuilts%2Fvndk%2F%20-file:prebuilts%2Fruntime%2F instead?",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fe88c7_d6291177",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2023-11-28T14:52:23Z",
+      "side": 1,
+      "message": "CachedProperty is implemented in libbase and it already depends on liblog, so I think I can only use header only stuff without causing a dependency loop.",
+      "parentUuid": "6a0baba0_17f001af",
       "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
