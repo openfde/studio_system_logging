@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b05e4df_22be8aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-28T11:15:09Z",
+      "side": 1,
+      "message": "OK. So we cannot add these information for existing code.\nThere is no choice for developer or user.",
+      "parentUuid": "9d8c4767_758200b5",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a60ef320_74d418b9",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 2
