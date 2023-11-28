@@ -62,6 +62,23 @@
       "message": "or should we just disable `-S`? that was the question on https://buganizer.corp.google.com/issues/235157236. if we do, we can actually delete _all_ of this.\n\ni\u0027d be more tempted to disable `-S` than just make its output worse, if only because people are more likely to notice (and complain!) much sooner if we break it completely. (and if someone does notice, we\u0027ll know who to talk to about whether or not they care about thread name truncation or process name truncation...)",
       "revId": "cf97cc48ebd75cd7e7a145f1c51d5f78579352db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25c7bfe_151b7159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2023-11-28T00:47:05Z",
+      "side": 1,
+      "message": "Just FYI, I\u0027m planning to change access_remote_vm() to take per-vma lock instead of mmap_lock (b/307318224). Once that is done the mmap_lock contention should not be an issue for this usecase.",
+      "revId": "cf97cc48ebd75cd7e7a145f1c51d5f78579352db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
