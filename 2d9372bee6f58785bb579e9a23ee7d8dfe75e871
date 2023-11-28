@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbf7304c_3b8ea1de",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2023-11-28T15:07:07Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t quite get your suggestion - what should I delete?\nI can change it to always wait for a successful lock acquisition - this lock is extremely unlikely to have any contention anyway.",
+      "parentUuid": "00629114_d4ea6e36",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a0baba0_17f001af",
         "filename": "liblog/properties.cpp",
         "patchSetId": 4
