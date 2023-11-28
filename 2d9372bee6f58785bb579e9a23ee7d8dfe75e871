@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea62ae61_1bbdedb5",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2023-11-28T16:16:56Z",
+      "side": 1,
+      "message": "I\u0027ll submit it as is and will replace it with a lock_guard in a follow-up together with removing the property caching code when CachedProperty is available.",
+      "parentUuid": "95697d27_59ce9ac6",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a0baba0_17f001af",
