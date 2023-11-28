@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00629114_d4ea6e36",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-28T14:59:51Z",
+      "side": 1,
+      "message": "sorry, i\u0027d not paid sufficient attention to the `if (pthread_mutex_trylock(\u0026security_lock))` line --- this is actually the \"we _didn\u0027t_ get the lock\" case.\n\nyeah, the sooner this is deleted the better.",
+      "parentUuid": "4f56b457_b2bd57d0",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a0baba0_17f001af",
