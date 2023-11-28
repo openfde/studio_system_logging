@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abf1a847_589516a8",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-28T15:23:02Z",
+      "side": 1,
+      "message": "no, i meant we should switch this all over to CachedProperty. i\u0027d misread your other comment as implying that libbase CachedProperty was already header-only, not that it isn\u0027t. +jmgao because i don\u0027t see any reason why we can\u0027t just make libbase CachedProperty header-only? (and even if there is, we should probably make the lower-level bionic CachedProperty [that is header-only] more widely available.)\n\nbut, yeah, i can come back and do that cleanup. for now, just remove this bit of cruft.\n\n(i note also that the better implementation in CachedProperty doesn\u0027t even need a mutex, so we can delete all the other trylock cruft in this file if we can switch over.)",
+      "parentUuid": "bbf7304c_3b8ea1de",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a0baba0_17f001af",
         "filename": "liblog/properties.cpp",
         "patchSetId": 4
