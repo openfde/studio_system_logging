@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95697d27_59ce9ac6",
+        "filename": "liblog/properties.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-11-28T16:09:43Z",
+      "side": 1,
+      "message": "(+2ing anyway since the pthread_mutex_trylock() awfulness isn\u0027t a regression...)",
+      "parentUuid": "abf1a847_589516a8",
+      "revId": "2d9372bee6f58785bb579e9a23ee7d8dfe75e871",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a0baba0_17f001af",
         "filename": "liblog/properties.cpp",
         "patchSetId": 4
