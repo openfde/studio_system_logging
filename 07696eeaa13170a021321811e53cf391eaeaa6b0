@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e64c01b1_631c984a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-11-29T03:51:22Z",
+      "side": 1,
+      "message": "Elliott, \n\nI\u0027d like to clarify one thing. I don\u0027t think the entirety of this CL doesn\u0027t make sense. The behavior of `ALOG*` and `LOG(..) \u003c\u003c` certainly differs, and it may be worth fixing the differences.",
+      "parentUuid": "4b05e4df_22be8aea",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a60ef320_74d418b9",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 2
