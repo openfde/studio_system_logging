@@ -252,6 +252,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec9a22ea_38a57d02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968840
+      },
+      "writtenOn": "2023-11-30T02:37:07Z",
+      "side": 1,
+      "message": "Hello @enh@google.com\n  As Jiyong\u0027s clarification, we can add this feature for ALOG* also. Since there are many code lines used ALOG* but we need analyse existing code sometime, if we have a choice to display the file name and line number, then it is easier. But we cannot modify all these existing ALOG*, right? And some users may be used to using ALOG* to log, and if we write c code then we cannot use LOG(..) \u003c\u003c.\n So can you please approve this?\n   Thanks",
+      "parentUuid": "e64c01b1_631c984a",
+      "revId": "07696eeaa13170a021321811e53cf391eaeaa6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a60ef320_74d418b9",
         "filename": "liblog/logger_write.cpp",
         "patchSetId": 2
