@@ -33,6 +33,24 @@
       "message": "what\u0027s the plan for getting rid of the existing API?",
       "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a292e63_3c3cb62f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2023-11-30T09:29:59Z",
+      "side": 1,
+      "message": "This was intended to create a simplified interface on top of the existing API, but if you prefer, I can change the code to replace the existing API and migrate existing code to it.\nThat would be a 3 CL stack: this CL with additional features to have feature parity with the existing API, a second CL to migrate the existing client, and a third CL to remove the old API.\nWDYT?",
+      "parentUuid": "f4cbec62_24150876",
+      "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
