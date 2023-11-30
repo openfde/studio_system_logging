@@ -24,7 +24,7 @@
 
 using namespace std::string_literals;
 
-size_t convertPrintable(char* p, const char* message, size_t messageLen);
+size_t convertPrintable(char*, const char*, size_t);
 
 TEST(liblog, convertPrintable_ascii) {
   auto input = "easy string, output same";
