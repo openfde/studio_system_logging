@@ -16,6 +16,46 @@
       "message": "+cferris for second +2...",
       "revId": "aa5498695c918adb3a3bb582a184c3f9d1f3b056",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda2375a_b80113ee",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-12-05T00:41:57Z",
+      "side": 1,
+      "message": "I think it would be better to move this down to the initialization of correction (around line 200), and rename the variable last_correction_time_utc.\n\nSince both variables are related to each other, it makes it a little more obvious what\u0027s going on. Also, last_correct_time_utc is a bit confusing, which is why I\u0027m suggesting last_correction_time_utc instead.",
+      "revId": "aa5498695c918adb3a3bb582a184c3f9d1f3b056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de01991_be01159e",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-12-05T00:41:57Z",
+      "side": 1,
+      "message": "If the clock gets set backwards the adjustment might not happen for a while. Should you redo this slightly like so:\n\nif (current_time_utc \u003c last_correct_time_utc || current_time_utc - last_correct_time_utc \u003e 60) {\n\nI don\u0027t know how likely going backwards could happen though.",
+      "range": {
+        "startLine": 342,
+        "startChar": 26,
+        "endLine": 342,
+        "endChar": 76
+      },
+      "revId": "aa5498695c918adb3a3bb582a184c3f9d1f3b056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
