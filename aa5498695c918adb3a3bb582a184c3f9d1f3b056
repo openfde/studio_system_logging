@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bc1104_06292065",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2007245
+      },
+      "writtenOn": "2023-12-05T05:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cda2375a_b80113ee",
+      "revId": "aa5498695c918adb3a3bb582a184c3f9d1f3b056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2de01991_be01159e",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-12-05T00:41:57Z",
       "side": 1,
       "message": "If the clock gets set backwards the adjustment might not happen for a while. Should you redo this slightly like so:\n\nif (current_time_utc \u003c last_correct_time_utc || current_time_utc - last_correct_time_utc \u003e 60) {\n\nI don\u0027t know how likely going backwards could happen though.",
+      "range": {
+        "startLine": 342,
+        "startChar": 26,
+        "endLine": 342,
+        "endChar": 76
+      },
+      "revId": "aa5498695c918adb3a3bb582a184c3f9d1f3b056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10211687_8e0b877a",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2007245
+      },
+      "writtenOn": "2023-12-05T05:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de01991_be01159e",
       "range": {
         "startLine": 342,
         "startChar": 26,
