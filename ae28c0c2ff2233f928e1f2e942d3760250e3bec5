@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44316cd5_b92a1b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-05T20:02:15Z",
+      "side": 1,
+      "message": "(otherwise lgtm.)",
+      "revId": "ae28c0c2ff2233f928e1f2e942d3760250e3bec5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0774c629_e0608bc1",
+        "filename": "logd/LogKlog.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-05T20:02:15Z",
+      "side": 1,
+      "message": "move this down into the one block of code that actually uses it? (and just leave it initialized to 0? or document the reason why this should be initialized to the current time at the time this code is loaded?)",
+      "revId": "ae28c0c2ff2233f928e1f2e942d3760250e3bec5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
