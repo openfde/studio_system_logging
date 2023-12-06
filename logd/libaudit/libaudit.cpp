@@ -21,6 +21,7 @@
 #include "libaudit.h"
 
 #include <errno.h>
+#include <stdint.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -212,4 +213,20 @@ int audit_get_reply(int fd, struct audit_message* rep, reply_t block, int peek) 
 
 void audit_close(int fd) {
     close(fd);
+}
+
+int audit_log_android_avc_message(int fd, const char* msg) {
+    int rc;
+    size_t len = strlen(msg);
+
+    if (!len || len == SIZE_MAX) {
+        return -EINVAL;
+    }
+
+    rc = audit_send(fd, AUDIT_USER_AVC, msg, len + 1);
+    if (rc) {
+        return rc;
+    }
+
+    return 0;
 }
