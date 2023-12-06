@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43422de_f8f84992",
+        "filename": "logd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-06T15:29:33Z",
+      "side": 1,
+      "message": "let\u0027s not do that!",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee583b2_9ac393ab",
+        "filename": "logd/libaudit.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-06T15:29:33Z",
+      "side": 1,
+      "message": "i\u0027m not seeing this in the real libaudit: https://github.com/linux-audit/audit-userspace/blob/master/lib/libaudit.h",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
