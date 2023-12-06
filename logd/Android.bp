@@ -126,6 +126,15 @@ cc_binary {
     }
 }
 
+cc_library_static {
+    name: "libaudit",
+    srcs: ["libaudit.cpp"],
+    shared_libs: ["libbase"],
+    export_include_dirs: ["."],
+    recovery_available: true,
+    vendor_available: true,
+}
+
 cc_binary {
     name: "auditctl",
 
