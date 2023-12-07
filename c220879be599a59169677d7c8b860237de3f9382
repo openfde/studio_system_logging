@@ -69,6 +69,24 @@
       "parentUuid": "0ee583b2_9ac393ab",
       "revId": "c220879be599a59169677d7c8b860237de3f9382",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab427f7b_d6d62186",
+        "filename": "logd/libaudit.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T00:55:22Z",
+      "side": 1,
+      "message": "should we be going for an audit_log_android_message() then? (since they seem to have a bunch of different ones, and ours isn\u0027t quite any of them...)",
+      "parentUuid": "c7651070_d2605d64",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
