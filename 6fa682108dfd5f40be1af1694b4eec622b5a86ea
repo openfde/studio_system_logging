@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96eab2c2_d6fa8f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T15:53:56Z",
+      "side": 1,
+      "message": "yeah, looks like all the callers are expecting errors \u003c 0.\n\n(shows there is some value to having \"stupid\" unit tests for errors too!)",
+      "revId": "6fa682108dfd5f40be1af1694b4eec622b5a86ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
