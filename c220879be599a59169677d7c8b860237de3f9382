@@ -105,6 +105,24 @@
       "parentUuid": "ab427f7b_d6d62186",
       "revId": "c220879be599a59169677d7c8b860237de3f9382",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23d93cc_881bf8f6",
+        "filename": "logd/libaudit.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T15:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb24f12f_247553db",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

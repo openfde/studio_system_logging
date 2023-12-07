@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd3301e_41497863",
+        "filename": "logd/libaudit/libaudit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T15:58:32Z",
+      "side": 1,
+      "message": "why is 0 invalid?\n\nmore intention-revealing with __builtin_add_overflow() instead of having the +1 later?",
+      "revId": "656a25f74595a16d368925917fd66cdec2aea512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ef60fa_670e63aa",
+        "filename": "logd/libaudit/libaudit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T15:58:32Z",
+      "side": 1,
+      "message": "isn\u0027t this just `return audit_send(...);` and lose `rc`?",
+      "revId": "656a25f74595a16d368925917fd66cdec2aea512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
