@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c0e31a_360dde90",
+        "filename": "logd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-07T00:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43422de_f8f84992",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee583b2_9ac393ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-06T15:29:33Z",
       "side": 1,
       "message": "i\u0027m not seeing this in the real libaudit: https://github.com/linux-audit/audit-userspace/blob/master/lib/libaudit.h",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7651070_d2605d64",
+        "filename": "logd/libaudit.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-07T00:34:32Z",
+      "side": 1,
+      "message": "That\u0027s correct.\n\nlibaudit.h includes audit-logging.h. It exposes the higher-level function audit_log_user_avc_message (https://github.com/linux-audit/audit-userspace/blob/1d31a8b9750472a5076265faba4c2e1bffbfad62/lib/audit_logging.h#L73). This function internally calls audit_send_user_message and audit_send. If you look at the implementation (https://github.com/linux-audit/audit-userspace/blob/1d31a8b9750472a5076265faba4c2e1bffbfad62/lib/audit_logging.c#L565), this is mainly adding extra fields that are not relevant for Android (hostname, tty). I think it makes more sense to expose audit_send for Android and use it directly.",
+      "parentUuid": "0ee583b2_9ac393ab",
       "revId": "c220879be599a59169677d7c8b860237de3f9382",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
