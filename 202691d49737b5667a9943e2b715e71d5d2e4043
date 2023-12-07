@@ -51,6 +51,24 @@
       "parentUuid": "f4cbec62_24150876",
       "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0b3761_2d969d10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T00:30:04Z",
+      "side": 1,
+      "message": "\u003e That would be a 3 CL stack: this CL with additional features to have feature parity with the existing API, a second CL to migrate the existing client, and a third CL to remove the old API.\n\nyes, that makes sense to me. (though as i\u0027ve said elsewhere, i defer to the rust folks about api specifics --- my only concern is not having multiple competing apis. at least not from day one ... maybe on the tenth anniversary of adding rust or something :-) )",
+      "parentUuid": "7a292e63_3c3cb62f",
+      "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
