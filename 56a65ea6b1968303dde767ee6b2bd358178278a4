@@ -16,6 +16,24 @@
       "message": "enh, I think you still need to +2 for this to be submitted.",
       "revId": "56a65ea6b1968303dde767ee6b2bd358178278a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be99c86b_2cded00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-07T23:31:26Z",
+      "side": 1,
+      "message": "i thought so too, but apparently not? i guess having uploaded the latest ps is taken as an implicit +2 (which makes sense!).",
+      "parentUuid": "3c3f4d54_dd48ac36",
+      "revId": "56a65ea6b1968303dde767ee6b2bd358178278a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
