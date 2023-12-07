@@ -87,6 +87,24 @@
       "parentUuid": "c7651070_d2605d64",
       "revId": "c220879be599a59169677d7c8b860237de3f9382",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb24f12f_247553db",
+        "filename": "logd/libaudit.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-07T05:44:06Z",
+      "side": 1,
+      "message": "Done. I went for audit_log_android_avc_message to capture the AVC part in the name.",
+      "parentUuid": "ab427f7b_d6d62186",
+      "revId": "c220879be599a59169677d7c8b860237de3f9382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
