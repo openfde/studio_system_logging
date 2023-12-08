@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5cb330_1aa6f53a",
+        "filename": "logd/libaudit/libaudit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-08T03:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd3301e_41497863",
+      "revId": "656a25f74595a16d368925917fd66cdec2aea512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ef60fa_670e63aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-07T15:58:32Z",
       "side": 1,
       "message": "isn\u0027t this just `return audit_send(...);` and lose `rc`?",
+      "revId": "656a25f74595a16d368925917fd66cdec2aea512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3028f4b_d1e3b09b",
+        "filename": "logd/libaudit/libaudit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-08T03:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ef60fa_670e63aa",
       "revId": "656a25f74595a16d368925917fd66cdec2aea512",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
