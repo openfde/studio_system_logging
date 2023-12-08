@@ -107,6 +107,8 @@ static void DropPrivs(bool klogd, bool auditd) {
     }
 }
 
+<<<<<<< PATCH SET (6c1f9d Inline a single-use function.)
+=======
 // GetBoolProperty that defaults to true if `ro.debuggable == true && ro.config.low_rawm == false`.
 static bool GetBoolPropertyDebuggableSvelteDefault(const std::string& name) {
     bool default_value =
@@ -123,6 +125,7 @@ static bool GetBoolPropertyEngSvelteDefault(const std::string& name) {
     return GetBoolProperty(name, default_value);
 }
 
+>>>>>>> BASE      (24f721 Merge "Merge Android 14 QPR1" into main)
 static void readDmesg(LogAudit* al, LogKlog* kl) {
     if (!al && !kl) {
         return;
@@ -227,7 +230,13 @@ int main(int argc, char* argv[]) {
     }
 
     int fdPmesg = -1;
+<<<<<<< PATCH SET (6c1f9d Inline a single-use function.)
+    bool klogd_default =
+            GetBoolProperty("ro.debuggable", false) && !GetBoolProperty("ro.config.low_ram", false);
+    bool klogd = GetBoolProperty("ro.logd.kernel", klogd_default);
+=======
     bool klogd = GetBoolPropertyDebuggableSvelteDefault("ro.logd.kernel");
+>>>>>>> BASE      (24f721 Merge "Merge Android 14 QPR1" into main)
     if (klogd) {
         SetProperty("ro.logd.kernel", "true");
         static const char proc_kmsg[] = "/proc/kmsg";
