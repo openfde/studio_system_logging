@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce654ec_cfea738a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-11T16:27:53Z",
+      "side": 1,
+      "message": "no idea what\u0027s going on with the merge conflict, but https://googleplex-android-review.git.corp.google.com/c/platform/system/logging/+/25614495 should make it go away...",
+      "revId": "c289ee6ab5445e34c59af9d9b047def59bfa1cf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
