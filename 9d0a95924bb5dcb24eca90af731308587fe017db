@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d228794e_5b1af588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-12-18T23:10:11Z",
+      "side": 1,
+      "message": "I will merge this change by itself for now. I need to move some of the logic from servicemanager to libselinux (see aosp/2861765).",
+      "revId": "9d0a95924bb5dcb24eca90af731308587fe017db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
