@@ -135,6 +135,8 @@ cc_library_static {
 
     export_include_dirs: ["libaudit/include"],
 
+    ramdisk_available: true,
+    vendor_ramdisk_available: true,
     recovery_available: true,
     vendor_available: true,
 }
