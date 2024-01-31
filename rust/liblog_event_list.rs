@@ -21,43 +21,48 @@ pub use log_bindgen::log_id_LOG_ID_SECURITY as LogIdSecurity;
 
 /// Whether security logging is enabled.
 #[cfg(not(android_vndk))]
-fn security_log_enabled() -> bool {
+#[doc(hidden)]
+fn security_log_enabled_internal() -> bool {
     // SAFETY: The call doesn't require any preconditions and only returns an int, so must be safe.
     unsafe { log_bindgen::__android_log_security() != 0 }
 }
 
 #[cfg(android_vndk)]
-fn security_log_enabled() -> bool {
+#[doc(hidden)]
+fn security_log_enabled_internal() -> bool {
     false
 }
 
 /// A struct representing that liblog call returned an error. No details are provided.
 #[derive(Clone, Copy)]
-pub struct LogContextError;
+pub struct __LogContextErrorInternal;
 
 /// Convert liblog status code into a Result.
-fn check_liblog_result(status: i32) -> Result<(), LogContextError> {
+#[doc(hidden)]
+fn __check_liblog_result_internal(status: i32) -> Result<(), __LogContextErrorInternal> {
     if status < 0 {
-        Err(LogContextError)
+        Err(__LogContextErrorInternal)
     } else {
         Ok(())
     }
 }
 
 /// Event log context.
-pub struct LogContext {
+#[doc(hidden)]
+pub struct __LogContextInternal {
     ctx: log_bindgen::android_log_context,
     log_type: log_bindgen::log_id,
 }
 
 /// SAFETY: Log context is essentially a buffer with some associated state. All data that is
 /// appended to the context is copied into the buffers, no references are ever stored.
-unsafe impl Send for LogContext {}
+unsafe impl Send for __LogContextInternal {}
 
-impl LogContext {
+#[doc(hidden)]
+impl __LogContextInternal {
     /// Creates a context for a given event tag.
-    pub fn new(log_type: log_bindgen::log_id, tag: u32) -> Option<LogContext> {
-        if log_type == log_bindgen::log_id_LOG_ID_SECURITY && !security_log_enabled() {
+    pub fn new(log_type: log_bindgen::log_id, tag: u32) -> Option<__LogContextInternal> {
+        if log_type == log_bindgen::log_id_LOG_ID_SECURITY && !security_log_enabled_internal() {
             return None;
         }
 
@@ -65,42 +70,48 @@ impl LogContext {
         // Drop below.
         let ctx = unsafe { log_bindgen::create_android_logger(tag) };
         if !ctx.is_null() {
-            Some(LogContext { ctx, log_type })
+            Some(__LogContextInternal { ctx, log_type })
         } else {
             None
         }
     }
 
     /// Appends an i32 to the context.
-    pub fn append_i32(self, data: i32) -> Result<Self, LogContextError> {
+    pub fn append_i32(self, data: i32) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_int32(self.ctx, data) })?;
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_int32(self.ctx, data)
+        })?;
         Ok(self)
     }
 
     /// Appends an i64 to the context.
-    pub fn append_i64(self, data: i64) -> Result<Self, LogContextError> {
+    pub fn append_i64(self, data: i64) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_int64(self.ctx, data) })?;
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_int64(self.ctx, data)
+        })?;
         Ok(self)
     }
 
     /// Appends an f32 to the context.
-    pub fn append_f32(self, data: f32) -> Result<Self, LogContextError> {
+    pub fn append_f32(self, data: f32) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_float32(self.ctx, data) })?;
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_float32(self.ctx, data)
+        })?;
         Ok(self)
     }
 
     /// Append a string to the context.
-    pub fn append_str(self, data: &str) -> Result<Self, LogContextError> {
+    pub fn append_str(self, data: &str) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, and the function will only read data.len() characters
         // from the str, the pointer itself won't be stored, so should be safe.
-        check_liblog_result(unsafe {
+        __check_liblog_result_internal(unsafe {
             log_bindgen::android_log_write_string8_len(
                 self.ctx,
                 data.as_ptr() as *const c_char,
@@ -111,30 +122,36 @@ impl LogContext {
     }
 
     /// Begin a sublist of values.
-    pub fn begin_list(self) -> Result<Self, LogContextError> {
+    pub fn begin_list(self) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_list_begin(self.ctx) })?;
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_list_begin(self.ctx)
+        })?;
         Ok(self)
     }
 
     /// End a sublist of values.
-    pub fn end_list(self) -> Result<Self, LogContextError> {
+    pub fn end_list(self) -> Result<Self, __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_list_end(self.ctx) })?;
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_list_end(self.ctx)
+        })?;
         Ok(self)
     }
 
     /// Writes the context to a given buffer type and consumes the context.
-    pub fn write(self) -> Result<(), LogContextError> {
+    pub fn write(self) -> Result<(), __LogContextErrorInternal> {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
-        check_liblog_result(unsafe { log_bindgen::android_log_write_list(self.ctx, self.log_type) })
+        __check_liblog_result_internal(unsafe {
+            log_bindgen::android_log_write_list(self.ctx, self.log_type)
+        })
     }
 }
 
-impl Drop for LogContext {
+impl Drop for __LogContextInternal {
     fn drop(&mut self) {
         // SAFETY: This will only be called on a non-null pointer returned from
         // create_android_logger previously, so should be safe.
