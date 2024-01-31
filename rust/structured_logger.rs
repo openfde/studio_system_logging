@@ -1,4 +1,4 @@
-// Copyright 2024, The Android Open Source Project
+// Copyright 2023, The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,40 +14,58 @@
 
 //! # Structed Logger API for Android
 
-use log_event_list::{LogContext, LogContextError};
+use log_event_list::{__LogContextErrorInternal, __LogContextInternal};
 
 /// Add functionality to a type to log to a LogContext
 pub trait Value {
     /// Apend value to provided context
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError>;
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal>;
 }
 
 impl Value for f32 {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         ctx.append_f32(*self)
     }
 }
 
 impl Value for i32 {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         ctx.append_i32(*self)
     }
 }
 
 impl Value for i64 {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         ctx.append_i64(*self)
     }
 }
 
 impl Value for &str {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         ctx.append_str(self)
     }
 }
 
 impl Value for String {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         ctx.append_str(self.as_str())
     }
 }
@@ -62,7 +80,10 @@ pub enum StructuredLogSection {
 }
 
 impl Value for StructuredLogSection {
-    fn add_to_context(&self, ctx: LogContext) -> Result<LogContext, LogContextError> {
+    fn add_to_context(
+        &self,
+        ctx: __LogContextInternal,
+    ) -> Result<__LogContextInternal, __LogContextErrorInternal> {
         match *self {
             StructuredLogSection::SubsectionStart => ctx.begin_list(),
             StructuredLogSection::SubsectionEnd => ctx.end_list(),
@@ -96,8 +117,8 @@ macro_rules! __structured_log_internal {
     ($log_id:expr, $tag:expr, $($entry:expr),+) => (
         {
             let mut ctx =
-                log_event_list::LogContext::new($log_id, $tag)
-                    .ok_or(log_event_list::LogContextError).map_err(|_|
+                log_event_list::__LogContextInternal::new($log_id, $tag)
+                    .ok_or(log_event_list::__LogContextErrorInternal).map_err(|_|
                 "Unable to create a log context");
             $(ctx = ctx.and_then(|c| $crate::Value::add_to_context(&$entry, c)
                 .map_err(|_| "unable to log value"));)+;
@@ -106,7 +127,6 @@ macro_rules! __structured_log_internal {
         }
     )
 }
-
 /// Add a structured log entry to events.
 /// Usage: structured_log!(TAG, value1, value2, ...)
 /// To use a different log buffer, you can specify it with log_id.
