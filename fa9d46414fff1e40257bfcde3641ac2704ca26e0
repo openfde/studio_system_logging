@@ -57,6 +57,29 @@
       },
       "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d481c28_4f213530",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2009465
+      },
+      "writtenOn": "2024-02-01T12:40:01Z",
+      "side": 1,
+      "message": "Why not make the log id overrideable in general instead of having a specific security version that differs only in this id? Are there only going to be two ids used (events and security)?",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 36
+      },
+      "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
