@@ -16,6 +16,24 @@
       "message": "@dextero@google.com @nputikhin@google.com I modified the interface slightly, which seems to be preserve your previous review, can you double check if this is still okay?",
       "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cd6cad_5b530a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-02-01T12:22:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "b8d75f87_b63f899d",
+      "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
