@@ -34,6 +34,29 @@
       "parentUuid": "b8d75f87_b63f899d",
       "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf5ff15_e73d52ee",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2009465
+      },
+      "writtenOn": "2024-02-01T12:36:16Z",
+      "side": 1,
+      "message": "Wrong macro in the usage comment",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "fa9d46414fff1e40257bfcde3641ac2704ca26e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
