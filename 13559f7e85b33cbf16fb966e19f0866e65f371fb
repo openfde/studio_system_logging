@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dc0c25_8ef9c107",
+        "filename": "rust/liblog_event_list.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-02-01T12:23:15Z",
+      "side": 1,
+      "message": "This is not `pub`, so not callable by code from outside this Soong module IIUC. Do we still need to mark it as internal?\n\nSame for security_log_enabled / check_liblog_result.",
+      "revId": "13559f7e85b33cbf16fb966e19f0866e65f371fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
