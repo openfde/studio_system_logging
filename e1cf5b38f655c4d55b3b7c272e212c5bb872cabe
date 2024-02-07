@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84476e64_02641536",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-02-07T15:01:18Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by RustFormatter: Please reformat the following line(s) to:\n\nAnalyzer Description: Offers Rust formatting Suggestions\nOwner: chiw@google.com\n\nPlease reformat the following line(s) to:\n\n            \u0026self,\n            ctx: __LogContextInternal,\n        ) -\u003e Result\u003c__LogContextInternal, __LogContextErrorInternal\u003e {\n            ctx.append_str(self.as_str())\n        }\n    }\n\n    /// Enum provides values to control sections.\n    #[derive(PartialEq)]",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "e1cf5b38f655c4d55b3b7c272e212c5bb872cabe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3730f8_4235e269",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-02-07T15:01:18Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by RustFormatter: Please reformat the following line(s) to:\n\nAnalyzer Description: Offers Rust formatting Suggestions\nOwner: chiw@google.com\n\nPlease reformat the following line(s) to:\n\n            }\n        )\n    }",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "e1cf5b38f655c4d55b3b7c272e212c5bb872cabe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
