@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b1affd_f5082b65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1041673
+      },
+      "writtenOn": "2024-02-07T16:12:50Z",
+      "side": 1,
+      "message": "yes - I will remove the old one once move is submitted.",
+      "parentUuid": "e33f8580_88bbe37a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "8c196a6a50935bcfef7702eb908137e174230d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a24d912d_b22de0c1",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-07T16:02:47Z",
       "side": 1,
       "message": "...here?",
+      "revId": "8c196a6a50935bcfef7702eb908137e174230d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea43d40d_e868272f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1041673
+      },
+      "writtenOn": "2024-02-07T16:12:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a24d912d_b22de0c1",
       "revId": "8c196a6a50935bcfef7702eb908137e174230d45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
