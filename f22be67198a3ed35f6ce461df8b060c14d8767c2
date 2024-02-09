@@ -140,6 +140,30 @@
       },
       "revId": "f22be67198a3ed35f6ce461df8b060c14d8767c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe9d841_1e4091cf",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-02-09T09:28:44Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "30d5813f_eb83c462",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "f22be67198a3ed35f6ce461df8b060c14d8767c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
