@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48d7266_03431a5e",
+        "filename": "rust/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-09T08:49:44Z",
+      "side": 1,
+      "message": "I was trying to find this guideline, thanks for sharing! I see in other places that not everything is complying to it, and just took what keystore does. Fixed it to defaults.",
+      "parentUuid": "bc3b9b86_cca4e3be",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "f22be67198a3ed35f6ce461df8b060c14d8767c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b884cf7b_124b474c",
@@ -60,6 +84,54 @@
       "writtenOn": "2024-02-07T14:59:05Z",
       "side": 1,
       "message": "Binary (\"structured\") logs are only allowed in some buffers (EVENTS, SECURITY and STATS). See http://shortn/_s80W9QDcOu. For other buffers, `LogContext::write()` will fail at runtime because `android_log_write_list` will return `EINVAL`.\n\nLet\u0027s leave only the 3 allowed buffers maybe?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "f22be67198a3ed35f6ce461df8b060c14d8767c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d5813f_eb83c462",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-09T08:49:44Z",
+      "side": 1,
+      "message": "Yes, but the underlying type is u32, i.e. our function calls don\u0027t insist on the right type and actually complain about the type. Worse, we need to add a lot of extra handling to convert the enum values to u32, or we need to hide some conversion code within the macros. None of the options I found make the orignal idea of using an enum attractive (i.e. achieve clearer code).",
+      "parentUuid": "b884cf7b_124b474c",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "f22be67198a3ed35f6ce461df8b060c14d8767c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242950f3_a2e65d2e",
+        "filename": "rust/structured_logger.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-09T08:49:44Z",
+      "side": 1,
+      "message": "Good call, when I added all of them, I followed the generated Rust code, and that did just expose all of them for the original structured logging API, which was misleading. I agree, we should only offer what we can use here.",
+      "parentUuid": "11b0f80d_3ce3aac2",
       "range": {
         "startLine": 81,
         "startChar": 0,
