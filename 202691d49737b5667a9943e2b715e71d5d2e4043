@@ -69,6 +69,24 @@
       "parentUuid": "7a292e63_3c3cb62f",
       "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51d08bf_a5cb6a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-09T10:22:41Z",
+      "side": 1,
+      "message": "I changed it now to migrate all users to the new API and \"deprecate\" the old one. To explain the suggested way of doing it:\nWe need an abstraction layer above the original C and bindgen generated code in order to avoid that the Rust code (macro) puts unsafe code everywhere. I tried multiple variants, and either we copy most of the functionality of the existing API into the new file (i.e. move the implementation with slightly different calls), or we keep the existing API as an internal API. The first approach makes the new implementation convoluted, therefore we discussed it in our team and think that migrating existing users to the new API and then make the existing API internal is the best solution.\nCan you please take a look if this approach makes sense, and if we need additional reviewers?",
+      "parentUuid": "9f0b3761_2d969d10",
+      "revId": "202691d49737b5667a9943e2b715e71d5d2e4043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
