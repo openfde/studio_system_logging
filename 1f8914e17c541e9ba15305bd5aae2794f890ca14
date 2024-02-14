@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a69ecc3_655c8b2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-14T19:46:47Z",
+      "side": 1,
+      "message": "but why can\u0027t it be _removed_?",
+      "revId": "1f8914e17c541e9ba15305bd5aae2794f890ca14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
