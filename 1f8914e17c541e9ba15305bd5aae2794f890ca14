@@ -16,6 +16,24 @@
       "message": "but why can\u0027t it be _removed_?",
       "revId": "1f8914e17c541e9ba15305bd5aae2794f890ca14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcab55cf_e35d6d1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-15T11:28:49Z",
+      "side": 1,
+      "message": "I added a longer explanation to the commit message. Essentially Rust requires an abstraction of the underlying C interface to avoid that a caller must use unsafe. The new macro creates a simple interface, but unfortunately copies the code during compilation, i.e. the unsafe would be exposed to the caller and must be handled on their side as well.",
+      "parentUuid": "5a69ecc3_655c8b2e",
+      "revId": "1f8914e17c541e9ba15305bd5aae2794f890ca14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
