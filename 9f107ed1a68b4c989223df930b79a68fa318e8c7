@@ -16,6 +16,24 @@
       "message": "It might make sense to just rename the module to make the the API pseudo-private? That way if you adjust it in the future you don\u0027t need to keep putting underscores on everything and adding internal.\n\nSee as an example `log::__private_api`, which does almost exactly the same thing.",
       "revId": "9f107ed1a68b4c989223df930b79a68fa318e8c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fe87a1_696d5706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-02-15T19:04:25Z",
+      "side": 1,
+      "message": "Marking the module as `#[doc(hidden)]` is also good practice if people shouldn\u0027t be using it directly.",
+      "parentUuid": "af9b7273_8eabf233",
+      "revId": "9f107ed1a68b4c989223df930b79a68fa318e8c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
