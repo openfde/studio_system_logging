@@ -243,11 +243,13 @@ static int __android_log_level(const char* tag, size_t tag_len) {
 
 int __android_log_is_loggable_len(int prio, const char* tag, size_t len, int default_prio) {
   int minimum_log_priority = __android_log_get_minimum_priority();
-  int property_log_level = __android_log_level(tag, len);
+  if (minimum_log_priority != ANDROID_LOG_DEFAULT && prio >= minimum_log_priority) {
+    /* Short-circuit the more expensive __android_log_level check if possible. */
+    return true;
+  }
 
-  if (property_log_level >= 0 && minimum_log_priority != ANDROID_LOG_DEFAULT) {
-    return prio >= std::min(property_log_level, minimum_log_priority);
-  } else if (property_log_level >= 0) {
+  int property_log_level = __android_log_level(tag, len);
+  if (property_log_level >= 0) {
     return prio >= property_log_level;
   } else if (minimum_log_priority != ANDROID_LOG_DEFAULT) {
     return prio >= minimum_log_priority;
