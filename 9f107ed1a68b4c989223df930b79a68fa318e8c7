@@ -34,6 +34,24 @@
       "parentUuid": "af9b7273_8eabf233",
       "revId": "9f107ed1a68b4c989223df930b79a68fa318e8c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2256d6a1_ef79896d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-20T14:04:06Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I changed it to the suggested pattern as it also keeps consistency for logging.",
+      "parentUuid": "61fe87a1_696d5706",
+      "revId": "9f107ed1a68b4c989223df930b79a68fa318e8c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
