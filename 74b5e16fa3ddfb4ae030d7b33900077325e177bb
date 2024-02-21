@@ -33,6 +33,23 @@
       "message": "(defer to mmaurer...)",
       "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18312c8b_58578992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-21T19:56:25Z",
+      "side": 1,
+      "message": "Sorry for not looking into this with the first change - I thought I was just being asked if it was appropriate to have private implementation functions for a public macro, which it was.\n\nThis seems mostly fine, but before I approve I do want to ask why you are preferring a macro over an extension trait - with an extension trait, you could use the syntax\n\n```\nLogContext::new(log_id, tag)\n  .value(foo)\n  .value(bar)\n  .write()?;\n```\nWhich doesn\u0027t seem significantly worse, and avoids the macro. You would define a trait that has the `fn value` method and the `fn write` method, and implement it on `Option\u003cLogContext\u003e` and `Result\u003cLogContext, LogContextErr\u003e`. You could also switch `LogContext::new` to return a result rather than an option to avoid implementing it twice.\nFinally, for a bit of extra safety, you could mark `LogContext` as `must_use` to make sure people don\u0027t forget to `.write()` at the end.\n\nI\u0027m proposing this because the things your macro seems to add are:\n\n1. Local error propagation\n2. Ensuring you don\u0027t forget to call write\n3. Erasing the error and replacing with a string (probably shouldn\u0027t do this, prefer to add more variants to the error type instead)\n\nIf there\u0027s other functionality to this macro I\u0027m missing, I\u0027d like to know about it.\n\nAdditionally, I think we should look into trying to attach `tracing` on top of log events at some point - this doesn\u0027t need to block the CL.\nThe reason I don\u0027t want to block this and say to implement a `tracing` collector is that there\u0027s a bit of a feature mismatch - `tracing` expects to be able to:\n* Generate event IDs (for parenting)\n* Associate log values with string keys, not just ordinals (your collector could *convert* them to ordinals under the hood)\n* Query whether an event should be logged *before* fabricating the data values\n\nSee https://tracing-rs.netlify.app/tracing/trait.collect for full details.",
+      "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
