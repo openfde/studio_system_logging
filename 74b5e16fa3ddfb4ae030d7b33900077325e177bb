@@ -68,6 +68,24 @@
       "parentUuid": "18312c8b_58578992",
       "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4138d9fb_04894b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-22T17:23:34Z",
+      "side": 1,
+      "message": "tl;dr: The reasons `log` needs a macro don\u0027t apply to the interface you\u0027re exposing. The error propagation can work exactly the way it did in your macro, without a macro, see the playground link.\n\nThe existing logging API uses a macro because it does things that this API does not - namely:\n1. It provides formatting via `format!`, which necessitates macro usage for format specifiers - you\u0027re right not to support it here, these are structured logs, but it\u0027s one fewer reason to need a macro.\n2. It provides conditional execution and compilation based on program log level and max log level - you\u0027re not supporting that with your macro. Perhaps you should, but you aren\u0027t, so this motivation for a macro isn\u0027t there.\n3. `log` is designed to be potentially optimized out if no logging collector is provided - the default in non-android is to have no collector, and if Rust can determine that is statically unmodified, it can just delete all the logging code.\n\nThe key thing in all of this is that the `log` API has a need for *expressions*, not just values, in order to make their evaluation conditional. The same is true of the `tracing` API.\n\nThe approach I was suggesting also does not require the calling method to have a specific return type:\nhttps://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003dd548b18ff7eca16c1997baa951aae504\nNone of the test functions have a `Result\u003c\u003e` type, but the propagations till works. That part is all done by the extension trait. I didn\u0027t simulate the Value trait here, but it would work similarly - you\u0027d just have a polymorphic `attach` function.\n\nRe: independent tracing and logging systems, `tracing` `Metadata` and a collector can be used to make the same system do both (by allowing the collector to make decisions on what events are kept where and forwarded where based on metadata), but again, I\u0027m not asking you to implement `tracing` here, just mentioning it for the future.",
+      "parentUuid": "e752536e_e65ad663",
+      "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
