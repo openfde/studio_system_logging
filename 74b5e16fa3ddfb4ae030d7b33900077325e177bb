@@ -50,6 +50,24 @@
       "message": "Sorry for not looking into this with the first change - I thought I was just being asked if it was appropriate to have private implementation functions for a public macro, which it was.\n\nThis seems mostly fine, but before I approve I do want to ask why you are preferring a macro over an extension trait - with an extension trait, you could use the syntax\n\n```\nLogContext::new(log_id, tag)\n  .value(foo)\n  .value(bar)\n  .write()?;\n```\nWhich doesn\u0027t seem significantly worse, and avoids the macro. You would define a trait that has the `fn value` method and the `fn write` method, and implement it on `Option\u003cLogContext\u003e` and `Result\u003cLogContext, LogContextErr\u003e`. You could also switch `LogContext::new` to return a result rather than an option to avoid implementing it twice.\nFinally, for a bit of extra safety, you could mark `LogContext` as `must_use` to make sure people don\u0027t forget to `.write()` at the end.\n\nI\u0027m proposing this because the things your macro seems to add are:\n\n1. Local error propagation\n2. Ensuring you don\u0027t forget to call write\n3. Erasing the error and replacing with a string (probably shouldn\u0027t do this, prefer to add more variants to the error type instead)\n\nIf there\u0027s other functionality to this macro I\u0027m missing, I\u0027d like to know about it.\n\nAdditionally, I think we should look into trying to attach `tracing` on top of log events at some point - this doesn\u0027t need to block the CL.\nThe reason I don\u0027t want to block this and say to implement a `tracing` collector is that there\u0027s a bit of a feature mismatch - `tracing` expects to be able to:\n* Generate event IDs (for parenting)\n* Associate log values with string keys, not just ordinals (your collector could *convert* them to ordinals under the hood)\n* Query whether an event should be logged *before* fabricating the data values\n\nSee https://tracing-rs.netlify.app/tracing/trait.collect for full details.",
       "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e752536e_e65ad663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-22T08:34:56Z",
+      "side": 1,
+      "message": "The core reason for implementing the macro is that I\u0027d prefer a consistent API for all logging functionality. The existing logging API is already using macros as well as Rust\u0027s print functionality. Using a different implementation would expose a different usage pattern, which feels to me somewhat inconsistent, but I see that this is a matter of taste.\n\nThere is one more feature of the macro: it does not enforce that the calling method need to implement a specific return type. During implementation, I tried using the ? operator, which essentially resulted in every calling function has to implement the same error type as log_event_list, or convert it to something local. Most of the use-cases, I assume that you just want to log, and don\u0027t take logging errors as critical, i.e. you want to ignore them, but using ? would actually prevent this. Looking at your suggestion, I expect that an implementation would either need to move error handling internal, and only write would expose it, or we end up in a similar issue with ? and error propagation while calling all the value methods (which can throw an error). I haven\u0027t prototyped the extension trait, so I might oversee a solution to it.\n\nThe macro also makes it easy to add support for a new type by implementing the Value trait, but I think this would also apply for the extension trait.\nLooking into the future, I could also see that we would want to autogenerate the Value implementation for structs with some macro, but I have to admit that I didn\u0027t do a deep dive yet if that would be easier with one of the two approaches.\n\nRegarding tracing: one of the reasons why my team decided to not add it to structured logging is that we see use-cases that would require independent tracing and logging systems. There are also some performance concerns that might be acceptable for tracing, but not for our logging use-cases.\n\nSo if it is okay to proceed with the macro, I can add a new error enum / extend the existing one to expose the error as an enum value instead of a text message.",
+      "parentUuid": "18312c8b_58578992",
+      "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
