@@ -86,6 +86,24 @@
       "parentUuid": "e752536e_e65ad663",
       "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261bceb2_1ecc6313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1992436
+      },
+      "writtenOn": "2024-02-28T08:44:13Z",
+      "side": 1,
+      "message": "I am not sure if we are trying to solve the same thing here. So let me try to explain, why we are doing this:\n\nAndroid structured logging already has a fluent API (with types exposed in the name). When we prototyped our use-cases, we observed essentially two issues:\n1. This API requires a lot of boiler plate code each time you use it, and also for each value. Think of logging a complex structure with substructures, and you easily get a lot of method calls. To solve this, we applied a common pattern in Rust: use a macro to simplify API usage, similar to vec!, which you could also express with something like Vec::new().push().push().push(), but makes life much easier.\n\n2. Structured logging API is inconsistent with other logging API. Non-structured logging uses a macro for logging, as well as standard print-related functions do. The exception here is structured logging, which uses a fluent API that is strongly typed. The point of this macro is: have a single way of logging even if we are not using all capabilities of macros.\n\nYou are right that the suggested macro does not support compile-time based enablement, but this is actually a feature that we want to add in a next step. I am more than happy to pull it in and implement it right now - any preference of adding this to this CL, or add a CL on top of the stack? If I implement that change, would this allow us to proceed here, or are there other changes you would want to see?",
+      "parentUuid": "4138d9fb_04894b13",
+      "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
