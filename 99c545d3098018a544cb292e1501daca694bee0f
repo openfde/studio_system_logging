@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca619ec9_ddb9f8b6",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-02-29T22:54:35Z",
+      "side": 1,
+      "message": "Aside: This is pre-existing, but we do 3 property reads in this function, and this function gets called in a loop with 8 iterations.  I\u0027m assuming property reads are pretty cheap, but a small refactor could save us 21 property reads if we really care about init/reinit time.",
+      "revId": "99c545d3098018a544cb292e1501daca694bee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
