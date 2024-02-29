@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de8d838e_730c757c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2024-02-29T23:06:38Z",
+      "side": 1,
+      "message": "I do think this is a good idea... but... ;-)",
+      "revId": "99c545d3098018a544cb292e1501daca694bee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ca619ec9_ddb9f8b6",
         "filename": "logd/LogSize.cpp",
         "patchSetId": 3
@@ -14,6 +31,24 @@
       "writtenOn": "2024-02-29T22:54:35Z",
       "side": 1,
       "message": "Aside: This is pre-existing, but we do 3 property reads in this function, and this function gets called in a loop with 8 iterations.  I\u0027m assuming property reads are pretty cheap, but a small refactor could save us 21 property reads if we really care about init/reinit time.",
+      "revId": "99c545d3098018a544cb292e1501daca694bee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc5b244_fe03dd69",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2024-02-29T23:06:38Z",
+      "side": 1,
+      "message": "could make this variable static...",
+      "parentUuid": "ca619ec9_ddb9f8b6",
       "revId": "99c545d3098018a544cb292e1501daca694bee0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
