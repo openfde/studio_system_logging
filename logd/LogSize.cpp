@@ -45,6 +45,23 @@ static std::optional<size_t> GetBufferSizeProperty(const std::string& key) {
     return size;
 }
 
+static std::optional<size_t> GetBufferSizePropertyOverride(log_id_t log_id) {
+    std::string buffer_name = android_log_id_to_name(log_id);
+    std::array<std::string, 4> properties = {
+            "persist.logd.size." + buffer_name,
+            "ro.logd.size." + buffer_name,
+            "persist.logd.size",
+            "ro.logd.size",
+    };
+
+    for (const auto& property : properties) {
+        if (auto size = GetBufferSizeProperty(property)) {
+            return size;
+        }
+    }
+    return {};
+}
+
 size_t GetBufferSizeFromProperties(log_id_t log_id) {
     /*
      * http://b/196856709
@@ -59,31 +76,24 @@ size_t GetBufferSizeFromProperties(log_id_t log_id) {
      * custom log sizes like this should help us confirm (or deny) whether the
      * problem really is this simple.
      */
-    const auto hwType = android::base::GetProperty("ro.hardware.type", "");
-    const auto isDebuggable = android::base::GetBoolProperty("ro.debuggable", false);
-    if (hwType == "automotive" && isDebuggable) {
-        std::string buffer_name = android_log_id_to_name(log_id);
-        std::array<std::string, 4> properties = {
-                "persist.logd.size." + buffer_name,
-                "ro.logd.size." + buffer_name,
-                "persist.logd.size",
-                "ro.logd.size",
-        };
-
-        for (const auto& property : properties) {
-            if (auto size = GetBufferSizeProperty(property)) {
+    static const auto isDebuggable = android::base::GetBoolProperty("ro.debuggable", false);
+    if (isDebuggable) {
+        const auto hwType = android::base::GetProperty("ro.hardware.type", "");
+        if (hwType == "automotive") {
+            /* We allow debuggable automotive devices to optionally override the default. */
+            if (auto size = GetBufferSizePropertyOverride(log_id)) {
                 return *size;
             }
         }
-    }
-
-    /*
-     * For non-debuggable low_ram devices, we want to save memory here and use
-     * the minimum size.
-     */
-    const auto isLowRam = android::base::GetBoolProperty("ro.config.low_ram", false);
-    if (isLowRam && !isDebuggable) {
-        return kLogBufferMinSize;
+    } else {
+        static const auto isLowRam = android::base::GetBoolProperty("ro.config.low_ram", false);
+        /*
+         * For non-debuggable low_ram devices, we want to save memory here and
+         * use the minimum size.
+         */
+        if (isLowRam) {
+            return kLogBufferMinSize;
+        }
     }
 
     return kDefaultLogBufferSize;
