@@ -51,6 +51,24 @@
       "parentUuid": "ca619ec9_ddb9f8b6",
       "revId": "99c545d3098018a544cb292e1501daca694bee0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffc05be_848f8315",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-01T00:26:36Z",
+      "side": 1,
+      "message": "Thanks, this is a great idea for the booleans.  I\u0027m not sure if it makes as much sense for the string.  But with a mild refactor, we can only query the string during debuggable builds, so typical users don\u0027t need to pay any cost for looking it up and allocating it.  I\u0027ll put up a follow-up CL.",
+      "parentUuid": "4cc5b244_fe03dd69",
+      "revId": "99c545d3098018a544cb292e1501daca694bee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
