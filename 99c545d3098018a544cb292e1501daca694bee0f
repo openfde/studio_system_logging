@@ -69,6 +69,24 @@
       "parentUuid": "4cc5b244_fe03dd69",
       "revId": "99c545d3098018a544cb292e1501daca694bee0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effd973f_c4232842",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-01T02:59:06Z",
+      "side": 1,
+      "message": "Follow-up CL: go/aog/2984777",
+      "parentUuid": "0ffc05be_848f8315",
+      "revId": "99c545d3098018a544cb292e1501daca694bee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
