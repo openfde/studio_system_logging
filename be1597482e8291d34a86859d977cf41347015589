@@ -33,6 +33,23 @@
       "message": "I\u0027m more than happy to change this from `auto` to `bool` if we think it\u0027s useful to be explicit about how much storage (now that we\u0027re `static`) we\u0027re using here.  Same with the `isLowRam` declaration below.",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed05fe6_df2d883f",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-03-04T20:36:24Z",
+      "side": 1,
+      "message": "seems weird to make the others static but leave this one?\n\n(this is only in logd anyway, so changing any of these properties won\u0027t take effect without a logd restart with or without your change.)",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
