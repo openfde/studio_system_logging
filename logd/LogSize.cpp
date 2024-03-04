@@ -77,12 +77,7 @@ size_t GetBufferSizeFromProperties(log_id_t log_id) {
         }
     }
 
-    /*
-     * For non-debuggable low_ram devices, we want to save memory here and use
-     * the minimum size.
-     */
-    const auto isLowRam = android::base::GetBoolProperty("ro.config.low_ram", false);
-    if (isLowRam && !isDebuggable) {
+    if (android::base::GetBoolProperty("ro.config.low_ram", false)) {
         return kLogBufferMinSize;
     }
 
