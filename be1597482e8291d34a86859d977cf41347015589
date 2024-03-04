@@ -16,6 +16,23 @@
       "message": "Follow-up to comment at https://android-review.git.corp.google.com/c/platform/system/logging/+/2983702/3/logd/LogSize.cpp",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dd030e_2d068331",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-04T20:18:29Z",
+      "side": 1,
+      "message": "I\u0027m more than happy to change this from `auto` to `bool` if we think it\u0027s useful to be explicit about how much storage (now that we\u0027re `static`) we\u0027re using here.  Same with the `isLowRam` declaration below.",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
