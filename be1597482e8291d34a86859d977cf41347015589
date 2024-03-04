@@ -122,6 +122,24 @@
       "parentUuid": "32b3478e_c9bc93f5",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66df196f_dae588cb",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-03-04T22:31:42Z",
+      "side": 1,
+      "message": "If you\u0027re concerned about storage size (and it would be a good idea for static const anyway), how about moving both lines 81 and 82 to a separate method `static bool isExemptForBufferSizeOverride()` or similar?",
+      "parentUuid": "32b3478e_c9bc93f5",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
