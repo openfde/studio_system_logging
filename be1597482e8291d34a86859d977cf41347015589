@@ -104,6 +104,24 @@
       "parentUuid": "80e4729e_0bc5469b",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dfbffc_a9a68ef4",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-04T22:20:53Z",
+      "side": 1,
+      "message": "Thanks for the interesting link.  For 32-bit arm, I wonder if we\u0027re taking 12 bytes, and hitting the heap after 11 bytes of data.\n\nAlthough regardless, does this seem like a suitable reason to avoid the static storage here (especially because I think (but could be wrong) that we pay a storage penalty in `user` builds despite never hitting this section of code)?\n\nIf so, would adding a clarifying comment help?  If not, I\u0027m not going to fight too hard here, but I think that speeding up the logd boot/restart of our debuggable builds at the cost of some storage in non-debuggable builds isn\u0027t a great one.  (Although obviously all of the costs here are very small, and arguably not worth the time I\u0027m putting in for them.)",
+      "parentUuid": "32b3478e_c9bc93f5",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
