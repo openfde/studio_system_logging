@@ -158,6 +158,24 @@
       "parentUuid": "66df196f_dae588cb",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317fec4e_7042b3de",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-03-04T23:12:41Z",
+      "side": 1,
+      "message": "\u003e Thanks for the interesting link. For 32-bit arm, I wonder if we\u0027re taking 12 bytes, and hitting the heap after 11 bytes of data.\n\n(correct --- it\u0027s two `size_t`s and a pointer, all of which you get for half price on ILP32.)\n\n\u003e I took Tomasz\u0027s suggestion. I also explicitly used bool for all our static storage instead of auto, to be obvious about what we\u0027re creating non-stack storage for.\n\nyeah, that lgtm too!",
+      "parentUuid": "cc058bb7_9af02ae8",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
