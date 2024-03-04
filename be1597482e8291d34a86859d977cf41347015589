@@ -140,6 +140,24 @@
       "parentUuid": "32b3478e_c9bc93f5",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc058bb7_9af02ae8",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-04T22:51:08Z",
+      "side": 1,
+      "message": "I took Tomasz\u0027s suggestion.  I also explicitly used `bool` for all our static storage instead of `auto`, to be obvious about what we\u0027re creating non-stack storage for.",
+      "parentUuid": "66df196f_dae588cb",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
