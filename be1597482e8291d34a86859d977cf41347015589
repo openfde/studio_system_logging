@@ -68,6 +68,24 @@
       "parentUuid": "aed05fe6_df2d883f",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3860488a_679db2a8",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2024-03-04T21:51:59Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Connectivity/staticlibs/native/bpf_headers/include/bpf/bpf_map_def.h;drc\u003d6dec6e9374dd8fe0f43120c384762d6adde35f1c;l\u003d92\n\nandroid won\u0027t build if bools aren\u0027t 1 byte.",
+      "parentUuid": "80e4729e_0bc5469b",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
