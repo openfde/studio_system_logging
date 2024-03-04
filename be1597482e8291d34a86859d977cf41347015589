@@ -50,6 +50,24 @@
       "message": "seems weird to make the others static but leave this one?\n\n(this is only in logd anyway, so changing any of these properties won\u0027t take effect without a logd restart with or without your change.)",
       "revId": "be1597482e8291d34a86859d977cf41347015589",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e4729e_0bc5469b",
+        "filename": "logd/LogSize.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-03-04T20:47:13Z",
+      "side": 1,
+      "message": "My thought was that this is a `std::string`, as opposed to a `bool` like the others.\n\nI feel like I have a good idea of what storage cost I\u0027m committing to for a static bool (I believe sizeof(bool) is implementation dependent, but I can\u0027t imaging it\u0027s more than 8 bytes with our (or basically any) toolchain, and likely it\u0027s 1 byte).\n\nBut I don\u0027t have as concrete of an idea of what storage cost I\u0027m committing to for a static std::string.  Furthermore, even though we never reach this line in a `user` build, I\u0027m not certain that it doesn\u0027t have a storage cost for those builds, since I think (but could be wrong) that the toolchain can\u0027t strip out this storage because there\u0027s no way to tell at build time we\u0027ll never come in here.",
+      "parentUuid": "aed05fe6_df2d883f",
+      "revId": "be1597482e8291d34a86859d977cf41347015589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
