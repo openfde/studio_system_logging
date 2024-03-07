@@ -104,6 +104,24 @@
       "parentUuid": "4138d9fb_04894b13",
       "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710b6056_10277bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-03-07T00:38:11Z",
+      "side": 1,
+      "message": "If you plan to add conditional execution, that is sufficient justification for this to be a macro.",
+      "parentUuid": "261bceb2_1ecc6313",
+      "revId": "74b5e16fa3ddfb4ae030d7b33900077325e177bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
