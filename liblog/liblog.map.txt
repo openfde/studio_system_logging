@@ -80,13 +80,22 @@ LIBLOG_R { # introduced=30
     __android_log_write_log_message;
 };
 
+LIBLOG_W { # introduced=36
+  global:
+    android_openEventTagMap; # systemapi llndk
+    android_log_format_new; # systemapi llndk
+    android_log_formatLogLine; # systemapi llndk
+    android_log_formatFromString; # systemapi llndk
+    android_log_setPrintFormat; # systemapi llndk
+    android_log_processBinaryLogBuffer; # systemapi llndk
+    android_log_processLogBuffer; # systemapi llndk
+};
+
+
 LIBLOG_PRIVATE {
   global:
     __android_log_pmsg_file_read;
     __android_log_pmsg_file_write;
-    android_openEventTagMap;
-    android_log_processBinaryLogBuffer;
-    android_log_processLogBuffer;
     android_log_read_next;
     android_log_write_list_buffer;
     create_android_log_parser;
