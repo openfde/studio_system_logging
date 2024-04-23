@@ -34,6 +34,24 @@
       "parentUuid": "191cdfed_d50c6550",
       "revId": "e07dced43c6430e8a8f61afde5dfe090da529c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af36a378_ba9ca698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2034333
+      },
+      "writtenOn": "2024-04-23T18:25:33Z",
+      "side": 1,
+      "message": "To ensure Treble compliance, we want to be in product partition rather than in system(_ext)",
+      "parentUuid": "47746962_96a9f5ca",
+      "revId": "e07dced43c6430e8a8f61afde5dfe090da529c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
