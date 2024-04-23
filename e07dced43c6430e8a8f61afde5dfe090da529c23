@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191cdfed_d50c6550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-23T15:17:37Z",
+      "side": 1,
+      "message": "lack of availability of this awful and unmaintained api sounds like a feature rather than a bug :-)\n\nwhat\u0027s your use case for this?",
+      "revId": "e07dced43c6430e8a8f61afde5dfe090da529c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
