@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbbe21a_3cc83749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "that\u0027s a _lot_ of turd to be dumping in the NDK... are you sure you don\u0027t want to just pull out the handful of things that actually see lots of use?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eda040a_0e67debe",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "should this be kept platform-only?\n\n(is this still a problem? https://android-review.git.corp.google.com/c/platform/system/core/+/15080 is a 14 year old hack!)",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f042b_2a4a5beb",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "say where these come from?",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54f918f_0105fe10",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "shouldn\u0027t all this turdulence be replaced with `__VA_OPT__(,) __VA_ARGS__`, or am i misunderstanding?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19c2c6f_06fbcafd",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397aaa12_8d61f83d",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "do i want to know why all these are wrapped with #ifndef?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d42088_3fe60895",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "does all this need to use `__BIONIC_CAST()` or equivalent to be safe in code that has c-style cast warnings on?",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d23af1f_afb57667",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "this (and any stuff we actually expect people to use, rather than implementation details and historical cruft) should probably be at the top of the file?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a820492f_dafbe712",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "ugh... there are three users of this. https://source.corp.google.com/search?q\u003d%5CbIF_ALOG%5Cb%20case:yes\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main%20-file:prebuilts%2Fvndk%2F%20-file:prebuilts%2Fruntime%2F",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e315cc4_b92fdb0b",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:34:00Z",
+      "side": 1,
+      "message": "...but is completely unused.",
+      "range": {
+        "startLine": 347,
+        "startChar": 18,
+        "endLine": 349,
+        "endChar": 22
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
