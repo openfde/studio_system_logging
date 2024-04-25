@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2f5ca5_6508ad2f",
+        "filename": "liblog/include/log/log_main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:14:30Z",
+      "side": 1,
+      "message": "this comment applies to the functions rather than the macros...",
+      "revId": "12fc06278e87c436bf4ecc91f3d329958a994186",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1201a768_51271b94",
+        "filename": "liblog/include/log/log_main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-25T23:14:30Z",
+      "side": 1,
+      "message": "...judging by this.",
+      "range": {
+        "startLine": 360,
+        "startChar": 22,
+        "endLine": 360,
+        "endChar": 49
+      },
+      "revId": "12fc06278e87c436bf4ecc91f3d329958a994186",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
