@@ -34,6 +34,24 @@
       "parentUuid": "7952adeb_b9a4e272",
       "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8af90b0_c4edbb40",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-04-29T22:48:49Z",
+      "side": 1,
+      "message": "there are a few uses of `ALOG()`, so it\u0027s not completely useless.\n\nyou can\u0027t `#undef` since the inner macro needs to be available when the outer macro is used.\n\npersonally i\u0027d vote for duplication (or source compatibility with the OS\u0027 `ALOG()`) over namespace pollution...",
+      "parentUuid": "e08b9a25_36645c46",
+      "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
