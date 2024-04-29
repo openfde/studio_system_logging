@@ -88,6 +88,24 @@
       "parentUuid": "8625c0db_f4e99ab5",
       "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78385d0_582132e7",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T23:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ffb9eb_e4fafae1",
+      "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
