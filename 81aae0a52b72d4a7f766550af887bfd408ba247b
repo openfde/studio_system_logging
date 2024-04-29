@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2e03a5_0f36d40a",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eda040a_0e67debe",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5f042b_2a4a5beb",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-25T23:34:00Z",
       "side": 1,
       "message": "say where these come from?",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a28b938_7b6265cf",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e5f042b_2a4a5beb",
       "range": {
         "startLine": 89,
         "startChar": 42,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7a4b69_57528a25",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54f918f_0105fe10",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b19c2c6f_06fbcafd",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cbacdc_622ee4ce",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b19c2c6f_06fbcafd",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397aaa12_8d61f83d",
@@ -105,6 +183,24 @@
       "writtenOn": "2024-04-25T23:34:00Z",
       "side": 1,
       "message": "do i want to know why all these are wrapped with #ifndef?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3f90e8_fbb7af68",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397aaa12_8d61f83d",
       "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -132,6 +228,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b92622_1096bfb9",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "No, C-style casts to void seem to be exempt from that: https://godbolt.org/z/d9edM9eo9.",
+      "parentUuid": "99d42088_3fe60895",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d23af1f_afb57667",
@@ -145,6 +265,24 @@
       "writtenOn": "2024-04-25T23:34:00Z",
       "side": 1,
       "message": "this (and any stuff we actually expect people to use, rather than implementation details and historical cruft) should probably be at the top of the file?",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b05f72_ae64dabd",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d23af1f_afb57667",
       "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -166,6 +304,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "318f353c_a5fbb902",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a820492f_dafbe712",
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e315cc4_b92fdb0b",
@@ -179,6 +335,30 @@
       "writtenOn": "2024-04-25T23:34:00Z",
       "side": 1,
       "message": "...but is completely unused.",
+      "range": {
+        "startLine": 347,
+        "startChar": 18,
+        "endLine": 349,
+        "endChar": 22
+      },
+      "revId": "81aae0a52b72d4a7f766550af887bfd408ba247b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f823f92a_fd824198",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e315cc4_b92fdb0b",
       "range": {
         "startLine": 347,
         "startChar": 18,

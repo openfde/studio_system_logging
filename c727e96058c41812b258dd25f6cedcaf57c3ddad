@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3948b43d_98d7133a",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done (ps got uploaded in an incomplete state, sorry)",
+      "parentUuid": "94847b33_68b5eb71",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "c727e96058c41812b258dd25f6cedcaf57c3ddad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9ee66b_a5b46418",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-26T20:23:34Z",
       "side": 1,
       "message": "(did clang format these with this extra space?)",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "c727e96058c41812b258dd25f6cedcaf57c3ddad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a5fcbc_7f8e0382",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "\u003e (did clang format these with this extra space?)\n\nYes. None of the formatting here is mine.",
+      "parentUuid": "6c9ee66b_a5b46418",
       "range": {
         "startLine": 34,
         "startChar": 60,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccbd903_5a8f82d3",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a7f97d6_d7fabed7",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "c727e96058c41812b258dd25f6cedcaf57c3ddad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a9666e_623a265a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-26T20:23:34Z",
       "side": 1,
       "message": "ALOGV\n\n(worth adding a test to the ndk?)",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "c727e96058c41812b258dd25f6cedcaf57c3ddad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac91f93d_8abbfb78",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "I don\u0027t know what that test would be, or where it would go.",
+      "parentUuid": "67a9666e_623a265a",
       "range": {
         "startLine": 40,
         "startChar": 8,

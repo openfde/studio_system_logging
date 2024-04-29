@@ -16,6 +16,24 @@
       "message": "since you have your own header, and a closed world of priority options, do you even want this implementation detail?\n\nand if you do ... why rename it and change the signature? maybe just keep the OS\u0027 `ALOG()`?",
       "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08b9a25_36645c46",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T21:38:42Z",
+      "side": 1,
+      "message": "It\u0027s here so I didn\u0027t have to repeat myself below. I renamed it because it does seem like an implementation detail.\n\nI can `#undef` or rename if you feel strongly.",
+      "parentUuid": "7952adeb_b9a4e272",
+      "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
