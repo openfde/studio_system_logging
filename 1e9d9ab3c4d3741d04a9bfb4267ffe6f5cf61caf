@@ -52,6 +52,24 @@
       "parentUuid": "e08b9a25_36645c46",
       "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8625c0db_f4e99ab5",
+        "filename": "liblog/include/android/log_macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2024-04-29T22:52:53Z",
+      "side": 1,
+      "message": "Actual compatibility, or just close? Actual compatibility would mean copying the silly name mangling that\u0027s in `ALOG` (which, not that I\u0027m looking at it again, was probably the reason I didn\u0027t want to keep it intact):\n\n```\n__android_log_print(ANDROID_##priority, ...)\n```",
+      "parentUuid": "e8af90b0_c4edbb40",
+      "revId": "1e9d9ab3c4d3741d04a9bfb4267ffe6f5cf61caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
