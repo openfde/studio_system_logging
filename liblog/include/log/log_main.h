@@ -194,7 +194,6 @@ extern int __fake_use_va_args(int, ...);
 /*
  * Simplified macro to send a verbose log message using the current LOG_TAG.
  */
-#ifndef ALOGV
 #define __ALOGV(...) ((void)ALOG(LOG_VERBOSE, LOG_TAG, __VA_ARGS__))
 #if LOG_NDEBUG
 #define ALOGV(...)                   \
@@ -207,9 +206,7 @@ extern int __fake_use_va_args(int, ...);
 #else
 #define ALOGV(...) __ALOGV(__VA_ARGS__)
 #endif
-#endif
 
-#ifndef ALOGV_IF
 #if LOG_NDEBUG
 #define ALOGV_IF(cond, ...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
 #else
@@ -218,63 +215,46 @@ extern int __fake_use_va_args(int, ...);
        ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_VERBOSE, LOG_TAG, __VA_ARGS__)) \
        : ((void)0))
 #endif
-#endif
 
 /*
  * Simplified macro to send a debug log message using the current LOG_TAG.
  */
-#ifndef ALOGD
 #define ALOGD(...) ((void)ALOG(LOG_DEBUG, LOG_TAG, __VA_ARGS__))
-#endif
 
-#ifndef ALOGD_IF
 #define ALOGD_IF(cond, ...)                                                             \
   ((__predict_false(cond))                                                              \
        ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_DEBUG, LOG_TAG, __VA_ARGS__)) \
        : ((void)0))
-#endif
 
 /*
  * Simplified macro to send an info log message using the current LOG_TAG.
  */
-#ifndef ALOGI
 #define ALOGI(...) ((void)ALOG(LOG_INFO, LOG_TAG, __VA_ARGS__))
-#endif
 
-#ifndef ALOGI_IF
 #define ALOGI_IF(cond, ...)                                                            \
   ((__predict_false(cond))                                                             \
        ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_INFO, LOG_TAG, __VA_ARGS__)) \
        : ((void)0))
-#endif
 
 /*
  * Simplified macro to send a warning log message using the current LOG_TAG.
  */
-#ifndef ALOGW
 #define ALOGW(...) ((void)ALOG(LOG_WARN, LOG_TAG, __VA_ARGS__))
-#endif
 
-#ifndef ALOGW_IF
 #define ALOGW_IF(cond, ...)                                                            \
   ((__predict_false(cond))                                                             \
        ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_WARN, LOG_TAG, __VA_ARGS__)) \
        : ((void)0))
-#endif
 
 /*
  * Simplified macro to send an error log message using the current LOG_TAG.
  */
-#ifndef ALOGE
 #define ALOGE(...) ((void)ALOG(LOG_ERROR, LOG_TAG, __VA_ARGS__))
-#endif
 
-#ifndef ALOGE_IF
 #define ALOGE_IF(cond, ...)                                                             \
   ((__predict_false(cond))                                                              \
        ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_ERROR, LOG_TAG, __VA_ARGS__)) \
        : ((void)0))
-#endif
 
 /* --------------------------------------------------------------------- */
 
@@ -282,45 +262,35 @@ extern int __fake_use_va_args(int, ...);
  * Conditional based on whether the current LOG_TAG is enabled at
  * verbose priority.
  */
-#ifndef IF_ALOGV
 #if LOG_NDEBUG
 #define IF_ALOGV() if (false)
 #else
 #define IF_ALOGV() IF_ALOG(LOG_VERBOSE, LOG_TAG)
-#endif
 #endif
 
 /*
  * Conditional based on whether the current LOG_TAG is enabled at
  * debug priority.
  */
-#ifndef IF_ALOGD
 #define IF_ALOGD() IF_ALOG(LOG_DEBUG, LOG_TAG)
-#endif
 
 /*
  * Conditional based on whether the current LOG_TAG is enabled at
  * info priority.
  */
-#ifndef IF_ALOGI
 #define IF_ALOGI() IF_ALOG(LOG_INFO, LOG_TAG)
-#endif
 
 /*
  * Conditional based on whether the current LOG_TAG is enabled at
  * warn priority.
  */
-#ifndef IF_ALOGW
 #define IF_ALOGW() IF_ALOG(LOG_WARN, LOG_TAG)
-#endif
 
 /*
  * Conditional based on whether the current LOG_TAG is enabled at
  * error priority.
  */
-#ifndef IF_ALOGE
 #define IF_ALOGE() IF_ALOG(LOG_ERROR, LOG_TAG)
-#endif
 
 /* --------------------------------------------------------------------- */
 
@@ -332,16 +302,12 @@ extern int __fake_use_va_args(int, ...);
  *
  * The second argument may be NULL or "" to indicate the "global" tag.
  */
-#ifndef ALOG
 #define ALOG(priority, tag, ...) LOG_PRI(ANDROID_##priority, tag, __VA_ARGS__)
-#endif
 
 /*
  * Conditional given a desired logging priority and tag.
  */
-#ifndef IF_ALOG
 #define IF_ALOG(priority, tag) if (android_testLog(ANDROID_##priority, tag))
-#endif
 
 /* --------------------------------------------------------------------- */
 
