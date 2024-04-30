@@ -42,39 +42,6 @@ __BEGIN_DECLS
 
 /* --------------------------------------------------------------------- */
 
-/*
- * This file uses ", ## __VA_ARGS__" zero-argument token pasting to
- * work around issues with debug-only syntax errors in assertions
- * that are missing format strings.  See commit
- * 19299904343daf191267564fe32e6cd5c165cd42
- */
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wgnu-zero-variadic-macro-arguments"
-#endif
-
-/*
- * Use __VA_ARGS__ if running a static analyzer,
- * to avoid warnings of unused variables in __VA_ARGS__.
- * Use constexpr function in C++ mode, so these macros can be used
- * in other constexpr functions without warning.
- */
-#ifdef __clang_analyzer__
-#ifdef __cplusplus
-extern "C++" {
-template <typename... Ts>
-constexpr int __fake_use_va_args(Ts...) {
-  return 0;
-}
-}
-#else
-extern int __fake_use_va_args(int, ...);
-#endif /* __cplusplus */
-#define __FAKE_USE_VA_ARGS(...) ((void)__fake_use_va_args(0, ##__VA_ARGS__))
-#else
-#define __FAKE_USE_VA_ARGS(...) ((void)(0))
-#endif /* __clang_analyzer__ */
-
 #ifndef __predict_false
 #define __predict_false(exp) __builtin_expect((exp) != 0, 0)
 #endif
@@ -104,25 +71,8 @@ extern int __fake_use_va_args(int, ...);
 
 /* --------------------------------------------------------------------- */
 
-/* XXX Macros to work around syntax errors in places where format string
- * arg is not passed to ALOG_ASSERT, LOG_ALWAYS_FATAL or LOG_ALWAYS_FATAL_IF
- * (happens only in debug builds).
- */
-
-/* Returns 2nd arg.  Used to substitute default value if caller's vararg list
- * is empty.
- */
-#define __android_second(dummy, second, ...) second
-
-/* If passed multiple args, returns ',' followed by all but 1st arg, otherwise
- * returns nothing.
- */
-#define __android_rest(first, ...) , ##__VA_ARGS__
-
-#define android_printAssert(cond, tag, ...)                     \
-  __android_log_assert(cond, tag,                               \
-                       __android_second(0, ##__VA_ARGS__, NULL) \
-                           __android_rest(__VA_ARGS__))
+#define android_printAssert(cond, tag, fmt, ...) \
+  __android_log_assert(cond, tag, (fmt)__VA_OPT__(, ) __VA_ARGS__)
 
 /*
  * Log a fatal error.  If the given condition fails, this stops program
@@ -131,15 +81,14 @@ extern int __fake_use_va_args(int, ...);
  * is -inverted- from the normal assert() semantics.
  */
 #ifndef LOG_ALWAYS_FATAL_IF
-#define LOG_ALWAYS_FATAL_IF(cond, ...)                                                    \
-  ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-                              ((void)android_printAssert(#cond, LOG_TAG, ##__VA_ARGS__))) \
+#define LOG_ALWAYS_FATAL_IF(cond, fmt, ...)                                                    \
+  ((__predict_false(cond)) ? (((void)android_printAssert(#cond, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))) \
                            : ((void)0))
 #endif
 
 #ifndef LOG_ALWAYS_FATAL
-#define LOG_ALWAYS_FATAL(...) \
-  (((void)android_printAssert(NULL, LOG_TAG, ##__VA_ARGS__)))
+#define LOG_ALWAYS_FATAL(fmt, ...) \
+  (((void)android_printAssert(NULL, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)))
 #endif
 
 /*
@@ -150,19 +99,19 @@ extern int __fake_use_va_args(int, ...);
 #if LOG_NDEBUG
 
 #ifndef LOG_FATAL_IF
-#define LOG_FATAL_IF(cond, ...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
+#define LOG_FATAL_IF(cond, ...)
 #endif
 #ifndef LOG_FATAL
-#define LOG_FATAL(...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
+#define LOG_FATAL(...)
 #endif
 
 #else
 
 #ifndef LOG_FATAL_IF
-#define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+#define LOG_FATAL_IF(cond, fmt, ...) LOG_ALWAYS_FATAL_IF(cond, (fmt)__VA_OPT__(, ) __VA_ARGS__)
 #endif
 #ifndef LOG_FATAL
-#define LOG_FATAL(...) LOG_ALWAYS_FATAL(__VA_ARGS__)
+#define LOG_FATAL(fmt, ...) LOG_ALWAYS_FATAL((fmt)__VA_OPT__(, ) __VA_ARGS__)
 #endif
 
 #endif
@@ -172,7 +121,7 @@ extern int __fake_use_va_args(int, ...);
  * Stripped out of release builds.  Uses the current LOG_TAG.
  */
 #ifndef ALOG_ASSERT
-#define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+#define ALOG_ASSERT(cond, fmt, ...) LOG_FATAL_IF(!(cond), (fmt)__VA_OPT__(, ) __VA_ARGS__)
 #endif
 
 /* --------------------------------------------------------------------- */
@@ -195,11 +144,10 @@ extern int __fake_use_va_args(int, ...);
  * Simplified macro to send a verbose log message using the current LOG_TAG.
  */
 #ifndef ALOGV
-#define __ALOGV(...) ((void)ALOG(LOG_VERBOSE, LOG_TAG, __VA_ARGS__))
+#define __ALOGV(fmt, ...) ((void)ALOG(LOG_VERBOSE, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))
 #if LOG_NDEBUG
 #define ALOGV(...)                   \
   do {                               \
-    __FAKE_USE_VA_ARGS(__VA_ARGS__); \
     if (false) {                     \
       __ALOGV(__VA_ARGS__);          \
     }                                \
@@ -211,11 +159,11 @@ extern int __fake_use_va_args(int, ...);
 
 #ifndef ALOGV_IF
 #if LOG_NDEBUG
-#define ALOGV_IF(cond, ...) __FAKE_USE_VA_ARGS(__VA_ARGS__)
+#define ALOGV_IF(cond, fmt, ...)
 #else
-#define ALOGV_IF(cond, ...)                                                               \
-  ((__predict_false(cond))                                                                \
-       ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_VERBOSE, LOG_TAG, __VA_ARGS__)) \
+#define ALOGV_IF(cond, fmt, ...)                                             \
+  ((__predict_false(cond))                                                   \
+       ? ((void)ALOG(LOG_VERBOSE, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)) \
        : ((void)0))
 #endif
 #endif
@@ -224,13 +172,13 @@ extern int __fake_use_va_args(int, ...);
  * Simplified macro to send a debug log message using the current LOG_TAG.
  */
 #ifndef ALOGD
-#define ALOGD(...) ((void)ALOG(LOG_DEBUG, LOG_TAG, __VA_ARGS__))
+#define ALOGD(fmt, ...) ((void)ALOG(LOG_DEBUG, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))
 #endif
 
 #ifndef ALOGD_IF
-#define ALOGD_IF(cond, ...)                                                             \
-  ((__predict_false(cond))                                                              \
-       ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_DEBUG, LOG_TAG, __VA_ARGS__)) \
+#define ALOGD_IF(cond, fmt, ...)                                           \
+  ((__predict_false(cond))                                                 \
+       ? ((void)ALOG(LOG_DEBUG, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)) \
        : ((void)0))
 #endif
 
@@ -238,13 +186,13 @@ extern int __fake_use_va_args(int, ...);
  * Simplified macro to send an info log message using the current LOG_TAG.
  */
 #ifndef ALOGI
-#define ALOGI(...) ((void)ALOG(LOG_INFO, LOG_TAG, __VA_ARGS__))
+#define ALOGI(fmt, ...) ((void)ALOG(LOG_INFO, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))
 #endif
 
 #ifndef ALOGI_IF
-#define ALOGI_IF(cond, ...)                                                            \
-  ((__predict_false(cond))                                                             \
-       ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_INFO, LOG_TAG, __VA_ARGS__)) \
+#define ALOGI_IF(cond, fmt, ...)                                          \
+  ((__predict_false(cond))                                                \
+       ? ((void)ALOG(LOG_INFO, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)) \
        : ((void)0))
 #endif
 
@@ -252,13 +200,13 @@ extern int __fake_use_va_args(int, ...);
  * Simplified macro to send a warning log message using the current LOG_TAG.
  */
 #ifndef ALOGW
-#define ALOGW(...) ((void)ALOG(LOG_WARN, LOG_TAG, __VA_ARGS__))
+#define ALOGW(fmt, ...) ((void)ALOG(LOG_WARN, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))
 #endif
 
 #ifndef ALOGW_IF
-#define ALOGW_IF(cond, ...)                                                            \
-  ((__predict_false(cond))                                                             \
-       ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_WARN, LOG_TAG, __VA_ARGS__)) \
+#define ALOGW_IF(cond, fmt, ...)                                          \
+  ((__predict_false(cond))                                                \
+       ? ((void)ALOG(LOG_WARN, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)) \
        : ((void)0))
 #endif
 
@@ -266,13 +214,13 @@ extern int __fake_use_va_args(int, ...);
  * Simplified macro to send an error log message using the current LOG_TAG.
  */
 #ifndef ALOGE
-#define ALOGE(...) ((void)ALOG(LOG_ERROR, LOG_TAG, __VA_ARGS__))
+#define ALOGE(fmt, ...) ((void)ALOG(LOG_ERROR, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__))
 #endif
 
 #ifndef ALOGE_IF
-#define ALOGE_IF(cond, ...)                                                             \
-  ((__predict_false(cond))                                                              \
-       ? (__FAKE_USE_VA_ARGS(__VA_ARGS__), (void)ALOG(LOG_ERROR, LOG_TAG, __VA_ARGS__)) \
+#define ALOGE_IF(cond, fmt, ...)                                           \
+  ((__predict_false(cond))                                                 \
+       ? ((void)ALOG(LOG_ERROR, LOG_TAG, (fmt)__VA_OPT__(, ) __VA_ARGS__)) \
        : ((void)0))
 #endif
 
@@ -333,7 +281,7 @@ extern int __fake_use_va_args(int, ...);
  * The second argument may be NULL or "" to indicate the "global" tag.
  */
 #ifndef ALOG
-#define ALOG(priority, tag, ...) LOG_PRI(ANDROID_##priority, tag, __VA_ARGS__)
+#define ALOG(priority, tag, fmt, ...) LOG_PRI(ANDROID_##priority, tag, (fmt)__VA_OPT__(, ) __VA_ARGS__)
 #endif
 
 /*
@@ -360,10 +308,6 @@ extern int __fake_use_va_args(int, ...);
 #else
 #define android_testLog(prio, tag) \
   (__android_log_is_loggable_len(prio, tag, (tag) ? strlen(tag) : 0, ANDROID_LOG_VERBOSE) != 0)
-#endif
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
 #endif
 
 __END_DECLS
