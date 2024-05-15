@@ -45,9 +45,7 @@ cc_defaults {
         "-Wthread-safety",
     ] + event_flag,
 
-    lto: {
-        thin: true,
-    },
+    lto_opt: "2",
     sanitize: {
         cfi: true,
     },
