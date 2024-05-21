@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bca20dc_634adcda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897543
+      },
+      "writtenOn": "2024-05-21T02:01:21Z",
+      "side": 1,
+      "message": "@enh@google.com As you comment in the original git_main CL, the team should be added in cc_default. However, I am not familiar with your modules and not sure which cc_default should be used. So I just add default_team for the whole bp file.",
+      "revId": "f559b872aa1aa0aa42ac685b95434383356258ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
