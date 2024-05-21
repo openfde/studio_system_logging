@@ -39,6 +39,30 @@
       },
       "revId": "f559b872aa1aa0aa42ac685b95434383356258ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64a0bce_50d01185",
+        "filename": "liblog/tests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-05-21T16:39:56Z",
+      "side": 1,
+      "message": "Hey @slotus@google.com, Let us use this team instead: 5920332376309760 \"Native Tools \u0026 Libraries\"\nI don\u0027t know how to insert the \u0026 correctly here.  Otherwise I would\u0027ve suggested an edit.",
+      "parentUuid": "247824cc_c5c9aab7",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "f559b872aa1aa0aa42ac685b95434383356258ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
