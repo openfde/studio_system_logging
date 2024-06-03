@@ -23,6 +23,7 @@
 // so make sure we do not regret hard-coding it as follows:
 package {
     default_applicable_licenses: ["Android-Apache-2.0"],
+    default_team: "trendy_team_native_tools_libraries",
 }
 
 event_flag = [
@@ -122,14 +123,14 @@ cc_binary {
     aidl: {
         libs: [
             "ILogcatManagerService_aidl",
-        ]
-    }
+        ],
+    },
 }
 
 cc_library_static {
     name: "libaudit",
     srcs: [
-        "libaudit/libaudit.cpp"
+        "libaudit/libaudit.cpp",
     ],
     shared_libs: ["libbase"],
 
