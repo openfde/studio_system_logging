@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2ec627_dcd21bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2024-06-18T20:43:14Z",
+      "side": 1,
+      "message": "It looks like this isn\u0027t quite the same as the workaround code and is causing build errors. I\u0027m guessing some host thing is getting compiled incorrectly.",
+      "revId": "e3beec1682a2fdd3c1e9e8f88aabb4a2fdfb4d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
