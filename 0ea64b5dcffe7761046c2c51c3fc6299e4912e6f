@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d013f5_efd16d58",
+        "filename": "logcat/process_names.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-07-10T19:53:24Z",
+      "side": 1,
+      "message": "name",
+      "range": {
+        "startLine": 76,
+        "startChar": 31,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "0ea64b5dcffe7761046c2c51c3fc6299e4912e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f44cd74_d74a6f4a",
+        "filename": "logcat/process_names.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-07-10T19:53:24Z",
+      "side": 1,
+      "message": "maybe \"Don\u0027t cache until we know the final value.\" is a bit clearer? (caching intermediate values would be fine ... it\u0027s the fact that once we cache there\u0027s no way to invalidate the cache that\u0027s the problem :-) )",
+      "range": {
+        "startLine": 77,
+        "startChar": 45,
+        "endLine": 77,
+        "endChar": 79
+      },
+      "revId": "0ea64b5dcffe7761046c2c51c3fc6299e4912e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5f23d9_4011691b",
+        "filename": "logcat/process_names.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-07-10T19:53:24Z",
+      "side": 1,
+      "message": "`ps -A` shows a lurking zygote64 --- but i\u0027m assuming your claim is that that doesn\u0027t log at all until it\u0027s specialized? (i guess not, because if it did, we\u0027d never get the right name in the log because we\u0027d have polluted this cache? but your checkin comment says \"zygote only logs a single logcat line before it specialize[s]\". do you actually mean \"before it _forks_\"? at which point it has a different pid anyway?)",
+      "revId": "0ea64b5dcffe7761046c2c51c3fc6299e4912e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
