@@ -73,6 +73,10 @@ std::string ProcessNames::Get(uint64_t pid) {
 
     // Cache miss!
     std::string name = Resolve(pid);
-    cache.put(pid, name);
+    // When an app starts, its names is briefly zygote/zygote64, then <pre-initialized>,
+    // then the package/process name is set. We don't cache intermediate values.
+    if (name != "<pre-initialized>" && !name.starts_with("zygote")) {
+        cache.put(pid, name);
+    }
     return name;
 }
