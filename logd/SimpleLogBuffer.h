@@ -76,7 +76,7 @@ class SimpleLogBuffer : public LogBuffer {
     std::atomic<uint64_t> sequence_ = 1;
 
     size_t max_size_[LOG_ID_MAX] GUARDED_BY(logd_lock);
-    std::list<LogBufferElement> logs_ GUARDED_BY(logd_lock);
+    std::list<LogBufferElement> logs_;
     // Keeps track of the iterator to the oldest log message of a given log type, as an
     // optimization when pruning logs.  Use GetOldest() to retrieve.
     std::optional<std::list<LogBufferElement>::iterator> oldest_[LOG_ID_MAX] GUARDED_BY(logd_lock);
