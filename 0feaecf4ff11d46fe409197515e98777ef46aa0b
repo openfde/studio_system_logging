@@ -33,6 +33,24 @@
       "message": "i\u0027m assuming logs() is the problem here, but it looks like that function should be deleted, but this annotation kept? (one of the places it\u0027s used already has a mix of `logs_` and `logs()`!)",
       "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38df133e_4b6fdd4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958513
+      },
+      "writtenOn": "2024-07-23T15:15:16Z",
+      "side": 1,
+      "message": "Adding REQUIRES(logd_lock) to logs() did fix the error. Would you prefer that logs() be deleted?",
+      "parentUuid": "abc7af43_89c8ed26",
+      "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
