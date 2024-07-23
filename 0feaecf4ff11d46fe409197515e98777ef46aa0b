@@ -51,6 +51,24 @@
       "parentUuid": "abc7af43_89c8ed26",
       "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f428c4d_032b8f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-07-23T15:25:42Z",
+      "side": 1,
+      "message": "yeah, the function\u0027s not public anyway, and it\u0027s not consistently used (there\u0027s slightly _more_ direct access to `logs_`!), and it\u0027s not obviously adding anything? i\u0027d delete it (since the underlying `logs_` already has the annotation)...\n\n```\n~/aosp-main-with-phones/system/logging/logd$ grep -rw \u0027logs()\u0027\nSimpleLogBuffer.h:    std::list\u003cLogBufferElement\u003e\u0026 logs() { return logs_; }\nSimpleLogBuffer.cpp:    auto it \u003d logs().begin();\nSimpleLogBuffer.cpp:    while (it !\u003d logs().end() \u0026\u0026 it-\u003elog_id() !\u003d log_id) {\nSimpleLogBuffer.cpp:    if (it !\u003d logs().end()) {\nSimpleLogBuffer.cpp:            if (__predict_false(it \u003d\u003d logs().end())) {\n~/aosp-main-with-phones/system/logging/logd$ \n```\nversus\n```\n~/aosp-main-with-phones/system/logging/logd$ grep -rw \u0027logs_\u0027 | grep Simple\nSimpleLogBuffer.cpp:    logs_.emplace_back(std::move(elem));\nSimpleLogBuffer.cpp:    stats_-\u003eAdd(logs_.back().ToLogStatisticsElement());\nSimpleLogBuffer.cpp:        it \u003d logs_.begin();\nSimpleLogBuffer.cpp:        for (it \u003d logs_.end(); it !\u003d logs_.begin();\nSimpleLogBuffer.cpp:    for (; it !\u003d logs_.end(); ++it) {\nSimpleLogBuffer.cpp:    while (it !\u003d logs_.end()) {\nSimpleLogBuffer.cpp:    it \u003d logs_.erase(it);\n```",
+      "parentUuid": "38df133e_4b6fdd4e",
+      "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
