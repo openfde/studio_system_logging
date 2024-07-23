@@ -87,6 +87,24 @@
       "parentUuid": "4f428c4d_032b8f09",
       "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00386d85_e0cffa7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2024-07-23T16:00:10Z",
+      "side": 1,
+      "message": "I suspect it had more meaning when chattylogbuffer was built off of this, but now that that code is gone there are no more callers that can\u0027t just use `logs_`, so deleting sgtm.",
+      "parentUuid": "92393045_5a0ae7dc",
+      "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
