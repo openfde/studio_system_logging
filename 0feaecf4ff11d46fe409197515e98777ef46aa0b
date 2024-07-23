@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3614cd7_a282591f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2024-07-23T03:51:21Z",
+      "side": 1,
+      "message": "From a quick look, adding `REQUIRES(logd_lock)` to `logs()` should work and is the safer solution. The only two callers I see in cs/ already require `logd_lock`.\n\nAdding enh@ who has inherited this code if anything is needed beyond that.",
+      "revId": "0feaecf4ff11d46fe409197515e98777ef46aa0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
