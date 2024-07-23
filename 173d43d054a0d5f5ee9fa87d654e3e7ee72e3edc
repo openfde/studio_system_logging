@@ -16,6 +16,24 @@
       "message": "thanks!\n\n(i like the idea of this project you\u0027re working on more generally too!)",
       "revId": "173d43d054a0d5f5ee9fa87d654e3e7ee72e3edc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94de17e0_d944feef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958513
+      },
+      "writtenOn": "2024-07-23T15:48:20Z",
+      "side": 1,
+      "message": "Thanks! I hope it will be useful across android",
+      "parentUuid": "669595b4_350bff60",
+      "revId": "173d43d054a0d5f5ee9fa87d654e3e7ee72e3edc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
