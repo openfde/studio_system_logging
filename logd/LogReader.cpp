@@ -17,7 +17,6 @@
 #include <ctype.h>
 #include <inttypes.h>
 #include <poll.h>
-#include <sched.h>
 #include <sys/prctl.h>
 #include <sys/socket.h>
 #include <sys/types.h>
@@ -153,8 +152,8 @@ bool LogReader::onDataAvailable(SocketClient* cli) {
     if (!fastcmp<strncmp>(buffer, "dumpAndClose", 12)) {
         // Allow writer to get some cycles, and wait for pending notifications
         sched_yield();
-        logd_lock.lock();
-        logd_lock.unlock();
+        reader_list_->reader_threads_lock().lock();
+        reader_list_->reader_threads_lock().unlock();
         sched_yield();
         nonBlock = true;
     }
@@ -192,7 +191,6 @@ bool LogReader::onDataAvailable(SocketClient* cli) {
             }
             return FilterResult::kSkip;
         };
-        auto lock = std::lock_guard{logd_lock};
         auto flush_to_state = log_buffer_->CreateFlushToState(sequence, logMask);
         log_buffer_->FlushTo(socket_log_writer.get(), *flush_to_state, log_find_start);
 
@@ -214,7 +212,7 @@ bool LogReader::onDataAvailable(SocketClient* cli) {
         deadline = {};
     }
 
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{reader_list_->reader_threads_lock()};
     auto entry = std::make_unique<LogReaderThread>(log_buffer_, reader_list_,
                                                    std::move(socket_log_writer), nonBlock, tail,
                                                    logMask, pid, start, sequence, deadline);
@@ -232,10 +230,10 @@ bool LogReader::onDataAvailable(SocketClient* cli) {
 
 bool LogReader::DoSocketDelete(SocketClient* cli) {
     auto cli_name = SocketClientToName(cli);
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{reader_list_->reader_threads_lock()};
     for (const auto& reader : reader_list_->reader_threads()) {
         if (reader->name() == cli_name) {
-            reader->Release();
+            reader->release_Locked();
             return true;
         }
     }

@@ -20,9 +20,8 @@
 
 #include <android-base/logging.h>
 
-SerializedFlushToState::SerializedFlushToState(uint64_t start, LogMask log_mask,
-                                               std::list<SerializedLogChunk>* logs)
-    : FlushToState(start, log_mask), logs_(logs) {
+SerializedFlushToState::SerializedFlushToState(uint64_t start, LogMask log_mask)
+    : FlushToState(start, log_mask) {
     log_id_for_each(i) {
         if (((1 << i) & log_mask) == 0) {
             continue;
@@ -34,7 +33,7 @@ SerializedFlushToState::SerializedFlushToState(uint64_t start, LogMask log_mask,
 SerializedFlushToState::~SerializedFlushToState() {
     log_id_for_each(i) {
         if (log_positions_[i]) {
-            log_positions_[i]->buffer_it->DetachReader(this);
+            log_positions_[i]->buffer_it->DecReaderRefCount();
         }
     }
 }
@@ -49,7 +48,7 @@ void SerializedFlushToState::CreateLogPosition(log_id_t log_id) {
     if (it == logs_[log_id].end()) {
         --it;
     }
-    it->AttachReader(this);
+    it->IncReaderRefCount();
     log_position.buffer_it = it;
 
     // Find the offset of the first log with sequence number >= start().
@@ -80,9 +79,9 @@ void SerializedFlushToState::UpdateLogsNeeded(log_id_t log_id) {
             logs_needed_from_next_position_[log_id] = true;
         } else {
             // Otherwise, if there is another buffer piece, move to that and do the same check.
-            buffer_it->DetachReader(this);
+            buffer_it->DecReaderRefCount();
             ++buffer_it;
-            buffer_it->AttachReader(this);
+            buffer_it->IncReaderRefCount();
             log_positions_[log_id]->read_offset = 0;
             if (buffer_it->write_offset() == 0) {
                 logs_needed_from_next_position_[log_id] = true;
@@ -145,11 +144,15 @@ LogWithId SerializedFlushToState::PopNextUnreadLog() {
     return {log_id, entry};
 }
 
-void SerializedFlushToState::Prune(log_id_t log_id) {
-    CHECK(log_positions_[log_id].has_value());
+void SerializedFlushToState::Prune(log_id_t log_id,
+                                   const std::list<SerializedLogChunk>::iterator& buffer_it) {
+    // If we don't have a position for this log or if we're not referencing buffer_it, ignore.
+    if (!log_positions_[log_id].has_value() || log_positions_[log_id]->buffer_it != buffer_it) {
+        return;
+    }
 
     // Decrease the ref count since we're deleting our reference.
-    log_positions_[log_id]->buffer_it->DetachReader(this);
+    buffer_it->DecReaderRefCount();
 
     // Delete in the reference.
     log_positions_[log_id].reset();

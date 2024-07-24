@@ -41,9 +41,9 @@ void SerializedLogBuffer::Init() {
     }
 
     // Release any sleeping reader threads to dump their current content.
-    auto lock = std::lock_guard{logd_lock};
+    auto reader_threads_lock = std::lock_guard{reader_list_->reader_threads_lock()};
     for (const auto& reader_thread : reader_list_->reader_threads()) {
-        reader_thread->TriggerReader();
+        reader_thread->triggerReader_Locked();
     }
 }
 
@@ -86,7 +86,7 @@ int SerializedLogBuffer::Log(log_id_t log_id, log_time realtime, uid_t uid, pid_
 
     auto sequence = sequence_.fetch_add(1, std::memory_order_relaxed);
 
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{lock_};
 
     if (logs_[log_id].empty()) {
         logs_[log_id].push_back(SerializedLogChunk(max_size_[log_id] / 4));
@@ -131,7 +131,17 @@ void SerializedLogBuffer::RemoveChunkFromStats(log_id_t log_id, SerializedLogChu
     chunk.DecReaderRefCount();
 }
 
+void SerializedLogBuffer::NotifyReadersOfPrune(
+        log_id_t log_id, const std::list<SerializedLogChunk>::iterator& chunk) {
+    for (const auto& reader_thread : reader_list_->reader_threads()) {
+        auto& state = reinterpret_cast<SerializedFlushToState&>(reader_thread->flush_to_state());
+        state.Prune(log_id, chunk);
+    }
+}
+
 void SerializedLogBuffer::Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid) {
+    auto reader_threads_lock = std::lock_guard{reader_list_->reader_threads_lock()};
+
     auto& log_buffer = logs_[log_id];
     auto it = log_buffer.begin();
     while (it != log_buffer.end()) {
@@ -148,7 +158,7 @@ void SerializedLogBuffer::Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid
                 // fast enough to not back-up logd.  Instead, we can achieve an nearly-as-efficient
                 // but not error-prune batching effect by waking the reader whenever any chunk is
                 // about to be pruned.
-                reader_thread->TriggerReader();
+                reader_thread->triggerReader_Locked();
             }
 
             // Some readers may be still reading from this log chunk, log a warning that they are
@@ -166,7 +176,7 @@ void SerializedLogBuffer::Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid
 
         // Readers may have a reference to the chunk to track their last read log_position.
         // Notify them to delete the reference.
-        it_to_prune->NotifyReadersOfPrune(log_id);
+        NotifyReadersOfPrune(log_id, it_to_prune);
 
         if (uid != 0) {
             // Reorder the log buffer to remove logs from the given UID.  If there are no logs left
@@ -188,14 +198,17 @@ void SerializedLogBuffer::Prune(log_id_t log_id, size_t bytes_to_free, uid_t uid
 
 std::unique_ptr<FlushToState> SerializedLogBuffer::CreateFlushToState(uint64_t start,
                                                                       LogMask log_mask) {
-    return std::make_unique<SerializedFlushToState>(start, log_mask, logs_);
+    return std::make_unique<SerializedFlushToState>(start, log_mask);
 }
 
 bool SerializedLogBuffer::FlushTo(
         LogWriter* writer, FlushToState& abstract_state,
         const std::function<FilterResult(log_id_t log_id, pid_t pid, uint64_t sequence,
                                          log_time realtime)>& filter) {
+    auto lock = std::unique_lock{lock_};
+
     auto& state = reinterpret_cast<SerializedFlushToState&>(abstract_state);
+    state.InitializeLogs(logs_);
 
     while (state.HasUnreadLogs()) {
         LogWithId top = state.PopNextUnreadLog();
@@ -227,14 +240,13 @@ bool SerializedLogBuffer::FlushTo(
         unsigned char entry_copy[kMaxEntrySize] __attribute__((uninitialized));
         CHECK_LT(entry->msg_len(), LOGGER_ENTRY_MAX_PAYLOAD + 1);
         memcpy(entry_copy, entry, sizeof(*entry) + entry->msg_len());
-        logd_lock.unlock();
+        lock.unlock();
 
         if (!reinterpret_cast<SerializedLogEntry*>(entry_copy)->Flush(writer, log_id)) {
-            logd_lock.lock();
             return false;
         }
 
-        logd_lock.lock();
+        lock.lock();
     }
 
     state.set_start(state.start() + 1);
@@ -242,7 +254,7 @@ bool SerializedLogBuffer::FlushTo(
 }
 
 bool SerializedLogBuffer::Clear(log_id_t id, uid_t uid) {
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{lock_};
     Prune(id, ULONG_MAX, uid);
 
     // Clearing SerializedLogBuffer never waits for readers and therefore is always successful.
@@ -258,7 +270,7 @@ size_t SerializedLogBuffer::GetSizeUsed(log_id_t id) {
 }
 
 size_t SerializedLogBuffer::GetSize(log_id_t id) {
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{lock_};
     return max_size_[id];
 }
 
@@ -271,7 +283,7 @@ bool SerializedLogBuffer::SetSize(log_id_t id, size_t size) {
         return false;
     }
 
-    auto lock = std::lock_guard{logd_lock};
+    auto lock = std::lock_guard{lock_};
     max_size_[id] = size;
 
     MaybePrune(id);
