@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5e8c02_192a7665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2024-08-09T17:58:12Z",
+      "side": 1,
+      "message": "It looks like the build errors are real. Is log code using internal stuff it shouldn\u0027t?",
+      "revId": "b74a506c1b69f5b295a8cdfd7e2da3b16db15934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
