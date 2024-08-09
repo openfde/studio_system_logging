@@ -16,6 +16,24 @@
       "message": "It looks like the build errors are real. Is log code using internal stuff it shouldn\u0027t?",
       "revId": "b74a506c1b69f5b295a8cdfd7e2da3b16db15934",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46555ed8_ba1fdc3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-08-09T18:01:35Z",
+      "side": 1,
+      "message": "no, all the old content is in the one file now. it\u0027s just stupid automerger lag.",
+      "parentUuid": "cd5e8c02_192a7665",
+      "revId": "b74a506c1b69f5b295a8cdfd7e2da3b16db15934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
