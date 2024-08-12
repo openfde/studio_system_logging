@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e561db5f_68373492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-08-12T12:46:36Z",
+      "side": 1,
+      "message": "please update you copy of the bionic headers. (or, better still, stop having a duplicate that gets out of date like this!)",
+      "revId": "3a1895e8255c694d6fb6d75ef2d0fd3d1673d167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
