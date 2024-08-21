@@ -230,6 +230,10 @@ rust_bindgen {
     ],
     vendor_available: true,
     product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "com.sdv.*",
+    ],
 }
 
 rust_test {

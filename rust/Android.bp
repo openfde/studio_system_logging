@@ -23,7 +23,6 @@ rust_library {
     apex_available: [
         "//apex_available:anyapex",
         "//apex_available:platform",
-        "//apex_available:anyapex",
     ],
     min_sdk_version: "29",
 }
@@ -36,6 +35,10 @@ rust_library {
     shared_libs: ["liblog"],
     vendor_available: true,
     product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "com.sdv.*",
+    ],
 }
 
 rust_defaults {
@@ -64,7 +67,7 @@ rust_library {
     product_available: true,
     apex_available: [
         "//apex_available:platform",
-        "//apex_available:anyapex",
+        "com.sdv.*",
     ],
 }
 
