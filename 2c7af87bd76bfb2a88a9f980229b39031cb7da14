@@ -16,6 +16,24 @@
       "message": "@enh@google.com, if it could make it easier, we can also use \"com.sdv.*\" to replace \"//apex_available:anyapex\" as supported in aosp/3223005. Please let us know what you think!",
       "revId": "2c7af87bd76bfb2a88a9f980229b39031cb7da14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f8a0bb_a15c6a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-08-22T13:05:01Z",
+      "side": 1,
+      "message": "yes, we definitely don\u0027t want \"anyapex\". you might also want to make a stronger case for why we should expose this to _your_ apexes, since it\u0027s a bit of a historical turd...",
+      "parentUuid": "0bdd92c0_ac874c8b",
+      "revId": "2c7af87bd76bfb2a88a9f980229b39031cb7da14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
