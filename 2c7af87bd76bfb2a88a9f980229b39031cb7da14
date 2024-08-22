@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdd92c0_ac874c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3096390
+      },
+      "writtenOn": "2024-08-22T08:15:02Z",
+      "side": 1,
+      "message": "@enh@google.com, if it could make it easier, we can also use \"com.sdv.*\" to replace \"//apex_available:anyapex\" as supported in aosp/3223005. Please let us know what you think!",
+      "revId": "2c7af87bd76bfb2a88a9f980229b39031cb7da14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
