@@ -34,6 +34,24 @@
       "parentUuid": "0bdd92c0_ac874c8b",
       "revId": "2c7af87bd76bfb2a88a9f980229b39031cb7da14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d72cebb_78e1e0a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2024-08-22T14:22:01Z",
+      "side": 1,
+      "message": "Thank you for taking a look.\n\nThe ask for exposing this comes from [our project\u0027s](http://shortn/_mDyhekfw6d) requirements from a partner OEM.\n\nOne of the requirements is for our PDK to provide a [structured logging API](http://b/270615963), as in - logging some binary values without printf\u0027ing. We wrapped the `log_event_list` API to reuse the existing functionality for this.\n\nAnother OEM requirement asks for enabling them to package their code into [APEXes](http://b/266977864), which they are supposed to be able to install [on /product partition](https://docs.google.com/document/d/1q48HCwOb7xKrepALYPEUyzcANtCnrAFuceyHKyoHxuI/edit?resourcekey\u003d0-EWBOuJh9YFNlgIGCawYZgg\u0026tab\u003dt.0#heading\u003dh.q83bereelvol).\n\nI\u0027ll change the allowlist to `com.sdv.*`, I hope this together with the explanation above makes the change acceptable.\n\n---\n\nBTW what do you mean by \"historical turd\"? Is this unmaintained/buggy/deficient in some way?",
+      "parentUuid": "97f8a0bb_a15c6a72",
+      "revId": "2c7af87bd76bfb2a88a9f980229b39031cb7da14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
