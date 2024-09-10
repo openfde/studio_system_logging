@@ -33,6 +33,23 @@
       "message": "Whoops. Would help if I actually added you.",
       "revId": "692fe99eb51624478c9fb4ba4e99609fecca8c4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298fe41a_bddf4526",
+        "filename": "liblog/include/log/logprint.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-09-10T22:21:43Z",
+      "side": 1,
+      "message": "cferris: do you happen to remember whether this is the critical struct whose size we worry about? (i suspect we can squeeze this in anyway by rearranging fields, enabling packing, and giving the enums small underlying types --- though if this struct does matter, we should just do that anyway!)",
+      "revId": "692fe99eb51624478c9fb4ba4e99609fecca8c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
