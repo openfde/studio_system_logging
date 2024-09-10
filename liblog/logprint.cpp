@@ -498,6 +498,7 @@ int android_log_processLogBuffer(struct logger_entry* buf, AndroidLogEntry* entr
   entry->uid = -1;
   entry->pid = buf->pid;
   entry->tid = buf->tid;
+  entry->log_id = static_cast<log_id_t>(buf->lid);
 
   /*
    * format: <priority:1><tag:N>\0<message:N>\0
@@ -978,6 +979,7 @@ int android_log_processBinaryLogBuffer(
   entry->uid = -1;
   entry->pid = buf->pid;
   entry->tid = buf->tid;
+  entry->log_id = static_cast<log_id_t>(buf->lid);
 
   if (buf->hdr_size < sizeof(logger_entry)) {
     fprintf(stderr, "+++ LOG: hdr_size must be at least as big as struct logger_entry\n");
