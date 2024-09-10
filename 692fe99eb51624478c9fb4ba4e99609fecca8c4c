@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296d0acf_c976758c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2024-09-10T20:12:32Z",
+      "side": 1,
+      "message": "Elliot, are you the right person for logcat changes? I\u0027ve got a couple of tooling projects on the side where I think have the log source from the proto output would be useful, so I figured I\u0027d take a swing at it.",
+      "revId": "692fe99eb51624478c9fb4ba4e99609fecca8c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
