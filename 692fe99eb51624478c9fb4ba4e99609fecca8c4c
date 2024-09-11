@@ -50,6 +50,24 @@
       "message": "cferris: do you happen to remember whether this is the critical struct whose size we worry about? (i suspect we can squeeze this in anyway by rearranging fields, enabling packing, and giving the enums small underlying types --- though if this struct does matter, we should just do that anyway!)",
       "revId": "692fe99eb51624478c9fb4ba4e99609fecca8c4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48a00ab_6daee29c",
+        "filename": "liblog/include/log/logprint.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2024-09-11T00:06:43Z",
+      "side": 1,
+      "message": "I think you are talking about this change:\n\nhttps://android-review.git.corp.google.com/c/platform/system/core/+/453297\n\nIf so, then this is not a critical data structure since it\u0027s not used by logd to hold the log messages.",
+      "parentUuid": "298fe41a_bddf4526",
+      "revId": "692fe99eb51624478c9fb4ba4e99609fecca8c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
