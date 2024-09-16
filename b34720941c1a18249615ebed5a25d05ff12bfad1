@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091873d8_9a005cb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-09-16T17:06:48Z",
+      "side": 1,
+      "message": "note that it\u0027s really \"how much log spam do you have?\" vs \"how fast is your cpu?\". you may live to regret this for your low-end devices (but it\u0027s easy to opt back out again).",
+      "revId": "b34720941c1a18249615ebed5a25d05ff12bfad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
