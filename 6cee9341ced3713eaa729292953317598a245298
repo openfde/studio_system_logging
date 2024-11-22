@@ -46,6 +46,30 @@
       },
       "revId": "6cee9341ced3713eaa729292953317598a245298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd22ee9b_07f1cb58",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-22T17:55:19Z",
+      "side": 1,
+      "message": "just `log_id_t` ... no need for the `enum`.",
+      "parentUuid": "c4b60589_97fa3fbc",
+      "range": {
+        "startLine": 174,
+        "startChar": 45,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "6cee9341ced3713eaa729292953317598a245298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
