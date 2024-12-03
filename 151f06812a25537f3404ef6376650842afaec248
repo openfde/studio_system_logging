@@ -80,6 +80,30 @@
       },
       "revId": "151f06812a25537f3404ef6376650842afaec248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29f866a_46b5d276",
+        "filename": "liblog/pmsg_reader.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-03T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6f050e_5f17f993",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 112
+      },
+      "revId": "151f06812a25537f3404ef6376650842afaec248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
