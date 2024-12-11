@@ -25,10 +25,10 @@
 #include <string.h>
 #include <sys/mman.h>
 
-#include <functional>
-#include <string>
+#include <optional>
 #include <string_view>
 #include <unordered_map>
+#include <vector>
 
 #include <log/event_tag_map.h>
 #include <private/android_logger.h>
@@ -37,14 +37,69 @@
 
 #define OUT_TAG "EventTagMap"
 
+// A simple value object that represents an mmapped file.
+class MmapHelper {
+public:
+  // Create a new MmapHelper. Returns an empty optional if there was an error.
+  static std::optional<MmapHelper> create(const char* tagfile) {
+    int fd = open(tagfile, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+      return {};
+    }
+    off_t end = lseek(fd, 0L, SEEK_END);
+    if (end < 0) {
+      return {};
+    }
+    (void)lseek(fd, 0L, SEEK_SET);
+    void* addr = mmap(NULL, end, PROT_READ, MAP_SHARED, fd, 0);
+    int save_errno = errno;
+    close(fd);
+    errno = save_errno;
+    if (addr == MAP_FAILED || addr == nullptr) {
+      return {};
+    }
+    return std::make_optional(MmapHelper(tagfile, addr, end));
+  }
+
+  ~MmapHelper() {
+    if (addr != nullptr) {
+      munmap(addr, len);
+    }
+  }
+
+  MmapHelper(MmapHelper&& other) noexcept {
+    if (addr != nullptr) {
+      munmap(addr, len);
+    }
+    name = other.name;
+    addr = other.addr;
+    len = other.len;
+    other.name = nullptr;
+    other.addr = nullptr;
+    other.len = 0;
+  }
+
+  // No copying
+  MmapHelper (const MmapHelper&) = delete;
+  MmapHelper& operator= (const MmapHelper&) = delete;
+
+  const char* getName() const { return name; }
+  const void* getAddr() const { return addr; }
+  size_t getLen() const { return len; }
+private:
+  MmapHelper(const char* name, void* addr, size_t len) : name(name), addr(addr), len(len) {}
+
+  const char* name = nullptr;
+  void* addr = nullptr;
+  size_t len = 0;
+};
+
 typedef std::pair<std::string_view, std::string_view> TagFmt;
 
 // Map
 struct EventTagMap {
-#define NUM_MAPS 2
-  // memory-mapped source file; we get strings from here
-  void* mapAddr[NUM_MAPS];
-  size_t mapLen[NUM_MAPS];
+  // memory-mapped source files; we get strings from here
+  std::vector<MmapHelper> files;
 
  private:
   std::unordered_map<uint32_t, TagFmt> Idx2TagFmt;
@@ -53,22 +108,6 @@ struct EventTagMap {
   android::RWLock rwlock;
 
  public:
-  EventTagMap() {
-    memset(mapAddr, 0, sizeof(mapAddr));
-    memset(mapLen, 0, sizeof(mapLen));
-  }
-
-  ~EventTagMap() {
-    Idx2TagFmt.clear();
-    Tag2Idx.clear();
-    for (size_t which = 0; which < NUM_MAPS; ++which) {
-      if (mapAddr[which]) {
-        munmap(mapAddr[which], mapLen[which]);
-        mapAddr[which] = 0;
-      }
-    }
-  }
-
   bool emplaceUnique(uint32_t tag, const TagFmt& tagfmt, bool verbose = false);
   const TagFmt* find(uint32_t tag) const;
   int find(std::string_view tag) const;
@@ -84,6 +123,12 @@ bool EventTagMap::emplaceUnique(uint32_t tag, const TagFmt& tagfmt,
   {
     auto it = Idx2TagFmt.find(tag);
     if (it != Idx2TagFmt.end()) {
+      if (it->second.first == tagfmt.first && it->second.second == tagfmt.second) {
+        // Already inserted. Allow duplicates that are exactly the same in case they're
+        // event-log-tags from a library that's common to two different binaries on different
+        // partitions.
+        return true;
+      }
       if (verbose) {
         fprintf(stderr, errorFormat, it->first, (int)it->second.first.length(),
                 it->second.first.data(), (int)it->second.second.length(),
@@ -214,14 +259,20 @@ static int scanTagLine(EventTagMap* map, const char*& pData, int line_num) {
   return -1;
 }
 
-static const char* eventTagFiles[NUM_MAPS] = {
-  EVENT_TAG_MAP_FILE, "/dev/event-log-tags",
+[[clang::no_destroy]]
+static const std::vector<const char*> eventTagFiles = {
+  "/system/etc/event-log-tags",
+  "/system_ext/etc/event-log-tags",
+  "/product/etc/event-log-tags",
+  "/vendor/etc/event-log-tags",
+  "/dev/event-log-tags",
 };
 
 // Parse the tags out of the file.
 static int parseMapLines(EventTagMap* map, size_t which) {
-  const char* cp = static_cast<char*>(map->mapAddr[which]);
-  size_t len = map->mapLen[which];
+  const auto& file = map->files[which];
+  const char* cp = static_cast<const char*>(file.getAddr());
+  size_t len = file.getLen();
   const char* endp = cp + len;
 
   // insist on EOL at EOF; simplifies parsing and null-termination
@@ -280,83 +331,44 @@ static int parseMapLines(EventTagMap* map, size_t which) {
 // We create a private mapping because we want to terminate the log tag
 // strings with '\0'.
 EventTagMap* android_openEventTagMap(const char* fileName) {
-  EventTagMap* newTagMap;
-  off_t end[NUM_MAPS];
-  int save_errno, fd[NUM_MAPS];
-  size_t which;
-
-  memset(fd, -1, sizeof(fd));
-  memset(end, 0, sizeof(end));
-
-  for (which = 0; which < NUM_MAPS; ++which) {
-    const char* tagfile = fileName ? fileName : eventTagFiles[which];
-
-    fd[which] = open(tagfile, O_RDONLY | O_CLOEXEC);
-    if (fd[which] < 0) {
-      if (!which) {
-        save_errno = errno;
-        fprintf(stderr, OUT_TAG ": unable to open map '%s': %s\n", tagfile,
-                strerror(save_errno));
-        goto fail_errno;
-      }
-      continue;
-    }
-    end[which] = lseek(fd[which], 0L, SEEK_END);
-    save_errno = errno;
-    (void)lseek(fd[which], 0L, SEEK_SET);
-    if (!which && (end[0] < 0)) {
-      fprintf(stderr, OUT_TAG ": unable to seek map '%s' %s\n", tagfile,
-              strerror(save_errno));
-      goto fail_close;
-    }
-    if (fileName) break;  // Only allow one as specified
-  }
-
-  newTagMap = new EventTagMap;
-  if (newTagMap == NULL) {
-    save_errno = errno;
-    goto fail_close;
-  }
-
-  for (which = 0; which < NUM_MAPS; ++which) {
-    if (fd[which] >= 0) {
-      newTagMap->mapAddr[which] =
-          mmap(NULL, end[which], which ? PROT_READ : PROT_READ | PROT_WRITE,
-               which ? MAP_SHARED : MAP_PRIVATE, fd[which], 0);
-      save_errno = errno;
-      close(fd[which]); /* fd DONE */
-      fd[which] = -1;
-      if ((newTagMap->mapAddr[which] != MAP_FAILED) &&
-          (newTagMap->mapAddr[which] != NULL)) {
-        newTagMap->mapLen[which] = end[which];
-      } else if (!which) {
-        const char* tagfile = fileName ? fileName : eventTagFiles[which];
-
-        fprintf(stderr, OUT_TAG ": mmap(%s) failed: %s\n", tagfile,
-                strerror(save_errno));
-        goto fail_unmap;
+  std::vector<MmapHelper> files;
+  if (fileName == nullptr) {
+    files.reserve(eventTagFiles.size());
+    for (size_t i=0; i<eventTagFiles.size(); ++i) {
+      const auto& file = eventTagFiles[i];
+      auto mapped_file = MmapHelper::create(file);
+      if (mapped_file.has_value()) {
+        files.push_back(std::move(*mapped_file));
+      } else {
+        fprintf(stderr, OUT_TAG ": mmap(%s) failed: %s\n", file, strerror(errno));
+        if (i == 0) {
+          // only bail out if /system/etc/event-log-tags failed to open, the others are newer
+          // and may not be present on old devices.
+          return nullptr;
+        }
       }
     }
+  } else {
+    files.reserve(1);
+    auto mapped_file = MmapHelper::create(fileName);
+    if (mapped_file.has_value()) {
+      files.push_back(std::move(*mapped_file));
+    } else {
+      fprintf(stderr, OUT_TAG ": mmap(%s) failed: %s\n", fileName, strerror(errno));
+      return nullptr;
+    }
   }
 
-  for (which = 0; which < NUM_MAPS; ++which) {
-    if (parseMapLines(newTagMap, which) != 0) {
+  EventTagMap* newTagMap = new EventTagMap;
+  newTagMap->files = std::move(files);
+  for (size_t i=0; i<newTagMap->files.size(); ++i) {
+    if (parseMapLines(newTagMap, i) != 0) {
       delete newTagMap;
-      return NULL;
+      return nullptr;
     }
-    /* See 'fd DONE' comments above and below, no need to clean up here */
   }
 
   return newTagMap;
-
-fail_unmap:
-  save_errno = EINVAL;
-  delete newTagMap;
-fail_close:
-  for (which = 0; which < NUM_MAPS; ++which) close(fd[which]); /* fd DONE */
-fail_errno:
-  errno = save_errno;
-  return NULL;
 }
 
 // Close the map.

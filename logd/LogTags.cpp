@@ -27,6 +27,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <string>
 
 #include <android-base/file.h>
@@ -48,7 +49,12 @@ using android::base::make_scope_guard;
 
 static LogTags* logtags;
 
-const char LogTags::system_event_log_tags[] = "/system/etc/event-log-tags";
+const std::vector<std::string> LogTags::system_event_log_tags = {
+  "/system/etc/event-log-tags",
+  "/system_ext/etc/event-log-tags",
+  "/product/etc/event-log-tags",
+  "/vendor/etc/event-log-tags",
+};
 const char LogTags::dynamic_event_log_tags[] = "/dev/event-log-tags";
 // Only for debug
 const char LogTags::debug_event_log_tags[] = "/data/misc/logd/event-log-tags";
@@ -72,6 +78,11 @@ static uid_t sniffUid(const char* comment, const char* endp) {
     return Uid;
 }
 
+
+bool LogTags::IsSystemEventLogTagsFile(const char* filename) {
+    return filename && std::find(system_event_log_tags.begin(), system_event_log_tags.end(), filename) != system_event_log_tags.end();
+}
+
 // Checks for file corruption, and report false if there was no need
 // to rebuild the referenced file.  Failure to rebuild is only logged,
 // does not cause a return value of false.
@@ -85,7 +96,7 @@ bool LogTags::RebuildFileEventLogTags(const char* filename, bool warn) {
             return false;
         }
 
-        file2watermark_const_iterator iwater = file2watermark.find(filename);
+        auto iwater = file2watermark.find(filename);
         if (iwater == file2watermark.end()) {
             return false;
         }
@@ -140,13 +151,13 @@ void LogTags::AddEventLogTags(uint32_t tag, uid_t uid, const std::string& Name,
     std::string Key = Name;
     if (Format.length()) Key += "+" + Format;
 
-    bool update = !source || !!strcmp(source, system_event_log_tags);
+    bool update = !source || !IsSystemEventLogTagsFile(source);
     bool newOne;
 
     {
         android::RWLock::AutoWLock writeLock(rwlock);
 
-        tag2total_const_iterator itot = tag2total.find(tag);
+        auto itot = tag2total.find(tag);
 
         // unlikely except for dupes, or updates to uid list (more later)
         if (itot != tag2total.end()) update = false;
@@ -162,7 +173,7 @@ void LogTags::AddEventLogTags(uint32_t tag, uid_t uid, const std::string& Name,
         }
         tag2name[tag] = Name;
 
-        tag2uid_const_iterator ut = tag2uid.find(tag);
+        auto ut = tag2uid.find(tag);
         if (ut != tag2uid.end()) {
             if (uid == AID_ROOT) {
                 tag2uid.erase(ut);
@@ -191,7 +202,7 @@ void LogTags::AddEventLogTags(uint32_t tag, uid_t uid, const std::string& Name,
 
 // Read the event log tags file, and build up our internal database
 void LogTags::ReadFileEventLogTags(const char* filename, bool warn) {
-    bool etc = !strcmp(filename, system_event_log_tags);
+    bool etc = IsSystemEventLogTagsFile(filename);
 
     if (!etc) {
         RebuildFileEventLogTags(filename, warn);
@@ -352,7 +363,9 @@ void LogTags::ReadPersistEventLogTags() {
 }
 
 LogTags::LogTags() {
-    ReadFileEventLogTags(system_event_log_tags);
+    for (const auto& system_file : system_event_log_tags) {
+        ReadFileEventLogTags(system_file.c_str());
+    }
     // Following will likely fail on boot, but is required if logd restarts
     ReadFileEventLogTags(dynamic_event_log_tags, false);
     if (__android_log_is_debuggable()) {
@@ -365,11 +378,9 @@ LogTags::LogTags() {
 
 // Converts an event tag into a name
 const char* LogTags::tagToName(uint32_t tag) const {
-    tag2name_const_iterator it;
-
     android::RWLock::AutoRLock readLock(const_cast<android::RWLock&>(rwlock));
 
-    it = tag2name.find(tag);
+    auto it = tag2name.find(tag);
     if ((it == tag2name.end()) || (it->second.length() == 0)) return nullptr;
 
     return it->second.c_str();
@@ -396,11 +407,9 @@ const char* android::tagToName(uint32_t tag) {
 
 // converts an event tag into a format
 const char* LogTags::tagToFormat(uint32_t tag) const {
-    tag2format_const_iterator iform;
-
     android::RWLock::AutoRLock readLock(const_cast<android::RWLock&>(rwlock));
 
-    iform = tag2format.find(tag);
+    auto iform = tag2format.find(tag);
     if (iform == tag2format.end()) return nullptr;
 
     return iform->second.c_str();
@@ -416,7 +425,7 @@ uint32_t LogTags::nameToTag(const char* name) const {
 
     android::RWLock::AutoRLock readLock(const_cast<android::RWLock&>(rwlock));
 
-    key2tag_const_iterator ik = key2tag.find(std::string(name));
+    auto ik = key2tag.find(std::string(name));
     if (ik != key2tag.end()) ret = ik->second;
 
     return ret;
@@ -428,8 +437,6 @@ uint32_t LogTags::nameToTag(const char* name) const {
 // we are in readonly mode.
 uint32_t LogTags::nameToTag_locked(const std::string& name, const char* format,
                                    bool& unique) {
-    key2tag_const_iterator ik;
-
     bool write = format != nullptr;
     unique = write;
 
@@ -437,7 +444,7 @@ uint32_t LogTags::nameToTag_locked(const std::string& name, const char* format,
         // Bug: Only works for a single entry, we can have multiple entries,
         // one for each format, so we find first entry recorded, or entry with
         // no format associated with it.
-        ik = key2tag.find(name);
+        auto ik = key2tag.find(name);
         if (ik == key2tag.end()) return emptyTag;
         return ik->second;
     }
@@ -445,7 +452,7 @@ uint32_t LogTags::nameToTag_locked(const std::string& name, const char* format,
     std::string Key(name);
     if (*format) Key += std::string("+") + format;
 
-    ik = key2tag.find(Key);
+    auto ik = key2tag.find(Key);
     if (ik != key2tag.end()) {
         unique = false;
         return ik->second;
@@ -455,10 +462,10 @@ uint32_t LogTags::nameToTag_locked(const std::string& name, const char* format,
     uint32_t Tag = Hash;
     // This sets an upper limit on the conflics we are allowed to deal with.
     for (unsigned i = 0; i < 256;) {
-        tag2name_const_iterator it = tag2name.find(Tag);
+        auto it = tag2name.find(Tag);
         if (it == tag2name.end()) return Tag;
         std::string localKey(it->second);
-        tag2format_const_iterator iform = tag2format.find(Tag);
+        auto iform = tag2format.find(Tag);
         if ((iform == tag2format.end()) && iform->second.length()) {
             localKey += "+" + iform->second;
         }
@@ -491,7 +498,7 @@ static int openFile(const char* name, int mode, bool warning) {
 void LogTags::WritePmsgEventLogTags(uint32_t tag, uid_t uid) {
     android::RWLock::AutoRLock readLock(rwlock);
 
-    tag2total_const_iterator itot = tag2total.find(tag);
+    auto itot = tag2total.find(tag);
     if (itot == tag2total.end()) return;  // source is a static entry
 
     size_t lastTotal = itot->second;
@@ -510,7 +517,7 @@ void LogTags::WritePmsgEventLogTags(uint32_t tag, uid_t uid) {
     }
 
     std::string Name = tag2name[tag];
-    tag2format_const_iterator iform = tag2format.find(tag);
+    auto iform = tag2format.find(tag);
     std::string Format = (iform != tag2format.end()) ? iform->second : "";
 
     auto ctx = create_android_logger(TAG_DEF_LOG_TAG);
@@ -577,7 +584,7 @@ void LogTags::WritePmsgEventLogTags(uint32_t tag, uid_t uid) {
                            { (unsigned char*)const_cast<char*>(buffer.data()),
                              buffer.length() } };
 
-    tag2uid_const_iterator ut = tag2uid.find(tag);
+    auto ut = tag2uid.find(tag);
     if (ut == tag2uid.end()) {
         TEMP_FAILURE_RETRY(writev(pmsg_fd, Vec, arraysize(Vec)));
     } else if (uid != AID_ROOT) {
@@ -605,9 +612,8 @@ void LogTags::WriteDynamicEventLogTags(uint32_t tag, uid_t uid) {
     close(fd);
 
     size_t size = 0;
-    file2watermark_const_iterator iwater;
 
-    iwater = file2watermark.find(dynamic_event_log_tags);
+    auto iwater = file2watermark.find(dynamic_event_log_tags);
     if (iwater != file2watermark.end()) size = iwater->second;
 
     file2watermark[dynamic_event_log_tags] = size + ret.length();
@@ -629,9 +635,8 @@ void LogTags::WriteDebugEventLogTags(uint32_t tag, uid_t uid) {
     close(fd);
 
     size_t size = 0;
-    file2watermark_const_iterator iwater;
 
-    iwater = file2watermark.find(debug_event_log_tags);
+    auto iwater = file2watermark.find(debug_event_log_tags);
     if (iwater != file2watermark.end()) size = iwater->second;
 
     file2watermark[debug_event_log_tags] = size + ret.length();
@@ -641,7 +646,7 @@ void LogTags::WriteDebugEventLogTags(uint32_t tag, uid_t uid) {
 void LogTags::WritePersistEventLogTags(uint32_t tag, uid_t uid,
                                        const char* source) {
     // very unlikely
-    bool etc = source && !strcmp(source, system_event_log_tags);
+    bool etc = source && IsSystemEventLogTagsFile(source);
     if (etc) return;
 
     bool dynamic = source && !strcmp(source, dynamic_event_log_tags);
@@ -654,7 +659,7 @@ void LogTags::WritePersistEventLogTags(uint32_t tag, uid_t uid,
     {
         android::RWLock::AutoRLock readLock(rwlock);
 
-        tag2total_const_iterator itot = tag2total.find(tag);
+        auto itot = tag2total.find(tag);
         if (itot != tag2total.end()) lastTotal = itot->second;
     }
 
@@ -691,7 +696,7 @@ uint32_t LogTags::nameToTag(uid_t uid, const char* name, const char* format) {
 
         Tag = nameToTag_locked(Name, format, unique);
         if (updateUid && (Tag != emptyTag) && !unique) {
-            tag2uid_const_iterator ut = tag2uid.find(Tag);
+            auto ut = tag2uid.find(Tag);
             if ((ut != tag2uid.end()) &&
                 (!ut->second.contains(uid))) {
                 unique = write;  // write passthrough to update uid counts
@@ -720,7 +725,7 @@ uint32_t LogTags::nameToTag(uid_t uid, const char* name, const char* format) {
             if (Tag == emptyTag) return Tag;
             // is it multiple uid's setting this value
             if (!unique) {
-                tag2uid_const_iterator ut = tag2uid.find(Tag);
+                auto ut = tag2uid.find(Tag);
                 if (updateUid) {
                     // Add it to the uid list
                     if (ut == tag2uid.end() || ut->second.contains(uid)) {
@@ -741,7 +746,7 @@ uint32_t LogTags::nameToTag(uid_t uid, const char* name, const char* format) {
         size_t count;
         if (updateUid) {
             count = 0;
-            uid2count_const_iterator ci = uid2count.find(uid);
+            auto ci = uid2count.find(uid);
             if (ci != uid2count.end()) {
                 count = ci->second;
                 if (count >= max_per_uid) {
@@ -762,7 +767,7 @@ uint32_t LogTags::nameToTag(uid_t uid, const char* name, const char* format) {
 
         if (updateTag) {
             // mark as a dynamic entry, but do not upset current total counter
-            tag2total_const_iterator itot = tag2total.find(Tag);
+            auto itot = tag2total.find(Tag);
             if (itot == tag2total.end()) tag2total[Tag] = 0;
 
             if (*format) {
@@ -807,12 +812,12 @@ std::string LogTags::formatEntry_locked(uint32_t tag, uid_t uid,
     const char* name = tag2name[tag].c_str();
 
     const char* format = "";
-    tag2format_const_iterator iform = tag2format.find(tag);
+    auto iform = tag2format.find(tag);
     if (iform != tag2format.end()) format = iform->second.c_str();
 
     // Access permission test, do not report dynamic entries
     // that do not belong to us.
-    tag2uid_const_iterator ut = tag2uid.find(tag);
+    auto ut = tag2uid.find(tag);
     if (ut == tag2uid.end()) {
         return formatEntry(tag, AID_ROOT, name, format);
     }
@@ -857,7 +862,7 @@ std::string LogTags::formatGetEventTag(uid_t uid, const char* name,
             android::RWLock::AutoRLock readLock(rwlock);
 
             // first uid in list so as to manufacture an accurate reference
-            tag2uid_const_iterator ut = tag2uid.find(tag);
+            auto ut = tag2uid.find(tag);
             if ((ut != tag2uid.end()) &&
                 (ut->second.begin() != ut->second.end())) {
                 uid = *(ut->second.begin());

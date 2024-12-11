@@ -22,8 +22,6 @@
 extern "C" {
 #endif
 
-#define EVENT_TAG_MAP_FILE "/system/etc/event-log-tags"
-
 struct EventTagMap;
 typedef struct EventTagMap EventTagMap;
 
