@@ -168,6 +168,12 @@ TEST(liblog_global_state, is_loggable_both_default) {
 
 TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
   auto tag = UniqueLogTag();
+
+  // Read the log.tag property and set log.tag to empty as a precondition
+  auto log_tag_property = std::string("log.tag");
+  std::string prop_value = android::base::GetProperty(log_tag_property, "");
+  ASSERT_TRUE(android::base::SetProperty(log_tag_property, ""));
+
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
@@ -191,6 +197,9 @@ TEST(liblog_global_state, is_loggable_minimum_log_priority_only) {
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_DEBUG, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(0, __android_log_is_loggable(ANDROID_LOG_INFO, tag.c_str(), ANDROID_LOG_INFO));
   EXPECT_EQ(1, __android_log_is_loggable(ANDROID_LOG_WARN, tag.c_str(), ANDROID_LOG_INFO));
+
+  // set the log tag property after test is done
+  ASSERT_TRUE(android::base::SetProperty(log_tag_property, prop_value));
 }
 
 TEST(liblog_global_state, is_loggable_tag_log_priority_only) {
