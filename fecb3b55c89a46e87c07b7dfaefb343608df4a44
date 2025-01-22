@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fc7034_3d97907a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-22T22:08:46Z",
+      "side": 1,
+      "message": "if this wasn\u0027t fixed by https://android-review.googlesource.com/c/platform/system/logging/+/2637111 it should presumably be fixed in the same way?",
+      "revId": "fecb3b55c89a46e87c07b7dfaefb343608df4a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
