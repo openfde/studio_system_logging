@@ -34,6 +34,24 @@
       "parentUuid": "c9b2bf23_5137ee99",
       "revId": "e1fba1e945a7749579fd652d01adb919881fab9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2db8cf3_84f1d1f5",
+        "filename": "logcat/logpersist",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-27T16:14:11Z",
+      "side": 1,
+      "message": "yeah, that seems at least \"no worse\" to me. (the repetition does slightly make me wonder whether this script should have a `set +e`, but that\u0027s an orthogonal cleanup for another day...)",
+      "parentUuid": "1b630e14_790d537a",
+      "revId": "e1fba1e945a7749579fd652d01adb919881fab9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
