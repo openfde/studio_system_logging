@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b2bf23_5137ee99",
+        "filename": "logcat/logpersist",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-27T14:34:39Z",
+      "side": 1,
+      "message": "what happens if we just remove this completely? is the \"default\" error too obscure. (i ask because \"permission denied\" doesn\u0027t seem particularly helpful. it looks like it\u0027ll fail because `su` doesn\u0027t exist? which seems at least \"no worse\" an error message?)",
+      "revId": "e1fba1e945a7749579fd652d01adb919881fab9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
