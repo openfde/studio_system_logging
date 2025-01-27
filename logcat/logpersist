@@ -1,12 +1,6 @@
 #! /system/bin/sh
 # logpersist cat, start and stop handlers
 progname="${0##*/}"
-case `getprop ro.debuggable` in
-1) ;;
-*) echo "${progname} - Permission denied"
-   exit 1
-   ;;
-esac
 
 property=persist.logd.logpersistd
 
@@ -72,6 +66,12 @@ logd_logpersistd="`getprop ${property}`"
 
 case ${progname} in
 *.cat)
+  case `getprop ro.debuggable` in
+  1) ;;
+  *) echo "${progname} - Permission denied"
+     exit 1
+     ;;
+  esac
   if [ -n "${size}${buffer}" -o "true" = "${clear}" ]; then
     echo WARNING: Can not use --clear, --size or --buffer with ${progname%.*}.cat >&2
   fi
