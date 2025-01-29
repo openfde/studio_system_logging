@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/types.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <memory>
@@ -495,6 +496,39 @@ TEST(liblog, __android_log_buf_write_and_print__newline_prefix) {
 
 TEST(liblog, __android_log_buf_write_and_print__newline_space_prefix) {
   buf_write_test("\n Hello World \n");
+}
+
+TEST(liblog, __android_log_logd_logger_with_timestamp) {
+#ifdef __ANDROID__
+  struct timespec ts = {};
+  clock_gettime(CLOCK_REALTIME, &ts);
+  // Subtract some time to make sure that this can't pass by accident.
+  if (ts.tv_sec >= 360) {
+    ts.tv_sec -= 360;
+  } else {
+    // Just in case the clock is not functioning properly.
+    ts.tv_sec = 1;
+  }
+  uint64_t expected_nsecs = ts.tv_nsec + ts.tv_sec * 1'000'000'000UL;
+
+  RunLogTests(
+      LOG_ID_MAIN,
+      [&ts]() {
+        __android_log_message msg = {.struct_size = sizeof(__android_log_message),
+                                     .buffer_id = LOG_ID_MAIN,
+                                     .priority = ANDROID_LOG_ERROR,
+                                     .tag = "liblog",
+                                     .message = "Test message"};
+        __android_log_logd_logger_with_timestamp(&msg, &ts);
+      },
+      [expected_nsecs](log_msg log_msg, bool* found) {
+        if (log_msg.nsec() == expected_nsecs) {
+          *found = true;
+        }
+      });
+#else
+  GTEST_LOG_(INFO) << "This test does nothing.\n";
+#endif
 }
 
 #ifdef ENABLE_FLAKY_TESTS
