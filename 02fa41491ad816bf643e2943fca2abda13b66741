@@ -16,6 +16,24 @@
       "message": "does this mean they\u0027re not in TEST_MAPPING? worth fixing that too to prevent future regressions?",
       "revId": "02fa41491ad816bf643e2943fca2abda13b66741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5f8c92_a72c8fef",
+        "filename": "logcat/tests/logcat_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-01-31T18:39:48Z",
+      "side": 1,
+      "message": "Unfortunately, the tests are very flaky, so they can\u0027t be put anywhere to run regularly. It would take a lot more work to get the flakiness out and that doesn\u0027t seem worth the effort right now.",
+      "parentUuid": "ddd5858f_64acfad8",
+      "revId": "02fa41491ad816bf643e2943fca2abda13b66741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
