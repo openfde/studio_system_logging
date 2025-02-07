@@ -88,6 +88,24 @@
       "parentUuid": "c58679a4_da2ef810",
       "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf08b7c_2230f5b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2025-02-07T18:58:07Z",
+      "side": 1,
+      "message": "The original code which added the `app\u003d` line didn\u0027t cache the results, and if removing caching doesn\u0027t cause a performance regression, I\u0027m supportive. SELinux denials are limited to 5 per second (see the `logd-auditctl` service in `system/logging/logd/logd.rc`). The uncached logging was running from May 2018 until Oct 2020 so perhaps it won\u0027t be a big deal to conceptually revert I82a17e7b286bd0e700332677bccbbb783025caa4.",
+      "parentUuid": "c58679a4_da2ef810",
+      "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
