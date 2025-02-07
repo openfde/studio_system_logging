@@ -34,6 +34,24 @@
       "parentUuid": "c8fee964_048db041",
       "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e438dfc7_ae5598fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2025-02-07T18:44:44Z",
+      "side": 1,
+      "message": "The original code which added this functionality didn\u0027t cache the results. The caching was introduced in https://android-review.googlesource.com/c/platform/system/logging/+/1461843 . From reading the comments in that commit, it sounds like the lack of caching was causing performance problems, and reverting the caching may reintroduce those problems.\n\nBefore going down this route, I\u0027ll loop in the original author of these patches. Maybe there\u0027s a different way to address this problem.",
+      "parentUuid": "d1ac9ae7_5b98f469",
+      "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
