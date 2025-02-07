@@ -52,6 +52,24 @@
       "parentUuid": "d1ac9ae7_5b98f469",
       "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58679a4_da2ef810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T18:48:01Z",
+      "side": 1,
+      "message": "i think at that time this same code was also used for log _statistics_, which applied to all the logging? i\u0027ve since deleted most of that (since afaict no-one was using it anyway) so that _probably_ doesn\u0027t matter any more ... unless we\u0027re getting a lot more audit logs than i\u0027m assuming.\n\n(i didn\u0027t see other uses from a quick grep.)",
+      "parentUuid": "e438dfc7_ae5598fb",
+      "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
