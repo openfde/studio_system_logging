@@ -41,7 +41,7 @@ class LogAudit : public SocketListener {
     static int getLogSocket();
     std::string denialParse(const std::string& denial, char terminator,
                             const std::string& search_term);
-    std::string auditParse(const std::string& string, uid_t uid);
+    std::string auditParse(const std::string& string);
     int logPrint(const char* fmt, ...)
         __attribute__((__format__(__printf__, 2, 3)));
 

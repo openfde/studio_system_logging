@@ -169,7 +169,7 @@ std::string LogAudit::denialParse(const std::string& denial, char terminator,
     return "";
 }
 
-std::string LogAudit::auditParse(const std::string& string, uid_t uid) {
+std::string LogAudit::auditParse(const std::string& string) {
     // Allocate a static map object to memoize the loaded bug_map files.
     static auto denial_to_bug = populateDenialMap();
 
@@ -188,14 +188,6 @@ std::string LogAudit::auditParse(const std::string& string, uid_t uid) {
         result = " bug=" + search->second;
     }
 
-    // Ensure the uid name is not null before passing it to the bug string.
-    if (uid >= AID_APP_START && uid <= AID_APP_END) {
-        char* uidname = android::uidToName(uid);
-        if (uidname) {
-            result.append(" app="s + uidname);
-            free(uidname);
-        }
-    }
     return result;
 }
 
@@ -247,7 +239,7 @@ int LogAudit::logPrint(const char* fmt, ...) {
         static const char log_warning[] = { KMSG_PRIORITY(LOG_WARNING) };
         static const char newline[] = "\n";
 
-        denial_metadata = auditParse(str, uid);
+        denial_metadata = auditParse(str);
         iov[0].iov_base = info ? const_cast<char*>(log_info) : const_cast<char*>(log_warning);
         iov[0].iov_len = info ? sizeof(log_info) : sizeof(log_warning);
         iov[1].iov_base = str;
@@ -281,7 +273,7 @@ int LogAudit::logPrint(const char* fmt, ...) {
 
     size_t str_len = strnlen(str, LOGGER_ENTRY_MAX_PAYLOAD);
     if (((fdDmesg < 0) || !initialized) && !hasMetadata(str, str_len))
-        denial_metadata = auditParse(str, uid);
+        denial_metadata = auditParse(str);
     str_len = (str_len + denial_metadata.length() <= LOGGER_ENTRY_MAX_PAYLOAD)
                   ? str_len + denial_metadata.length()
                   : LOGGER_ENTRY_MAX_PAYLOAD;
