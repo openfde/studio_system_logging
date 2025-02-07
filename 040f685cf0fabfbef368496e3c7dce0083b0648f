@@ -16,6 +16,24 @@
       "message": "i\u0027m assuming audit logging should be relatively rare? but that having the app name is useful ... so should this have an _uncached_ lookup instead?",
       "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ac9ae7_5b98f469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2025-02-07T14:28:04Z",
+      "side": 1,
+      "message": "+1. I use this data all the time. Losing it would be very detrimental to our ability to use audit logging to avoid app-compat regressions.",
+      "parentUuid": "c8fee964_048db041",
+      "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
