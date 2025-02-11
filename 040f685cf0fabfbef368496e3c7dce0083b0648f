@@ -106,6 +106,24 @@
       "parentUuid": "c58679a4_da2ef810",
       "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b675bf68_8149c684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-11T02:08:05Z",
+      "side": 1,
+      "message": "Ack, thanks for the feedback.\n\nAnd yes, there are 2 separate caches, one for uidToName (which is implemented in PkgIds.cpp) and pidToName (implemented in LogStatistics.cpp). The first one should actually be fine as a inotify is set on the file. And as mentioned in b/368380090#comment3, the mapping between pid and uid is likely to be the first issue here.\n\nI\u0027ll update this change to only drop the caching for LogStatistics.",
+      "parentUuid": "bbf08b7c_2230f5b1",
+      "revId": "040f685cf0fabfbef368496e3c7dce0083b0648f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
