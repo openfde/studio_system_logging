@@ -70,6 +70,24 @@
       "parentUuid": "4f8b437a_71274b83",
       "revId": "fecb3b55c89a46e87c07b7dfaefb343608df4a44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908669c4_3a199022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-02-17T03:57:45Z",
+      "side": 1,
+      "message": "Could you be more specific? Do you mean you failed to do the cherry-pick, due to a merge conflict, or it just didn\u0027t work? If it\u0027s the latter, could you share error logs?",
+      "parentUuid": "038f3d68_96eef282",
+      "revId": "fecb3b55c89a46e87c07b7dfaefb343608df4a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
