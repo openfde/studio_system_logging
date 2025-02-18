@@ -88,6 +88,24 @@
       "parentUuid": "038f3d68_96eef282",
       "revId": "fecb3b55c89a46e87c07b7dfaefb343608df4a44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12cb4a0_263e66df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1990331
+      },
+      "writtenOn": "2025-02-18T19:49:44Z",
+      "side": 1,
+      "message": "@jiyong@google.com The cherry-pick failed for some reason, I retried and its working now. I can abandon this change and if you could cherry pick the changes https://android-review.googlesource.com/c/platform/system/logging/+/2637111 to android14 branch?",
+      "parentUuid": "908669c4_3a199022",
+      "revId": "fecb3b55c89a46e87c07b7dfaefb343608df4a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
