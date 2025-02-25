@@ -33,6 +33,24 @@
       "message": "(note that my \"should this be systemapi?\" wasn\u0027t a rhetorical question --- i genuinely don\u0027t know. danalbert?)",
       "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a954e8_6f45378c",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2025-02-25T23:39:16Z",
+      "side": 1,
+      "message": "This looks generally useful for all apps, so restricting it to only system-installed apps and APEX/mainline sounds counter productive. Is there a reason we wouldn\u0027t want this to be available to non-system apps?",
+      "parentUuid": "8f4c2339_94144a4d",
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
