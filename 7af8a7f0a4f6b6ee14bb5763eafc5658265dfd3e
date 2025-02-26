@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "331d8885_9cf9cdf5",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2025-02-26T00:02:40Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 31
+      },
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dc0949_1d5c55a5",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2025-02-26T00:02:40Z",
+      "side": 1,
+      "message": "37 here too",
+      "range": {
+        "startLine": 288,
+        "startChar": 90,
+        "endLine": 288,
+        "endChar": 92
+      },
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f4c2339_94144a4d",
         "filename": "liblog/liblog.map.txt",
         "patchSetId": 2
@@ -85,6 +131,24 @@
       "side": 1,
       "message": "\"it lets you lie in the log\"?\n\n...but you can do that anyway [in a more backward-compatible way!] if you\u0027re determined.",
       "parentUuid": "36a954e8_6f45378c",
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85968242_d515b6af",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2025-02-26T00:02:40Z",
+      "side": 1,
+      "message": "Those lies don\u0027t actually cause any problems though, right? Aside from any self-inflicted issues the developer causes by confusing themselves with their own logs?",
+      "parentUuid": "03e35eba_2076e6a9",
       "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
