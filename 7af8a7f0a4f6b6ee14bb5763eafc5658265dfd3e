@@ -151,6 +151,24 @@
       "parentUuid": "03e35eba_2076e6a9",
       "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad47fbc4_9669f213",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-26T00:41:31Z",
+      "side": 1,
+      "message": "not that i can think of ... there\u0027s no reason to trust the clock on any given device anyway.",
+      "parentUuid": "85968242_d515b6af",
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
