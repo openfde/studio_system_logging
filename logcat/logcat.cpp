@@ -39,10 +39,8 @@
 
 #include <memory>
 #include <regex>
-#include <set>
 #include <string>
 #include <utility>
-#include <vector>
 
 #include <android-base/file.h>
 #include <android-base/macros.h>
@@ -52,6 +50,7 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <android/log.h>
+#include <com_android_logcat_flags.h>
 #include <log/event_tag_map.h>
 #include <log/log_id.h>
 #include <log/log_read.h>
@@ -66,6 +65,11 @@ using com::android::logcat::proto::LogcatEntryProto;
 using com::android::logcat::proto::LogcatPriorityProto;
 
 #define DEFAULT_MAX_ROTATED_LOGS 4
+#define DEFAULT_FILE_TTL_HOURS 12
+#define DEFAULT_FILE_TTL_CHECKING_INTERVAL_MINUTES 1
+
+#define SECONDS_PER_HOUR 60 * 60
+#define SECONDS_PER_MINUTE 60
 
 using android::base::Join;
 using android::base::ParseByteCount;
@@ -116,6 +120,8 @@ class Logcat {
     const char* output_file_name_ = nullptr;
     size_t log_rotate_size_kb_ = 0;                       // 0 means "no log rotation"
     size_t max_rotated_logs_ = DEFAULT_MAX_ROTATED_LOGS;  // 0 means "unbounded"
+    size_t file_ttl_hours_ = DEFAULT_FILE_TTL_HOURS;      // 0 means "no file ttl"
+    uint32_t file_ttl_seconds_ = 0;
     uint64_t out_byte_count_ = 0;
 
     enum OutputType output_type_ = TEXT;
@@ -400,6 +406,11 @@ static void show_help() {
   -f, --file=FILE             Log to FILE instead of stdout.
   -r, --rotate-kbytes=N       Rotate log every N KiB. Requires -f.
   -n, --rotate-count=N        Sets max number of rotated logs, default 4.
+  -l, --file-ttl-hour=N
+      Sets the file time-to-live (TTL) in hours. Files older than N hours will
+      be deleted. Default: 12 hours. To disable file TTL, set to 0. Note: This
+      option is incompatible with binary (-B) and protobuf (--proto) modes.
+
   --id=<id>
       Clears the associated files if the signature <id> for logging to file
       changes.
@@ -673,6 +684,7 @@ int Logcat::Run(int argc, char** argv) {
           { proto_str,         no_argument,       nullptr, 0 },
           { "regex",         required_argument, nullptr, 'e' },
           { "rotate-count",  required_argument, nullptr, 'n' },
+          { "file-ttl-hour", required_argument, nullptr, 'l' },
           { "rotate-kbytes", required_argument, nullptr, 'r' },
           { "statistics",    no_argument,       nullptr, 'S' },
           // hidden and undocumented reserved alias for -t
@@ -684,7 +696,7 @@ int Logcat::Run(int argc, char** argv) {
         };
         // clang-format on
 
-        int c = getopt_long(argc, argv, ":cdDhLt:T:gG:sQf:r:n:v:b:BSpP:m:e:", long_options,
+        int c = getopt_long(argc, argv, ":cdDhLtl:T:gG:sQf:r:n:v:b:BSpP:m:e:", long_options,
                             &option_index);
         if (c == -1) break;
 
@@ -866,6 +878,12 @@ int Logcat::Run(int argc, char** argv) {
                 }
                 break;
 
+            case 'l':
+                if (!ParseUint(optarg, &file_ttl_hours_) || file_ttl_hours_ < 1) {
+                    error(EXIT_FAILURE, 0, "Invalid -l '%s'.", optarg);
+                }
+                break;
+
             case 'v':
                 for (const auto& arg : Split(optarg, delimiters)) {
                     int err = SetLogFormat(arg.c_str());
@@ -909,6 +927,20 @@ int Logcat::Run(int argc, char** argv) {
                 "         "
                 "--regex <expr> and --max-count <N>\n");
         print_it_anyway_ = false;
+    }
+    if (!com::android::logcat::flags::enable_files_ttl()) {
+        file_ttl_hours_ = 0;
+    }
+    if (file_ttl_hours_ && (!output_file_name_ || output_type_ != TEXT)) {
+        fprintf(stderr,
+                "WARNING: "
+                "-l (--file-ttl-hour) ignored. The flag will be a no-op if logcat is not logging "
+                "to a file or output type is not text.");
+        file_ttl_hours_ = 0;
+    }
+    if (file_ttl_hours_) {
+        file_ttl_seconds_ = file_ttl_hours_ * SECONDS_PER_HOUR -
+                            DEFAULT_FILE_TTL_CHECKING_INTERVAL_MINUTES * SECONDS_PER_MINUTE;
     }
 
     // If no buffers are specified, default to using these buffers.
@@ -972,7 +1004,7 @@ int Logcat::Run(int argc, char** argv) {
         }
     } else {
         // Add from commandline
-        for (int i = optind ; i < argc ; i++) {
+        for (int i = optind; i < argc; i++) {
             int err = android_log_addFilterString(logformat_.get(), argv[i]);
             if (err < 0) {
                 error(EXIT_FAILURE, 0, "Invalid filter expression '%s'.", argv[i]);

@@ -58,8 +58,12 @@ cc_binary {
         "libutils",
         "libprocessgroup",
         "libprotobuf-cpp-lite",
+        "libaconfig_storage_read_api_cc",
     ],
-    static_libs: ["liblog"],
+    static_libs: [
+        "liblog",
+        "logcat_flags_c_lib",
+    ],
     logtags: ["event.logtags"],
     srcs: [
         "logcat.cpp",
