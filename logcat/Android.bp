@@ -30,6 +30,20 @@ license {
     ],
 }
 
+aconfig_declarations {
+    name: "logcat_flags",
+    package: "com.android.logcat.flags",
+    container: "system",
+    srcs: [
+        "logcat.aconfig",
+    ],
+}
+
+cc_aconfig_library {
+    name: "logcat_flags_c_lib",
+    aconfig_declarations: "logcat_flags",
+}
+
 cc_binary {
     name: "logcat",
 
