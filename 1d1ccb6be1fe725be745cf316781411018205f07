@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4567bec_7d8df855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661099
+      },
+      "writtenOn": "2025-02-28T17:35:06Z",
+      "side": 1,
+      "message": "I think the presubmit error is caused by the presubmit infra issue. I will trigger presubmit again once the issue is fixed.",
+      "revId": "1d1ccb6be1fe725be745cf316781411018205f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
