@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92340411_062faa2f",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 3517146
+      },
+      "writtenOn": "2025-02-28T19:45:04Z",
+      "side": 1,
+      "message": "I think these flags are in alphabetical order. Move this declaration so ordering is preserved?",
+      "range": {
+        "startLine": 687,
+        "startChar": 12,
+        "endLine": 687,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "475e5b44_889eb99d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "logcat/logcat.cpp",
+              "range": {
+                "startLine": 672,
+                "startChar": 0,
+                "endLine": 672,
+                "endChar": 0
+              },
+              "replacement": "          { \"file-ttl-hour\", required_argument, nullptr, \u0027l\u0027 },\n"
+            },
+            {
+              "path": "logcat/logcat.cpp",
+              "range": {
+                "startLine": 687,
+                "startChar": 0,
+                "endLine": 688,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "910a2cb2dc88a497110430256a497a2b8f0a4053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7134c0e_822b0658",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 3517146
+      },
+      "writtenOn": "2025-02-28T19:45:04Z",
+      "side": 1,
+      "message": "ditto regarding preserving order.",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 22
+      },
+      "revId": "910a2cb2dc88a497110430256a497a2b8f0a4053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
