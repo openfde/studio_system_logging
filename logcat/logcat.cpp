@@ -39,10 +39,12 @@
 
 #include <chrono>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <regex>
 #include <set>
 #include <string>
+#include <thread>
 #include <utility>
 
 #include <android-base/file.h>
@@ -115,6 +117,12 @@ class Logcat {
     // Construct `recorded_files_` by looping through output directory and parsing the timestamp of
     // the logs.
     void ConstructRecordedFiles();
+    // Checks the TTL of log files and remove files if they are expired.
+    void PurgeExpiredLogs();
+    void PeriodicallyPurgeExpiredLogs();
+    // Checks and purges expired log files periodically in a separate thread.
+    void StartPeriodicallyPurgeExpiredLogs();
+    void UpdateRecordedFilesForRotation(std::string_view old_file, std::string_view new_file);
 
     const bool kCompressLogcat = android::base::GetBoolProperty("ro.logcat.compress", false);
 
@@ -135,6 +143,7 @@ class Logcat {
     // A record of log files (exluding the current/active log file) and the earliest log time of the
     // logs.
     std::set<std::pair<log_time, std::string>> recorded_files_;
+    std::mutex recorded_files_mtx_;
 
     enum OutputType output_type_ = TEXT;
 
@@ -157,6 +166,8 @@ class Logcat {
     bool debug_ = false;
 
     ProcessNames process_names_;
+
+    std::thread t_;
 };
 
 static void startCompMode(int fd) {
@@ -252,10 +263,69 @@ void Logcat::ConstructRecordedFiles() {
     }
 }
 
+void Logcat::PurgeExpiredLogs() {
+    const uint64_t now_sec =
+            static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::seconds>(
+                                          std::chrono::system_clock::now().time_since_epoch())
+                                          .count());
+    const uint64_t ttl_sec = now_sec - file_ttl_seconds_;
+
+    // Check old log files.
+    {
+        std::lock_guard<std::mutex> l(recorded_files_mtx_);
+        auto it = recorded_files_.begin();
+        while (it != recorded_files_.end() && it->first.tv_sec < ttl_sec) {
+            // Log files are removed based on the timestamp of their oldest entry, even if newer
+            // entries are within the TTL. This trade-off minimizes file I/O overhead by avoiding
+            // line-by-line processing.
+            remove(it->second.c_str());
+            recorded_files_.erase(it);
+            it = recorded_files_.begin();
+        }
+    }
+}
+
+void Logcat::PeriodicallyPurgeExpiredLogs() {
+    while (true) {
+        std::this_thread::sleep_for(file_ttl_checking_interval);
+        PurgeExpiredLogs();
+    }
+}
+
+void Logcat::StartPeriodicallyPurgeExpiredLogs() {
+    t_ = std::thread(&Logcat::PeriodicallyPurgeExpiredLogs, this);
+}
+
+// For each log rotation, files are renamed to the rotated new file name. This function updates the
+// file records in `recorded_files` accordingly.
+void Logcat::UpdateRecordedFilesForRotation(std::string_view old_file, std::string_view new_file) {
+    auto new_f_it = std::find_if(
+            recorded_files_.begin(), recorded_files_.end(),
+            [new_file](const std::pair<log_time, std::string>& p) { return p.second == new_file; });
+    if (new_f_it != recorded_files_.end()) {
+        recorded_files_.erase(new_f_it);
+    } else if (old_file == output_file_name_) {
+        std::optional<log_time> t = GetFirstTimestamp(new_file);
+        if (t.has_value()) {
+            recorded_files_.emplace(*t, std::string(new_file));
+        }
+    }
+
+    auto old_f_it = std::find_if(
+            recorded_files_.begin(), recorded_files_.end(),
+            [old_file](const std::pair<log_time, std::string>& p) { return p.second == old_file; });
+    if (old_f_it != recorded_files_.end()) {
+        auto new_record = std::make_pair(old_f_it->first, std::string(new_file));
+        recorded_files_.erase(old_f_it);
+        recorded_files_.insert(new_record);
+    }
+}
+
 void Logcat::RotateLogs() {
     // Can't rotate logs if we're not outputting to a file
     if (!output_file_name_) return;
 
+    std::scoped_lock l(recorded_files_mtx_);
     fclose(output_file_);
     output_file_ = nullptr;
 
@@ -290,6 +360,8 @@ void Logcat::RotateLogs() {
         if (rename(file0.c_str(), file1.c_str()) == -1 && errno != ENOENT) {
             error(0, errno, "rename('%s', '%s') failed while rotating log files", file0.c_str(),
                   file1.c_str());
+        } else {
+            UpdateRecordedFilesForRotation(file0, file1);
         }
     }
 
@@ -1269,6 +1341,7 @@ int Logcat::Run(int argc, char** argv) {
 
     if (file_ttl_hours_) {
         ConstructRecordedFiles();
+        StartPeriodicallyPurgeExpiredLogs();
     }
 
     while (!max_count_ || print_count_ < max_count_) {
