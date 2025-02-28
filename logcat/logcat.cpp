@@ -132,6 +132,7 @@ class Logcat {
     // This isn't a unique_ptr because it's usually stdout;
     // stdio's atexit handler ensures we flush on exit.
     FILE* output_file_ = stdout;
+    std::mutex output_file_mtx_;
 
     // For logging to a file and log rotation
     const char* output_file_name_ = nullptr;
@@ -187,14 +188,16 @@ static void releaseCompBlocks(const char* pathname) {
 }
 
 FILE* Logcat::OpenLogFile(const char* path) {
-    int fd = open(path, O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, S_IRUSR | S_IWUSR | S_IRGRP);
+    int fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, S_IRUSR | S_IWUSR | S_IRGRP);
     if (fd == -1) {
         error(EXIT_FAILURE, errno, "couldn't open output file '%s'", path);
     }
     if (kCompressLogcat) {
         startCompMode(fd);
     }
-    return fdopen(fd, "w");
+    FILE* f = fdopen(fd, "r+");
+    fseek(f, 0, SEEK_END);
+    return f;
 }
 
 static char* parseTime(log_time& t, const char* cp) {
@@ -283,6 +286,59 @@ void Logcat::PurgeExpiredLogs() {
             it = recorded_files_.begin();
         }
     }
+
+    // Check current log file.
+    // The default size for rotated logs (--rotate-kbytes) is relatively small, meaning logs in the
+    // current file will rarely exceed the TTL before rotation occurs. However, we still enforce TTL
+    // checks here as a safeguard.
+    if (!recorded_file_.empty()) {
+        // The current log file can only hit TTL iff all old files already hit TTL. There is no need
+        // to check current log file if there is at least one old file.
+        return;
+    }
+    {
+        std::lock_guard<std::mutex> l(output_file_mtx_);
+        if (output_file_ == stdout || output_type_ != TEXT) {
+            return;
+        }
+    }
+    char buffer[1024];
+    log_time oldest_log_time;
+    FILE* temp_file = nullptr;
+    {
+        std::lock_guard<std::mutex> l(output_file_mtx_);
+        fseek(output_file_, 0, SEEK_SET);
+        while (fgets(buffer, sizeof(buffer), output_file_)) {
+            char* ep = parseTime(oldest_log_time, buffer);
+            if (!ep || (*ep != ' ')) continue;
+            if (oldest_log_time.tv_sec < ttl_sec) {
+                if (!temp_file) {
+                    temp_file = tmpfile();
+                }
+            } else {
+                if (!!temp_file) {
+                    fputs(buffer, temp_file);
+                    continue;
+                }
+                break;
+            }
+        }
+
+        if (!temp_file) {
+            // If temp_file is nullptr, no log is older than TTL time.
+            fseek(output_file_, 0, SEEK_END);
+            return;
+        }
+
+        fseek(output_file_, 0, SEEK_SET);
+        fseek(temp_file, 0, SEEK_SET);
+        while (fgets(buffer, sizeof(buffer), temp_file)) {
+            fputs(buffer, output_file_);
+        }
+        fflush(output_file_);
+        ftruncate(fileno(output_file_), ftell(output_file_));
+    }
+    fclose(temp_file);
 }
 
 void Logcat::PeriodicallyPurgeExpiredLogs() {
@@ -325,7 +381,7 @@ void Logcat::RotateLogs() {
     // Can't rotate logs if we're not outputting to a file
     if (!output_file_name_) return;
 
-    std::scoped_lock l(recorded_files_mtx_);
+    std::scoped_lock l(output_file_mtx_, recorded_files_mtx_);
     fclose(output_file_);
     output_file_ = nullptr;
 
@@ -370,6 +426,14 @@ void Logcat::RotateLogs() {
 }
 
 void Logcat::ProcessBuffer(struct log_msg* buf) {
+    std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
+    const uint64_t now_sec = static_cast<uint64_t>(
+            std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count());
+    if (file_ttl_hours_ && buf->entry.sec < now_sec - file_ttl_seconds_) {
+        // Do not log to file at all if the log entry is older than TTL.
+        return;
+    }
+
     AndroidLogEntry entry;
     char binaryMsgBuf[1024] __attribute__((__uninitialized__));
 
@@ -401,6 +465,7 @@ void Logcat::ProcessBuffer(struct log_msg* buf) {
         if (match || print_it_anyway_) {
             switch (output_type_) {
                 case TEXT: {
+                    std::lock_guard<std::mutex> l(output_file_mtx_);
                     PrintDividers(buf->id(), print_dividers_);
                     out_byte_count_ +=
                             android_log_printLogLine(logformat_.get(), output_file_, &entry);
@@ -510,6 +575,7 @@ void Logcat::SetupOutputAndSchedulingPolicy(bool blocking) {
         }
     }
 
+    std::lock_guard<std::mutex> l(output_file_mtx_);
     output_file_ = OpenLogFile(output_file_name_);
 
     struct stat sb;
