@@ -37,8 +37,11 @@
 #include <time.h>
 #include <unistd.h>
 
+#include <chrono>
 #include <memory>
+#include <optional>
 #include <regex>
+#include <set>
 #include <string>
 #include <utility>
 
@@ -86,6 +89,9 @@ enum OutputType {
     PROTO    // Protobuffer format. See logcat.proto for details. Each message is prefixed with
              // 8 bytes (little endian) size of the message.
 };
+
+// The interval to check TTL of log files.
+const std::chrono::minutes file_ttl_checking_interval(DEFAULT_FILE_TTL_CHECKING_INTERVAL_MINUTES);
 }  // namespace
 
 class Logcat {
@@ -106,6 +112,9 @@ class Logcat {
             error(EXIT_FAILURE, errno, "Write to output file failed");
         }
     }
+    // Construct `recorded_files_` by looping through output directory and parsing the timestamp of
+    // the logs.
+    void ConstructRecordedFiles();
 
     const bool kCompressLogcat = android::base::GetBoolProperty("ro.logcat.compress", false);
 
@@ -125,6 +134,9 @@ class Logcat {
                                                              : 0);  // 0 means "no file ttl"
     uint32_t file_ttl_seconds_ = 0;
     uint64_t out_byte_count_ = 0;
+    // A record of log files (excluding the current/active log file) and the earliest log time of
+    // the logs.
+    std::set<std::pair<log_time, std::string>> recorded_files_;
 
     enum OutputType output_type_ = TEXT;
 
@@ -174,6 +186,72 @@ FILE* Logcat::OpenLogFile(const char* path) {
         startCompMode(fd);
     }
     return fdopen(fd, "w");
+}
+
+static char* parseTime(log_time& t, const char* cp) {
+    char* ep = t.strptime(cp, "%m-%d %H:%M:%S.%q");
+    if (ep) return ep;
+    ep = t.strptime(cp, "%Y-%m-%d %H:%M:%S.%q");
+    if (ep) return ep;
+    return t.strptime(cp, "%s.%q");
+}
+
+// Gets the timestamp of the first log entry of the input log file.
+std::optional<log_time> GetFirstTimestamp(std::string_view file_path) {
+    log_time t(log_time::EPOCH);
+
+    FILE* f = fopen(file_path.data(), "r");
+    if (!f) {
+        return std::nullopt;
+    }
+
+    char buffer[1024];
+    while (fgets(buffer, sizeof(buffer), f)) {
+        char* ep = parseTime(t, buffer);
+        if (!ep || (*ep != ' ')) continue;
+        // It's very rare that the entries will be out of order. So the first
+        // timestamp is returned as reading the whole file to find the earliest
+        // timestamp in the entire log file can be expensive.
+        return t;
+    }
+    return std::nullopt;
+}
+
+void Logcat::ConstructRecordedFiles() {
+    std::string directory;
+    const char* file = strrchr(output_file_name_, '/');
+    if (!file) {
+        directory = ".";
+        file = output_file_name_;
+    } else {
+        directory = std::string(output_file_name_, file - output_file_name_);
+        ++file;
+    }
+
+    std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(directory.c_str()), closedir);
+    if (!dir.get()) return;
+
+    log_time now(CLOCK_REALTIME);
+
+    const size_t len = strlen(file);
+    struct dirent* dp;
+
+    while (!!(dp = readdir(dir.get()))) {
+        if ((dp->d_type != DT_REG) || !!strncmp(dp->d_name, file, len) ||
+            (!dp->d_name[len]) ||  // Do not include current logging file in recorded_files_
+            (dp->d_name[len] && (dp->d_name[len] != '.'))) {
+            continue;
+        }
+        std::optional<log_time> t;
+        const std::string full_path = directory + "/" + dp->d_name;
+        if (t = GetFirstTimestamp(full_path); !t.has_value()) {
+            continue;
+        }
+        if (now < t.value()) {
+            continue;
+        }
+        recorded_files_.emplace(*t, full_path);
+    }
 }
 
 void Logcat::RotateLogs() {
@@ -536,14 +614,6 @@ static std::pair<unsigned long, const char*> format_of_size(unsigned long value)
          value /= 1024, ++i)
         ;
     return std::make_pair(value, multipliers[i]);
-}
-
-static char* parseTime(log_time& t, const char* cp) {
-    char* ep = t.strptime(cp, "%m-%d %H:%M:%S.%q");
-    if (ep) return ep;
-    ep = t.strptime(cp, "%Y-%m-%d %H:%M:%S.%q");
-    if (ep) return ep;
-    return t.strptime(cp, "%s.%q");
 }
 
 // Find last logged line in <outputFileName>, or <outputFileName>.1
@@ -1191,6 +1261,10 @@ int Logcat::Run(int argc, char** argv) {
 
     if (!WaitForProperty("logd.ready", "true", std::chrono::seconds(1))) {
         error(EXIT_FAILURE, 0, "Failed to wait for logd.ready to become true. logd not running?");
+    }
+
+    if (file_ttl_hours_) {
+        ConstructRecordedFiles();
     }
 
     while (!max_count_ || print_count_ < max_count_) {
