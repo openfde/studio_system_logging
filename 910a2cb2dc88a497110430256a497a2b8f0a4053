@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "460cdebf_09df2688",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 3661099
+      },
+      "writtenOn": "2025-02-28T21:51:16Z",
+      "side": 1,
+      "message": "Nice catch! Thanks\n\nI\u0027ve reordered the flag.",
+      "parentUuid": "92340411_062faa2f",
+      "range": {
+        "startLine": 687,
+        "startChar": 12,
+        "endLine": 687,
+        "endChar": 29
+      },
+      "revId": "910a2cb2dc88a497110430256a497a2b8f0a4053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7134c0e_822b0658",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-02-28T19:45:04Z",
       "side": 1,
       "message": "ditto regarding preserving order.",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 22
+      },
+      "revId": "910a2cb2dc88a497110430256a497a2b8f0a4053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d936e4e9_aff59105",
+        "filename": "logcat/logcat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 3661099
+      },
+      "writtenOn": "2025-02-28T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7134c0e_822b0658",
       "range": {
         "startLine": 881,
         "startChar": 0,
