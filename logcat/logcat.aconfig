@@ -1,0 +1,9 @@
+package: "com.android.logcat.flags"
+container: "system"
+
+flag {
+    name: "enable_files_ttl"
+    namespace: "logcat"
+    description: "Give logcat files a TTL. The TTL will only apply if persistent logcat is enabled and the output format is text."
+    bug: "395932564"
+}
