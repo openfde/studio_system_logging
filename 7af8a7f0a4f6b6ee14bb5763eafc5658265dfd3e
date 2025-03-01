@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b3e305_69d959ad",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-03-01T01:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331d8885_9cf9cdf5",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 31
+      },
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36dc0949_1d5c55a5",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-26T00:02:40Z",
       "side": 1,
       "message": "37 here too",
+      "range": {
+        "startLine": 288,
+        "startChar": 90,
+        "endLine": 288,
+        "endChar": 92
+      },
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2f9cff_6decd487",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-03-01T01:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36dc0949_1d5c55a5",
       "range": {
         "startLine": 288,
         "startChar": 90,
@@ -167,6 +215,24 @@
       "side": 1,
       "message": "not that i can think of ... there\u0027s no reason to trust the clock on any given device anyway.",
       "parentUuid": "85968242_d515b6af",
+      "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd01110_795e23be",
+        "filename": "liblog/liblog.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-03-01T01:07:23Z",
+      "side": 1,
+      "message": "As far as I can tell, there is no issue with lying. All of the time filters work properly even with out of order messages. At least, there don\u0027t seem to be any crashes and I spent time looking at the code and didn\u0027t see any way this could cause a problem.",
+      "parentUuid": "ad47fbc4_9669f213",
       "revId": "7af8a7f0a4f6b6ee14bb5763eafc5658265dfd3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
