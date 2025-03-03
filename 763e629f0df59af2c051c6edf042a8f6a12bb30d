@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a81346f_fe2f9b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-03T21:42:38Z",
+      "side": 1,
+      "message": "lgtm. i\u0027ll leave ndk-api-review for danalbert...",
+      "revId": "763e629f0df59af2c051c6edf042a8f6a12bb30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
