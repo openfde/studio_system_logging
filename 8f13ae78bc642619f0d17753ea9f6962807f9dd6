@@ -16,6 +16,40 @@
       "message": "Ping.",
       "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321daa97_caebd9ec",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-03T21:03:47Z",
+      "side": 1,
+      "message": "or just assert that the clock is \u003e\u003d 360?\n\nin fact, this test doesn\u0027t even care if the result is negative, right, so you can just drop all this and subtract regardless?",
+      "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0415ac6_e3f271a5",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-03T21:03:47Z",
+      "side": 1,
+      "message": "check that the message is right too?",
+      "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
