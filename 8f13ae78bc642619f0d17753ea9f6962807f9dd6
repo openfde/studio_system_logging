@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8081f363_06467ee7",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-03-03T21:36:36Z",
+      "side": 1,
+      "message": "I added the assert because I would like to know that if something goes horribly wrong, it will fail at this point, not somewhere else.",
+      "parentUuid": "321daa97_caebd9ec",
+      "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0415ac6_e3f271a5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-03T21:03:47Z",
       "side": 1,
       "message": "check that the message is right too?",
+      "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f3ea7f_54176949",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-03-03T21:36:36Z",
+      "side": 1,
+      "message": "I added checking for everything now, priority, tag and message.",
+      "parentUuid": "d0415ac6_e3f271a5",
       "revId": "8f13ae78bc642619f0d17753ea9f6962807f9dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
