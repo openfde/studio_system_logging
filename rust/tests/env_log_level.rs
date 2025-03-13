@@ -11,7 +11,7 @@ fn env_log_level() {
 
     if cfg!(target_os = "android") {
         // android_logger does not read from environment variables
-        assert_eq!(log::max_level(), log::LevelFilter::Off);
+        assert_eq!(log::max_level(), log::LevelFilter::Trace);
     } else {
         // env_logger reads its log level from the "RUST_LOG" environment variable
         assert_eq!(log::max_level(), log::LevelFilter::Debug);

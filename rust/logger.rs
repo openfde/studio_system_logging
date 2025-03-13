@@ -129,7 +129,7 @@ pub fn init(config: Config) -> bool {
         });
     }
     if let Some(filter_str) = config.filter {
-        let filter = env_logger::filter::Builder::new().parse(filter_str).build();
+        let filter = env_filter::Builder::new().parse(filter_str).build();
         builder = builder.with_filter(filter);
     }
     if let Some(tag) = config.tag {
