@@ -158,6 +158,24 @@
       "parentUuid": "f196731e_d381acf6",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8ad443_131d0544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-14T16:47:27Z",
+      "side": 1,
+      "message": "\u003e The current default (and non overridable) log size is too small to even keep a reasonable log of the boot process.\n\nwell, that\u0027s an orthogonal problem that the small log size is meant to put a bound on. _that_ means it\u0027s time to start chasing down the polluters, not make a bigger pit for them to fill.\n\n\u003e Additionally the developer option UI doesn\u0027t even work to add to the confusion. I spent hours debugging this crap yesterday because of the confusion it caused (made it look like logging was just outright broken).\n\nyeah, if you know how to make it reflect the actual limits, i\u0027d +2 that. alternatively, like i say: given that it\u0027s been years with no-one to dig into and fix the actual problem here, i\u0027d also +2 just removing the ui.",
+      "parentUuid": "595c6d9b_29164f5c",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
