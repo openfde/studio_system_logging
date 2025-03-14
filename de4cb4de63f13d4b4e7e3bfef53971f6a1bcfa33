@@ -68,6 +68,42 @@
       "message": "if you look at the git history, you\u0027ll see we broke this on purpose... i don\u0027t think we should make this work again without fixing the underlying issue.\n\n(tbh, we should probably just remove this ui completely.)",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f196731e_d381acf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-14T15:53:46Z",
+      "side": 1,
+      "message": "Would the UI be okay if we set a reasonable max on it?  That is, this CL as is allows 1024x the default, which seems way too huge.  If it allowed 8x or 16x the default, would that become okay?",
+      "parentUuid": "3676e550_2185132c",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b607a15c_73f379e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-14T15:53:46Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure accepting all the way up to 256M like we do now is sane,\n\nYeah, it seems like allowing this value to get set 3 orders of magnitude larger than it is right now is liable to cause issues, and probably shouldn\u0027t be allowed.  Thus, this patchset of the CL allowing that isn\u0027t what we want.\n\nHaving said that, if I\u0027m not mistaken, there are some setups (specifically Auto and some deskside setups) where they have dev devices with tons of RAM, and do long tests where they might actually want the 256M limit.  That\u0027s why they have an exception right now.\n\nSo we might need to have a \"dynamic\" max allowed based on the `ro.hardware.type`.\n\nI don\u0027t know what the limit should be for handhelds (8x current?), but 1024x the current max seems way too dangerous.",
+      "parentUuid": "33142c19_72cf698b",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
