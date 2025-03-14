@@ -122,6 +122,42 @@
       "parentUuid": "f196731e_d381acf6",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e8b1ec_9821c7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-14T16:45:13Z",
+      "side": 1,
+      "message": "yeah, and -- as you\u0027re all too well aware -- there\u0027s such a wide range of hardware we could be running on. (it\u0027s also a bit complicated in that the compressability of what\u0027s been logged is a factor too.)",
+      "parentUuid": "b607a15c_73f379e2",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595c6d9b_29164f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-14T16:45:13Z",
+      "side": 1,
+      "message": "iirc experiment showed \"no, not necessarily\". \n\nbut you\u0027re right that -- given the special cases in the code for stuff like Auto -- it might be a good idea for the ui at least reflect the actual limitations.",
+      "parentUuid": "f196731e_d381acf6",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
