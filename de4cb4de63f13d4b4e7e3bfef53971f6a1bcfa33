@@ -104,6 +104,24 @@
       "parentUuid": "33142c19_72cf698b",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5608ee0e_4e58b4a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2025-03-14T16:42:22Z",
+      "side": 1,
+      "message": "I don\u0027t think not fixing this is acceptable.\n\nI usually develop on cuttlefish where logcat is basically unlimited, because it is soo much better than physical hardware, however I\u0027ve run into similar insufficient logbuffer problems in the past on mokey, and now on pixel (bluejay).  Additionally the developer option UI doesn\u0027t even work to add to the confusion.  I spent hours debugging this crap yesterday because of the confusion it caused (made it look like logging was just outright broken).\n\nThe current default (and non overridable) log size is too small to even keep a reasonable log of the boot process.\n\nSimilarly it is too small to even capture logs across wifi disconnect/reconnect to GoogleGuest (which makes adb over wifi useless).  By the time you reconnect and run logcat, many useful messages (for example those relating to starting clatd) have already expired out. \n\nThis probably also explains why so many bugreports are useless.\n\nI\u0027ve changed the CL to lower the maximum limit.",
+      "parentUuid": "f196731e_d381acf6",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
