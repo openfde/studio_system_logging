@@ -22,7 +22,7 @@
 
 static constexpr size_t kDefaultLogBufferSize = 256 * 1024;
 static constexpr size_t kLogBufferMinSize = 64 * 1024;
-static constexpr size_t kLogBufferMaxSize = 256 * 1024 * 1024;
+static constexpr size_t kLogBufferMaxSize = 4 * 1024 * 1024;
 
 bool IsValidBufferSize(size_t value);
 

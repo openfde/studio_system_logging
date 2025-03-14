@@ -62,13 +62,6 @@ static std::optional<size_t> GetBufferSizePropertyOverride(log_id_t log_id) {
     return {};
 }
 
-/* This method should only be used for debuggable devices. */
-static bool isAllowedToOverrideBufferSize() {
-    const auto hwType = android::base::GetProperty("ro.hardware.type", "");
-    /* Allow automotive and desktop devices to optionally override the default. */
-    return (hwType == "automotive" || hwType == "desktop");
-}
-
 size_t GetBufferSizeFromProperties(log_id_t log_id) {
     /*
      * http://b/196856709
@@ -85,11 +78,8 @@ size_t GetBufferSizeFromProperties(log_id_t log_id) {
      */
     static const bool isDebuggable = android::base::GetBoolProperty("ro.debuggable", false);
     if (isDebuggable) {
-        static const bool mayOverride = isAllowedToOverrideBufferSize();
-        if (mayOverride) {
-            if (auto size = GetBufferSizePropertyOverride(log_id)) {
-                return *size;
-            }
+        if (auto size = GetBufferSizePropertyOverride(log_id)) {
+            return *size;
         }
     } else {
         static const bool isLowRam = android::base::GetBoolProperty("ro.config.low_ram", false);
