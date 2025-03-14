@@ -17,6 +17,23 @@
       "tag": "mailMessageId\u003d\u003cCANP3RGfCNU97b-mZOF1HrEtSYHXxMs+Leu25g1qKHzuRuRHqOA@mail.gmail.com\u003e",
       "revId": "73b386482c543fae9b67d7a9ea9cf9ac410e1fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa948d67_fa749734",
+        "filename": "logd/LogSize.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-14T16:51:58Z",
+      "side": 1,
+      "message": "@twasilczyk@google.com @sashamcintosh@google.com\n\nIn go/aog/2168727 and go/aog/3267155 , we allowed Auto and Desktop devices to optionally increase the log buffer size on a debuggable device from its default of 256K.\n\nAt the time, it could be incremented up to a maximum of 256MB.  This CL would lower that maximum to 4MB.  Is that sufficient for Auto and Desktop?",
+      "revId": "73b386482c543fae9b67d7a9ea9cf9ac410e1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
