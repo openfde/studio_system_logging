@@ -16,6 +16,24 @@
       "message": "Looks like this was (intentionally) broken in https://android-review.git.corp.google.com/c/platform/system/logging/+/1918951",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33142c19_72cf698b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2025-03-14T01:56:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure accepting all the way up to 256M like we do now is sane, but the default is way too low... (see b/402962730 where we don\u0027t even have enough logs straight after a reboot)",
+      "parentUuid": "b038e057_76a1f449",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
