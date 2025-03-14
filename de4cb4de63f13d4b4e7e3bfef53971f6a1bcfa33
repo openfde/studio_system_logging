@@ -51,6 +51,23 @@
       "message": "btw. here\u0027s a bluejay:\n\nFlash Successful\nrestarting adbd as root\nvarda:/mnt/zoom/maze/android/packages/modules/Connectivity/clatd$ adbz logcat -g\nmain: ring buffer is 4 MiB (2 MiB consumed, 5 MiB readable), max entry is 5120 B, max payload is 4068 B\nsystem: ring buffer is 4 MiB (1 MiB consumed, 1 MiB readable), max entry is 5120 B, max payload is 4068 B\ncrash: ring buffer is 4 MiB (0 B consumed, 0 B readable), max entry is 5120 B, max payload is 4068 B\nkernel: ring buffer is 4 MiB (1 MiB consumed, 1 MiB readable), max entry is 5120 B, max payload is 4068 B\n\nshowing that we need somewhere around 2-4 M to work",
       "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3676e550_2185132c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-14T12:29:24Z",
+      "side": 1,
+      "message": "if you look at the git history, you\u0027ll see we broke this on purpose... i don\u0027t think we should make this work again without fixing the underlying issue.\n\n(tbh, we should probably just remove this ui completely.)",
+      "revId": "de4cb4de63f13d4b4e7e3bfef53971f6a1bcfa33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
