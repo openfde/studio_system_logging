@@ -16,6 +16,24 @@
       "message": "Defaulting to trace level logging seems like a serious issue.\n\nEven if `liblog` will avoid emitting these to `logcat`, it will require Rust to *format* every `trace!` statement. One of the advantages of using `log` or `tracing` is that log messages are only formatted if they\u0027re likely to be emitted.\n\nIf we change the default log level from Off to Trace, we are likely going to incur large amounts of unexpected allocation and formatting overhead that people thought would not be suffered outside debugging.",
       "revId": "3def2eb553c4fcd27db4e2dc758eb4db20318504",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1236c50_29cd1e8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986660
+      },
+      "writtenOn": "2025-03-19T19:41:14Z",
+      "side": 1,
+      "message": "Good point, fixed now.",
+      "parentUuid": "5dd812fa_f247fc04",
+      "revId": "3def2eb553c4fcd27db4e2dc758eb4db20318504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
