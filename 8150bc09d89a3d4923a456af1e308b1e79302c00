@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f43130_9105011e",
+        "filename": "liblog/include/android/log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-20T20:10:36Z",
+      "side": 1,
+      "message": "really i\u0027d like to change this type, but i don\u0027t want to have to fight with all the bloody abi checker stuff (even though i think this would not be a \"real\" abi change)...",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "8150bc09d89a3d4923a456af1e308b1e79302c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
