@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "54916a71_73d0fead",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T14:30:36Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not sure what you mean. I am personally the author of this patch. I\u0027ll include the crash when I\u0027m next at a computer.",
+      "parentUuid": "71677936_05956836",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3ed11e5c_23a3aab9",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2827acb1_0e2a05bf",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T14:30:36Z",
+      "side": 1,
+      "message": "This condition is the same, the bug is that `*pm` is being evaluated even when it points past the end of the buffer.",
+      "parentUuid": "7ffe6bcc_031df2e4",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df2d424b_684fff28",
         "filename": "liblog/tests/liblog_test.cpp",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2025-04-16T14:15:03Z",
       "side": 1,
       "message": "this won\u0027t even compile...",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5139d01_e70fc508",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T14:30:36Z",
+      "side": 1,
+      "message": "Perhaps we\u0027re using different compiler settings; it compiled and ran locally and in our CI.",
+      "parentUuid": "df2d424b_684fff28",
       "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
