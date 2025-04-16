@@ -160,6 +160,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0670f6b9_172b0898",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-16T17:29:00Z",
+      "side": 1,
+      "message": "As I understand it, the bug this is fixing is if someone is sending logd a message that is not null terminated. The problem is that almost all of the code assumes that message is a null terminated string. I think the bug is someone is logging incorrectly and you need to fix the place that is sending the badly formatted string, not make logd allow non-null terminated messages.\n\nMaybe it\u0027s worth adding a comment to the log structure that indicates that the message must be null terminated, but I would assume that any char* has to be null terminated.\n\nIf there is a place where the logging functions can send this kind of string, then we should fix that.",
+      "parentUuid": "fc18bd66_91e921a9",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
