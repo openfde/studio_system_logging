@@ -1272,15 +1272,23 @@ TEST(liblog, filterRule) {
 
   EXPECT_TRUE(android_log_addFilterString(p_format, "*:s random:z") < 0);
 
-#if 0  // bitrot, seek update
-    char defaultBuffer[512];
+  AndroidLogEntry entry;
+  entry.tv_sec = 0xdead;
+  entry.tv_nsec = 0xbeef;
+  entry.priority = ANDROID_LOG_ERROR;
+  entry.uid = 123;
+  entry.pid = 456;
+  entry.tid = 789;
+  entry.tag = tag;
+  entry.tagLen = strlen(tag);
+  entry.messageLen = strlen(message);
+  entry.message = message;
 
-    android_log_formatLogLine(p_format,
-        defaultBuffer, sizeof(defaultBuffer), 0, ANDROID_LOG_ERROR, 123,
-        123, 123, tag, "nofile", strlen("Hello"), "Hello", NULL);
-
-    fprintf(stderr, "%s\n", defaultBuffer);
-#endif
+  size_t line_length;
+  char* line = android_log_formatLogLine(p_format, defaultBuffer, sizeof(defaultBuffer), &entry,
+                                         &line_length);
+  EXPECT_TRUE(NULL != line);
+  EXPECT_EQ(std::string_view(line, line_length), "E/random  (  456): Hello\n");
 
   android_log_format_free(p_format);
 }
