@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d8a3dea4_429e91a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T16:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54916a71_73d0fead",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3ed11e5c_23a3aab9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "no, but if message is NUL-terminated, *pm would see that (and not increment) and the `while` on the next line would terminate?\n\n(and if this is suspect, the while on L1663 seems suspect too?)",
       "parentUuid": "b2778ebe_e716147a",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc18bd66_91e921a9",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T16:57:25Z",
+      "side": 1,
+      "message": "\u003e no, but if message is NUL-terminated, *pm would see that (and not increment) and the `while` on the next line would terminate?\n\nI don\u0027t understand. `*pm` is never implicitly converted to bool, it is always compared against `\u0027\\n\u0027`.\n\nThis bug is the result of the nested while loop on line 1663 which advances `pm` until it either points to something other than `\\n` or until it points to `entry-\u003emessage+entry-\u003emessageLen`. Then we hit this *unconditional* dereference and explode.\n\n\u003e (and if this is suspect, the while on L1663 seems suspect too?)\n\nYes, it is complicit, as I\u0027ve described.\n\nThe test I wrote was previously insufficient because `message` was indeed NUL-terminated (or rather, it had one extra character after the newline). I\u0027ve fixed that now.",
+      "parentUuid": "00e6d15f_d80a89b3",
       "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
