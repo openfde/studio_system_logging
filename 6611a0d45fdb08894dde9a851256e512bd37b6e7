@@ -193,6 +193,24 @@
       "parentUuid": "39bf4b5f_3c062024",
       "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81f16df_bda15fe3",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T14:44:54Z",
+      "side": 1,
+      "message": "Should compile now.",
+      "parentUuid": "b94a483d_b0a2d773",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
