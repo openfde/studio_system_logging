@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "71677936_05956836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-04-16T14:15:03Z",
+      "side": 1,
+      "message": "please include the crash as proof ... this smells like another \"we\u0027re wasting humans\u0027 time on llm-generated grey goo\" to me.\n\n_please_ tell whoever at facebook is responsible for this \"experiment\" that if they don\u0027t stop, i\u0027m just going to stop reviewing all patches from facebook. i think we\u0027re past the \"third strike\" already, but i\u0027m a generous man...",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3ed11e5c_23a3aab9",
@@ -14,6 +31,40 @@
       "writtenOn": "2025-04-16T14:06:35Z",
       "side": 1,
       "message": "@cferris@google.com please note I am not a Google employee, so this change will require 2 approvals. In addition, a Google employee will need to land it on my behalf.\n\nThanks!",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffe6bcc_031df2e4",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-04-16T14:15:03Z",
+      "side": 1,
+      "message": "this condition is the same ... so this can only be a problem for a non-NUL-terminated message? is that possible?",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2d424b_684fff28",
+        "filename": "liblog/tests/liblog_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-04-16T14:15:03Z",
+      "side": 1,
+      "message": "this won\u0027t even compile...",
       "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
