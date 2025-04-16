@@ -268,6 +268,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1435d0d_b049c412",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-16T21:59:33Z",
+      "side": 1,
+      "message": "Unfortunately, this is an api from a long time ago and we are stuck with it. If we could change it, we would. Everything now depends on this behavior so it\u0027s not really possible to change it since we don\u0027t have access to all of the code that uses it.",
+      "parentUuid": "9aeda717_947aed49",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
