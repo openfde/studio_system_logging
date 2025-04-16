@@ -196,6 +196,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc2241b_81149431",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T19:24:26Z",
+      "side": 1,
+      "message": "I believe calling this function with a zero-sized buffer (and messageLen\u003d0) would also exercise this path.",
+      "parentUuid": "fa7e3662_30d0591a",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
