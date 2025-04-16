@@ -250,6 +250,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aeda717_947aed49",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T21:54:18Z",
+      "side": 1,
+      "message": "\u003e It appears that the only way this bug could be hit is if you construct your own AndroidLogEntry without using any tools and violating the implicit rules of the structure. Did you find this by reading messages from the log? Or some other way?\n\nI answered this earlier in the thread:\n\n\u003e There isn\u0027t that I\u0027m aware of, it was a direct use of this API in one of our tests.\n\nThe \"implicit rules of the structure\" is something I\u0027m struggling to understand. What implies these rules? APIs that take a pointer and a length are common, I don\u0027t know of any that require null termination.",
+      "parentUuid": "05a3d6aa_94dc519f",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
