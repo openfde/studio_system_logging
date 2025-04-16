@@ -214,6 +214,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ee0122_ad8f2973",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-16T21:44:03Z",
+      "side": 1,
+      "message": "I looked at the logging code, and as far as I can tell, any message sent to logd will always make sure that the message is null terminated.\n\nIt appears that the only way this bug could be hit is if you construct your own AndroidLogEntry without using any tools and violating the implicit rules of the structure. Did you find this by reading messages from the log? Or some other way?",
+      "parentUuid": "7dc2241b_81149431",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
