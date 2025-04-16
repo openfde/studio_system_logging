@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2778ebe_e716147a",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-16T14:35:42Z",
+      "side": 1,
+      "message": "Reading your comment again, I\u0027m not sure how NUL termination is relevant. This function doesn\u0027t look for NUL as far as I can tell.",
+      "parentUuid": "2827acb1_0e2a05bf",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df2d424b_684fff28",
         "filename": "liblog/tests/liblog_test.cpp",
         "patchSetId": 2
