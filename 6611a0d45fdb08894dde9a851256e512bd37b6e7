@@ -232,6 +232,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a3d6aa_94dc519f",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-16T21:45:27Z",
+      "side": 1,
+      "message": "If you found this through a fuzzer, then you should modify the fuzzer to avoid creating the structure with a non-null terminated string.",
+      "parentUuid": "74ee0122_ad8f2973",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
