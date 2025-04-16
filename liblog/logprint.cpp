@@ -1674,7 +1674,7 @@ char* android_log_formatLogLine(AndroidLogFormat* p_format, char* defaultBuffer,
       strcat(p, suffixBuf);
       p += suffixLen;
 
-      if (*pm == '\n') pm++;
+      if (pm < (entry->message + entry->messageLen) && *pm == '\n') pm++;
     } while (pm < (entry->message + entry->messageLen));
   }
 
