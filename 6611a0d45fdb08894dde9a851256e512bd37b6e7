@@ -322,6 +322,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2562761_8e32d628",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-17T19:33:31Z",
+      "side": 1,
+      "message": "Technically, no one would probably rely on sending in a non-null terminated string. However, it doesn\u0027t seem worth trying to make this one function tolerant of a non-null terminated string. You cannot create an AndroidLogEntry using the liglog function without it being null terminated. So the only way to trigger this bug is to pass in a malformed AndroidLogEntry struct. You could do the same by sending in the wrong size also.\n\nFor now, I don\u0027t think it\u0027s worth doing, but maybe there is some good argument in favor that could change my mind.",
+      "parentUuid": "a69273d9_4b18f7c2",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
