@@ -394,6 +394,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d49ca05_3fdc5217",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2025-04-17T19:49:13Z",
+      "side": 1,
+      "message": "For what reason should we take this change? What is the benefit? That this one function will allow a non-null terminated message string (or the wrong length string)? It makes the code slightly more confusing and every other place that uses the structure assumes it is null terminated.\n\nThe only benefit is that you can pass in a malformed struct that will still mostly work in this one function. Generally, we prefer to have an API function like this crash or do something incorrect if you call it incorrectly. Otherwise, the caller doesn\u0027t realize they made a mistake. That\u0027s why fixing this doesn\u0027t seem like the right course of action. Feel free to agree to disagree.",
+      "parentUuid": "f0606b6a_52aa5c6c",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
