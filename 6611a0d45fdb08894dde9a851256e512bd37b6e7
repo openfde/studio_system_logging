@@ -358,6 +358,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb594eea_a47db15f",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-17T19:46:52Z",
+      "side": 1,
+      "message": "It\u0027s worth mentioning that this bug has nothing to do with NUL termination.\n\nThe requirements of this function are *currently*: \n\n\u003e the memory backing `message` must be at least 1 byte longer than the value passed in `messageLen`.\n\nIt doesn\u0027t matter if that byte is NUL or not.",
+      "parentUuid": "f0606b6a_52aa5c6c",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
