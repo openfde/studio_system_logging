@@ -340,6 +340,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0606b6a_52aa5c6c",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2025-04-17T19:35:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand what \"not worth doing\" means. I\u0027ve done it, it\u0027s done.\n\nI feel that the argument is not proceeding in good faith; \"You could do the same by sending in the wrong size\" is a strange equivalence to reach for. What is the downside of accepting this change?",
+      "parentUuid": "e2562761_8e32d628",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
