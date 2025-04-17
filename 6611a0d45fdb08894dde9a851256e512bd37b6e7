@@ -376,6 +376,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5995720_7ba29c6f",
+        "filename": "liblog/logprint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-04-17T19:48:50Z",
+      "side": 1,
+      "message": "no, but the fact that _there is always a NUL byte at the end_ means that the last byte _can\u0027t_ be \u0027\\n\u0027.",
+      "parentUuid": "fb594eea_a47db15f",
+      "revId": "6611a0d45fdb08894dde9a851256e512bd37b6e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2d424b_684fff28",
