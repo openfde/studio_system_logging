@@ -16,6 +16,24 @@
       "message": "Tracked internally at b/437761772",
       "revId": "c511218c1fa31b5d16a818df534b2124fcd47194",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2f8133_92f0f8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319385
+      },
+      "writtenOn": "2025-08-12T07:28:18Z",
+      "side": 1,
+      "message": "Thank you. May you inform how / when this will be fixed?",
+      "parentUuid": "17e1e036_aae4f2e2",
+      "revId": "c511218c1fa31b5d16a818df534b2124fcd47194",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
